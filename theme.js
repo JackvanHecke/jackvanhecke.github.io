@@ -47,8 +47,5 @@
     const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
     const days = ANCHOR_STREAK + Math.round((today - ANCHOR_DAY) / DAY);
     el.textContent = days.toLocaleString('en-GB');
-    el.closest('.streak')?.setAttribute(
-      'title', `Day ${days}. Still no idea how to pronounce "rødgrød med fløde".`
-    );
   }
 })();
