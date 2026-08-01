@@ -1,26 +1,1408 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Home</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jack Van Hecke — Software Developer</title>
+<meta name="description" content="Portfolio of Jack Van Hecke: full-stack developer from Belgium. Team engineering projects in Java, Spring Boot and TypeScript, plus mobile apps built after hours.">
+<meta name="author" content="Jack Van Hecke">
+<meta property="og:title" content="Jack Van Hecke — Software Developer">
+<meta property="og:description" content="Engineering projects, infrastructure and side projects — everything I've built so far.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jackvanhecke.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237ee7a7'/%3E%3Cstop offset='1' stop-color='%2356cfe1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23060a08'/%3E%3Cpath d='M16 6c5 3 8 6 8 10a8 8 0 1 1-16 0c0-4 3-7 8-10z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <nav>
-      <ul class="site-nav">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="cv.html">CV</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="about.html">About Me</a></li>
-      </ul>
-    </nav>
-  </header>
 
-  <main class="container">
-    <h1>Welkom!</h1>
-    <p>Welkom op mijn persoonlijke beginpagina.</p>
-  </main>
+<div class="substrate"></div>
+<canvas id="roots" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="mark" href="index.html">
+      <span class="seed"></span>
+      <span class="full">Jack Van Hecke</span>
+      <span class="short">JVH</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#work">Work</a>
+      <a class="secondary" href="#platform">Platform</a>
+      <a class="secondary" href="#side">My apps</a>
+      <a href="cv.html">CV</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================================================== HERO -->
+<section class="hero wrap" id="top">
+  <div class="hero-meta">
+    <span class="tag live">Available from 2026</span>
+    <span class="tag">Bouwel, Belgium</span>
+    <span class="tag">Applied Computer Science · UCLL</span>
+  </div>
+
+  <h1 class="display">
+    I build systems<br>that <em>live</em>.
+  </h1>
+
+  <p class="hero-lede">
+    Full-stack developer, final-year <strong>Applied Computer Science</strong> student at UCLL
+    and intern at an <strong>AI startup in Malta</strong>. I work on distributed backends in
+    <strong>Java and Spring Boot</strong>, front-ends in <strong>TypeScript</strong>, data in
+    <strong>Python and SQL</strong>, and the Docker and CI that ties it together — as Product
+    Owner and Data Analyst as much as engineer.
+  </p>
+
+  <div class="cta-row">
+    <a class="btn btn--seed" href="#work">See the work →</a>
+    <a class="btn" href="cv.html">My CV</a>
+    <a class="btn" href="https://github.com/JackvanHecke" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/jack-van-hecke-mvp/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</section>
+
+<!-- ===================================================== NUMBERS -->
+<div class="wrap">
+  <div class="stats grow">
+    <div class="stat"><b>6</b><span>Team engineering projects</span></div>
+    <div class="stat"><b>7</b><span>Apps built after hours</span></div>
+    <div class="stat"><b>2026</b><span>Graduating, UCLL Leuven</span></div>
+    <div class="stat"><b>4</b><span>Languages spoken</span></div>
+  </div>
+</div>
+
+<!-- ===================================================== SELECTED WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="section-head grow">
+      <p class="eyebrow">01 — Selected work</p>
+      <h2 class="title">Systems built in a <em>team</em>.</h2>
+      <p class="lede">
+        The projects I care about most: real systems, built with four to eight people, under a
+        deadline and a client brief. Spring Boot on the back, TypeScript on the front, BDD
+        scenarios keeping everyone honest and Docker holding it together. Every public
+        repository is linked.
+      </p>
+    </div>
+
+    <div class="work-grid work-grid--lead">
+
+      <!-- ---------------------------------------------- IPitup -->
+      <article class="project grow" style="--glow: rgba(126,231,167,0.55)">
+        <div class="device device--pane">
+          <div class="screen m-ipit">
+            <div class="ui">
+              <div class="rail">
+                <i class="on"></i><i></i><i></i><i></i><i></i>
+              </div>
+
+              <div class="board">
+                <div class="top">
+                  <b>IPitup Portaal</b>
+                  <span class="pill">role: trekker</span>
+                </div>
+
+                <div class="cols">
+                  <div class="panel">
+                    <span class="lbl">Infrastructure · 12 benches</span>
+                    <div class="map">
+                      <i style="left:22%;top:30%"></i>
+                      <i style="left:55%;top:18%"></i>
+                      <i class="live" style="left:41%;top:52%"></i>
+                      <i style="left:72%;top:44%"></i>
+                      <i style="left:30%;top:70%"></i>
+                      <i class="live" style="left:64%;top:74%"></i>
+                      <i style="left:84%;top:62%"></i>
+                    </div>
+                  </div>
+
+                  <div style="display:flex;flex-direction:column;gap:0.7em;min-height:0">
+                    <div class="panel">
+                      <span class="lbl">Rollout phase 2 / 5</span>
+                      <div class="phase">
+                        <div><i class="done">✓</i> Site survey signed off</div>
+                        <div><i class="done">✓</i> Bench ordered</div>
+                        <div><i class="now"></i> Placement &amp; photos</div>
+                        <div><i></i> Coach assigned</div>
+                      </div>
+                    </div>
+                    <div class="panel">
+                      <span class="lbl">Steps this week</span>
+                      <div class="count"><b>38 214</b><span>+12%</span></div>
+                      <div class="spark">
+                        <i style="height:42%"></i><i style="height:61%"></i><i style="height:38%"></i>
+                        <i style="height:74%"></i><i style="height:55%"></i><i style="height:88%"></i>
+                        <i style="height:66%"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-head">
+          <h3>IPitup Portal</h3>
+          <span class="role">2025 — 2026 · Team 22</span>
+        </div>
+        <p>
+          A management portal for IPitup, the Belgian company behind outdoor exercise benches.
+          Municipalities and partners follow the entire rollout of a bench: a phased checklist
+          from site survey to placement, a map of the installed infrastructure with live
+          counters, a coach directory with availability and offers, stakeholder partnerships,
+          targeted communication campaigns and dashboards on steps and usage. Role-based access
+          separates the admin from the client view, and the flows are covered end to end with
+          Cypress and Cucumber.
+        </p>
+        <div class="stack">
+          <span>Java · Spring Boot</span><span>Next.js · TypeScript</span><span>PostgreSQL</span><span>Cypress · Gherkin</span><span>i18n</span><span>Docker</span>
+        </div>
+        <div class="links">
+          <a href="https://github.com/JackvanHecke/GreenCity-2025-2026-Kopie" target="_blank" rel="noopener">Source ↗</a>
+        </div>
+      </article>
+
+      <!-- ---------------------------------------------- GreenCity -->
+      <article class="project grow" style="--glow: rgba(95,208,127,0.5)">
+        <div class="device device--pane">
+          <div class="screen m-green">
+            <div class="ui">
+              <img src="assets/greencity.svg" alt="Isometric view of the GreenCity game world: city blocks, a cooling tower and a skyscraper by the sea">
+
+              <div class="topbar">
+              <div class="hud">
+                <span>Time:</span><b>Day</b>
+                <span>Money:</span><b>1000</b>
+                <span>Energy:</span><b>1840</b>
+                <span>Citizens:</span><b>10</b>
+                <span>Climate:</span><b>87</b>
+                <span>Income (Energy):</span><b>10 /s</b>
+              </div>
+              <div class="meter"><i></i></div>
+              </div>
+              <div class="shop">Open Shop</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-head">
+          <h3>GreenCity</h3>
+          <span class="role">3D browser game</span>
+        </div>
+        <p>
+          A city-building game in the browser that teaches children how green energy is
+          generated and kept running. You buy buildings from the shop and watch the simulation
+          answer back: money, energy production per second, citizens and a climate score that
+          drops when you lean on the cooling tower instead of clean power. Runs on a day/night
+          cycle over a low-poly 3D world.
+        </p>
+        <div class="stack">
+          <span>Three.js · WebGL</span><span>JavaScript</span><span>glTF models</span><span>Game loop</span>
+        </div>
+        <div class="links"><span>Local project</span></div>
+      </article>
+
+      <!-- ---------------------------------------------- Distributed Applications -->
+      <article class="project grow" style="--glow: rgba(86,207,225,0.5)">
+        <div class="device device--pane">
+          <div class="screen m-arch">
+            <div class="ui">
+              <div class="lane">
+                <div class="box">web client</div>
+              </div>
+              <div class="wires"></div>
+              <div class="lane">
+                <div class="box gate">api-gateway<small>routing · auth</small></div>
+              </div>
+              <div class="wires"></div>
+              <div class="fan">
+                <div>
+                  <div class="box">user-service</div>
+                  <div class="db"></div>
+                </div>
+                <div>
+                  <div class="box">post-service</div>
+                  <div class="db"></div>
+                </div>
+                <div>
+                  <div class="box">social-service</div>
+                  <div class="db"></div>
+                </div>
+              </div>
+
+              <div class="saga">
+                <span>saga · createPost</span>
+                <span>1 → reserve user quota &nbsp;✓</span>
+                <span>2 → persist post &nbsp;✓</span>
+                <span class="rb">3 → fan-out failed · compensating</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-head">
+          <h3>Distributed Applications</h3>
+          <span class="role">2025 — 2026</span>
+        </div>
+        <p>
+          A social network decomposed into independent microservices behind an API gateway,
+          each owning its own database. Service boundaries and contracts are designed up front
+          in OpenAPI, and a saga handles distributed transactions — including the compensating
+          actions when one step fails. Ships with a documented domain model, service
+          decomposition and architecture overview.
+        </p>
+        <div class="stack">
+          <span>Java</span><span>Microservices</span><span>OpenAPI</span><span>Saga pattern</span><span>Docker Compose</span>
+        </div>
+        <div class="links">
+          <a href="https://github.com/JackvanHecke/Distributed-applications-2025-2026-Kopie" target="_blank" rel="noopener">Source ↗</a>
+        </div>
+      </article>
+
+      <!-- ---------------------------------------------- Application Security -->
+      <article class="project grow" style="--glow: rgba(245,177,76,0.45)">
+        <div class="device device--pane">
+          <div class="screen m-sec">
+            <div class="ui">
+              <span class="ui-k">request log — staging</span>
+              <div class="req">
+                <div><span class="code c200">200</span><span class="path">POST /auth/login · token issued</span></div>
+                <div><span class="code c401">401</span><span class="path">GET /orders/8821 · no bearer token</span></div>
+                <div><span class="code c403">403</span><span class="path">DELETE /users/12 · role: customer</span></div>
+                <div><span class="code c200">200</span><span class="path">POST /returns · payload validated</span></div>
+                <div><span class="code c401">401</span><span class="path">GET /profiles/me · token expired</span></div>
+                <div><span class="code c403">403</span><span class="path">PATCH /orders/771 · not the owner</span></div>
+                <div><span class="code c200">200</span><span class="path">POST /auth/refresh · rotated</span></div>
+                <div><span class="code c401">401</span><span class="path">POST /auth/login · 5th attempt, locked</span></div>
+                <div><span class="code c200">200</span><span class="path">GET /addresses · scoped to user</span></div>
+              </div>
+              <div class="checks">
+                <span>Password hashing</span><span>JWT + refresh</span>
+                <span>Role-based access</span><span>Input validation</span>
+                <span>Parameterised SQL</span><span>Audit logging</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-head">
+          <h3>Application Security</h3>
+          <span class="role">2025 — 2026 · Team 28</span>
+        </div>
+        <p>
+          A web shop backend built with security as the running theme rather than an
+          afterthought: authentication and profiles, saved addresses, a returns API and
+          deliberate, documented error handling that never leaks internals. The team wrote the
+          architecture and security documentation alongside the code, plus a production
+          hardening guide.
+        </p>
+        <div class="stack">
+          <span>Java · Spring</span><span>TypeScript</span><span>PostgreSQL</span><span>Threat modelling</span>
+        </div>
+        <div class="links"><span>Private repository</span></div>
+      </article>
+
+      <!-- ---------------------------------------------- Cloud Native Engineering -->
+      <article class="project grow" style="--glow: rgba(56,189,248,0.45)">
+        <div class="device device--pane">
+          <div class="screen m-cal">
+            <div class="ui">
+              <div class="rail">
+                <i class="on"></i><i></i><i></i><i></i>
+              </div>
+              <div class="board">
+                <div class="ui-row" style="justify-content:space-between">
+                  <span style="font-weight:600;font-size:1.3em">This week</span>
+                  <span style="font-family:var(--mono);font-size:0.95em;opacity:.45">4 / 5 done</span>
+                </div>
+                <div class="week">
+                  <div class="day"><b>MON</b><span class="ev run">5 km easy</span></div>
+                  <div class="day"><b>TUE</b><span class="ev lift">Upper body</span></div>
+                  <div class="day"><b>WED</b><span class="ev rest">Rest</span></div>
+                  <div class="day"><b>THU</b><span class="ev core">Core</span><span class="ev run">Intervals</span></div>
+                  <div class="day"><b>FRI</b><span class="ev lift">Legs</span></div>
+                  <div class="day"><b>SAT</b><span class="ev run">Long run</span></div>
+                  <div class="day"><b>SUN</b><span class="ev rest">Rest</span></div>
+                </div>
+
+                <div class="miles">
+                  <div><b>Milestone</b><span>10 km under 50:00</span><i style="width:68%"></i></div>
+                  <div><b>Milestone</b><span>Bench 80 kg</span><i style="width:45%"></i></div>
+                  <div><b>Streak</b><span>6 weeks on plan</span><i style="width:86%"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-head">
+          <h3>Cloud Native Engineering</h3>
+          <span class="role">2025 — 2026</span>
+        </div>
+        <p>
+          A workout planner that lets you schedule sessions, set milestones and track what you
+          actually completed: a week calendar you can scroll through, a builder for your own
+          workouts and exercises, and a profile showing personal bests. Front-end and back-end
+          are separately containerised and deployable, with a local Docker Compose stack for
+          development.
+        </p>
+        <div class="stack">
+          <span>TypeScript</span><span>Node.js</span><span>Docker Compose</span><span>Azure</span>
+        </div>
+        <div class="links">
+          <a href="https://github.com/JackvanHecke/CloudNativeEngineering-2025-2026-Kopie" target="_blank" rel="noopener">Source ↗</a>
+        </div>
+      </article>
+
+      <!-- ---------------------------------------------- Integration project -->
+      <article class="project grow" style="--glow: rgba(217,67,47,0.45)">
+        <div class="device device--pane">
+          <div class="screen m-kiosk">
+            <div class="ui">
+              <div class="menu">
+                <div class="top">
+                  <b>Wacdonalds</b>
+                  <span class="langs"><span class="on">NL</span><span>EN</span><span>FR</span></span>
+                </div>
+
+                <div class="filters">
+                  <span class="on">Nut allergy</span>
+                  <span>Vegetarian</span>
+                  <span>Lactose-free</span>
+                </div>
+
+                <div class="items">
+                  <div class="item">
+                    <span class="pic" style="background:linear-gradient(140deg,#f7c17a,#d9773f)"></span>
+                    <b>Big Wac</b><span>€ 6,40</span>
+                  </div>
+                  <div class="item">
+                    <span class="pic" style="background:linear-gradient(140deg,#cfe6a8,#6f9c4a)"></span>
+                    <b>Veggie wrap</b><span>€ 5,20</span>
+                  </div>
+                  <div class="item">
+                    <span class="pic" style="background:linear-gradient(140deg,#f2d7a0,#c9a03f)"></span>
+                    <b>Fries L</b><span>€ 2,80</span>
+                  </div>
+                  <div class="item" style="opacity:.45">
+                    <span class="pic" style="background:linear-gradient(140deg,#e8cdb4,#a8785a)"></span>
+                    <b>Nut brownie</b><em>contains nuts</em>
+                  </div>
+                  <div class="item">
+                    <span class="pic" style="background:linear-gradient(140deg,#bfe3d6,#4f9c85)"></span>
+                    <b>Side salad</b><span>€ 3,10</span>
+                  </div>
+                  <div class="item">
+                    <span class="pic" style="background:linear-gradient(140deg,#cfd8e3,#6c7f96)"></span>
+                    <b>Cola 33cl</b><span>€ 2,00</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cart">
+                <span class="lbl" style="font-family:var(--mono);font-size:.82em;letter-spacing:.1em;opacity:.5">YOUR ORDER</span>
+                <div class="line"><span>1 × Big Wac</span><span>6,40</span></div>
+                <div class="line"><span>1 × Fries L</span><span>2,80</span></div>
+                <div class="line"><span>1 × Cola</span><span>2,00</span></div>
+                <div class="total"><span>Total</span><b>€ 11,20</b></div>
+
+                <div class="scan">
+                  <span class="card"></span>
+                  Hold your card to the reader
+                  <div class="waiting">ws://scanner<i>_</i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-head">
+          <h3>Integration Project</h3>
+          <span class="role">2024 — 2025 · Team 18</span>
+        </div>
+        <p>
+          A complete self-order kiosk system, built end to end across four repositories: a
+          Spring Boot backend with JWT auth, roles and Swagger docs, a Next.js kiosk front-end
+          in three languages, a WebSocket service, and a physical card reader written in
+          embedded C++ on PlatformIO. Guests filter the menu by allergy and diet, build custom
+          menus, and pay by holding their card to the scanner — while an admin dashboard tracks
+          scans, popular items and allergy statistics.
+        </p>
+        <div class="stack">
+          <span>Java · Spring Boot</span><span>Next.js</span><span>WebSockets</span><span>Embedded C++</span><span>PostgreSQL</span><span>Cucumber</span>
+        </div>
+        <div class="links">
+          <a href="https://github.com/JackvanHecke/Wacdonalds-2024-2025-Kopie" target="_blank" rel="noopener">Source ↗</a>
+        </div>
+      </article>
+
+      <!-- ---------------------------------------------- Recall -->
+      <article class="project grow" style="--glow: rgba(124,111,240,0.5)">
+        <div class="device">
+          <div class="notch"></div>
+          <div class="screen m-recall">
+            <div class="ui">
+              <div class="ui-top">
+                <span class="ui-h">Events</span>
+                <span class="ui-k">+ new</span>
+              </div>
+
+              <div class="cover"><em>Rooftop session</em></div>
+
+              <div class="ui-card">
+                <div class="when">▦ Fri · 22:00 · Leuven</div>
+                <div class="ui-line" style="width:72%"></div>
+                <div class="ui-line" style="width:48%;height:.5em"></div>
+              </div>
+
+              <div class="ui-card">
+                <div class="when">▦ Sat · 14:00 · Bruges</div>
+                <div class="ui-line" style="width:58%"></div>
+                <div class="ui-line" style="width:66%;height:.5em"></div>
+              </div>
+
+              <div class="cta">Join event</div>
+
+              <div class="ui-tabs"><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-head">
+          <h3>Recall</h3>
+          <span class="role">2025 — 2026 · Mobile</span>
+        </div>
+        <p>
+          A cross-platform mobile app for creating, browsing and joining events, with its own
+          sign-up and login flow and a camera integration. Built on Expo Router with a
+          TypeScript codebase, and verified with Cypress and Gherkin scenarios instead of manual
+          clicking.
+        </p>
+        <div class="stack">
+          <span>Expo Router</span><span>TypeScript</span><span>Cypress</span><span>Gherkin</span>
+        </div>
+        <div class="links">
+          <a href="https://github.com/JackvanHecke/Recall-Mobile-App-2025-2026-Kopie" target="_blank" rel="noopener">Source ↗</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== PLATFORM -->
+<section id="platform">
+  <div class="wrap">
+    <div class="section-head grow">
+      <p class="eyebrow">02 — Platform &amp; infrastructure</p>
+      <h2 class="title">The machinery <em>underneath</em>.</h2>
+      <p class="lede">
+        Pipelines, automation and systems work — the parts nobody sees until they break.
+      </p>
+    </div>
+
+    <div class="work-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr))">
+
+      <!-- ---------------------------------------------- app-distribution -->
+      <article class="project grow" style="--glow: rgba(126,231,167,0.5)">
+        <div class="device device--pane">
+          <div class="screen m-pipe">
+            <div class="ui">
+              <div class="bar">
+                <i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
+                <span style="margin-left:.6em">collect.sh — app-distribution</span>
+              </div>
+
+              <div class="flow">
+                <div class="node"><b>◧</b>private repo</div>
+                <span class="arrow">→</span>
+                <div class="node"><b>⚙</b>Actions</div>
+                <span class="arrow">→</span>
+                <div class="node"><b>▤</b>IPA</div>
+                <span class="arrow">→</span>
+                <div class="node"><b>↧</b>AltStore</div>
+              </div>
+
+              <div class="log">
+                <div><span class="ok">✓</span> build #42 · snusscounter · 18.4 MB</div>
+                <div><span class="ok">✓</span> build #17 · agora · 14.1 MB</div>
+                <div><span class="ok">✓</span> build #09 · dispatch · 13.7 MB</div>
+                <div class="dim">… apps.json written · source refreshed</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-head">
+          <h3>app-distribution</h3>
+          <span class="role">CI/CD · public</span>
+        </div>
+        <p>
+          A self-built distribution channel for iOS. Every push to <code>main</code> in a private
+          app repository makes GitHub Actions produce an unsigned IPA with an auto-incrementing
+          serial. A collector workflow pulls the latest build from each repository every half
+          hour and writes an <code>apps.json</code> source that AltStore, SideStore and
+          LiveContainer read — so devices update themselves while the source code stays private.
+        </p>
+        <div class="stack">
+          <span>GitHub Actions</span><span>Bash</span><span>xcodebuild</span><span>AltStore source</span>
+        </div>
+        <div class="links">
+          <a href="https://github.com/JackvanHecke/app-distribution" target="_blank" rel="noopener">Source ↗</a>
+        </div>
+      </article>
+
+      <!-- ---------------------------------------------- SolliciteerBot -->
+      <article class="project grow" style="--glow: rgba(10,102,194,0.5)">
+        <div class="device device--pane">
+          <div class="screen m-bot">
+            <div class="ui">
+              <div class="side">
+                <div class="lights">
+                  <i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
+                </div>
+                <span class="item on">▸ Vacancies</span>
+                <span class="item">▸ Profile</span>
+                <span class="item">▸ Criteria</span>
+                <span class="item">▸ Cover letter</span>
+                <span class="item">▸ Log</span>
+              </div>
+              <div class="main">
+                <div class="ui-row" style="justify-content:space-between">
+                  <span style="font-weight:600;font-size:1.2em">Easy Apply</span>
+                  <span style="font-family:var(--mono);font-size:.9em;opacity:.5">14 matches</span>
+                </div>
+                <div class="job"><span class="ui-sq"></span><div style="flex:1"><div class="ui-line" style="width:72%"></div></div><span class="st ok">applied</span></div>
+                <div class="job"><span class="ui-sq"></span><div style="flex:1"><div class="ui-line" style="width:58%"></div></div><span class="st ok">applied</span></div>
+                <div class="job"><span class="ui-sq"></span><div style="flex:1"><div class="ui-line" style="width:66%"></div></div><span class="st run">running…</span></div>
+                <div class="job"><span class="ui-sq"></span><div style="flex:1"><div class="ui-line" style="width:49%"></div></div><span class="st skip">off criteria</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-head">
+          <h3>SolliciteerBot</h3>
+          <span class="role">macOS app</span>
+        </div>
+        <p>
+          A desktop app that walks through LinkedIn Easy Apply vacancies, checks them against
+          your own criteria and only fills in the ones that match, using your CV and cover
+          letter. It runs in its own window so passkeys and Touch ID keep working, and keeps a
+          log of everything it submitted.
+        </p>
+        <div class="stack">
+          <span>Electron</span><span>Node.js</span><span>macOS arm64</span><span>Automation</span>
+        </div>
+        <div class="links"><span>Private project</span></div>
+      </article>
+
+      <!-- ---------------------------------------------- Server management -->
+      <article class="project grow" style="--glow: rgba(86,207,225,0.4)">
+        <div class="device device--pane">
+          <div class="screen m-sec">
+            <div class="ui">
+              <span class="ui-k">nessus — scan report</span>
+              <div class="req">
+                <div><span class="code c200">OK</span><span class="path">sshd · key-only auth enforced</span></div>
+                <div><span class="code c401">MED</span><span class="path">openssl · update available</span></div>
+                <div><span class="code c200">OK</span><span class="path">ufw · default deny incoming</span></div>
+                <div><span class="code c403">HIGH</span><span class="path">postgres · listening on 0.0.0.0</span></div>
+                <div><span class="code c200">OK</span><span class="path">fail2ban · active, 3 jails</span></div>
+              </div>
+              <div class="checks">
+                <span>Users &amp; permissions</span><span>Service hardening</span>
+                <span>Firewall rules</span><span>Backup scripts</span>
+                <span>Log rotation</span><span>Vulnerability scans</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-head">
+          <h3>Server Management</h3>
+          <span class="role">2023 — 2025 · Linux</span>
+        </div>
+        <p>
+          Hands-on Linux administration: configuring the system, services and network layers
+          from the ground up and documenting every decision, then scanning the result for
+          vulnerabilities with Nessus (NASL) and automating the recurring work with shell
+          scripts.
+        </p>
+        <div class="stack">
+          <span>Linux</span><span>Bash</span><span>Nessus · NASL</span><span>PostgreSQL</span>
+        </div>
+        <div class="links"><span>Private repository</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== SIDE PROJECTS -->
+<section id="side" class="band">
+  <div class="wrap">
+    <div class="section-head grow">
+      <p class="eyebrow">03 — My own work</p>
+      <span class="brand-stamp">JAVAC · personal apps</span>
+      <h2 class="title">Built after hours, under my <em>own</em> name.</h2>
+      <p class="lede">
+        Separate from the team projects above: these are mine end to end — idea, design, code,
+        build and distribution. Seven React Native apps (Expo, SDK 54) in TypeScript, each one
+        solving something that annoyed me personally, all running on real devices through the
+        pipeline I built for them. The source stays private, so the screens below are rebuilt
+        by hand in plain HTML and CSS.
+      </p>
+    </div>
+
+    <div class="work-grid work-grid--side">
+
+      <!-- ---------------------------------------------- anima -->
+      <article class="project grow" style="--glow: rgba(55,226,176,0.55)">
+        <div class="device">
+          <div class="notch"></div>
+          <div class="screen m-anima">
+            <div class="ui">
+              <div class="ui-top">
+                <span class="ui-h">Today</span>
+                <span class="ui-k">tue 14</span>
+              </div>
+
+              <div class="ring ring--big">
+                <b>82<em>Readiness</em></b>
+              </div>
+
+              <div class="mini">
+                <div class="ring" style="background: conic-gradient(#38bdf8 0 68%, rgba(255,255,255,.08) 68%)"></div>
+                <div class="ring" style="background: conic-gradient(#8b7bf0 0 41%, rgba(255,255,255,.08) 41%)"></div>
+                <div class="ring" style="background: conic-gradient(#f5b14c 0 88%, rgba(255,255,255,.08) 88%)"></div>
+                <div class="ring" style="background: conic-gradient(#ff7a90 0 55%, rgba(255,255,255,.08) 55%)"></div>
+              </div>
+
+              <div class="ui-card">
+                <div class="ui-row">
+                  <span class="ui-sq" style="width:2.4em;height:2.4em;background:linear-gradient(140deg,#8b7bf0,#38bdf8)"></span>
+                  <div style="flex:1">
+                    <div class="ui-line" style="width:72%"></div>
+                    <div class="ui-line" style="width:44%;margin-top:.45em;height:.5em"></div>
+                  </div>
+                  <span style="opacity:.5">›</span>
+                </div>
+                <div class="ui-spark">
+                  <i style="height:38%"></i><i style="height:62%"></i><i style="height:47%"></i>
+                  <i style="height:84%"></i><i style="height:71%"></i><i style="height:96%"></i>
+                  <i style="height:58%"></i>
+                </div>
+              </div>
+
+              <div class="ui-tabs"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-head">
+          <h3>anima</h3>
+          <span class="role">Health coach</span>
+        </div>
+        <p>
+          Reads Apple Watch data through HealthKit and turns it into a daily plan. A readiness
+          engine weighs sleep, weekly sleep debt and resting heart rate against your own
+          baseline, then adapts training, calories, macros and run fueling to it.
+        </p>
+        <div class="stack">
+          <span>Expo SDK 54</span><span>HealthKit</span><span>Jest</span>
+        </div>
+        <div class="links"><span>Private repo · 49 tests</span></div>
+      </article>
+
+      <!-- ---------------------------------------------- SnussCounter -->
+      <article class="project grow" style="--glow: rgba(122,92,255,0.55)">
+        <div class="device">
+          <div class="notch"></div>
+          <div class="screen m-snus">
+            <div class="ui">
+              <div class="ui-top">
+                <span class="ui-h">SnussCounter</span>
+                <span class="ui-k">⚙</span>
+              </div>
+
+              <div class="ui-card hero-card">
+                <span style="opacity:.8;font-size:1.05em">Today</span>
+                <b>6<span style="font-size:.42em;opacity:.75">/10</span></b>
+                <div class="ui-bar"><i></i></div>
+              </div>
+
+              <div class="ui-row" style="gap:.5em">
+                <span class="chip">🔥 12 days</span>
+                <span class="chip">🥈 30</span>
+                <span class="chip">🩸 34%</span>
+              </div>
+
+              <div class="ui-card">
+                <span class="ui-k">16 weeks</span>
+                <div class="ui-heat">
+                  <i style="background:#e8edf4"></i><i style="background:#cddffb"></i><i style="background:#9dbdf8"></i><i style="background:#e8edf4"></i><i style="background:#6a9df5"></i><i style="background:#cddffb"></i><i style="background:#2f6bff"></i>
+                  <i style="background:#cddffb"></i><i style="background:#e8edf4"></i><i style="background:#9dbdf8"></i><i style="background:#6a9df5"></i><i style="background:#e8edf4"></i><i style="background:#cddffb"></i><i style="background:#9dbdf8"></i>
+                  <i style="background:#6a9df5"></i><i style="background:#2f6bff"></i><i style="background:#cddffb"></i><i style="background:#e8edf4"></i><i style="background:#9dbdf8"></i><i style="background:#cddffb"></i><i style="background:#e8edf4"></i>
+                  <i style="background:#e8edf4"></i><i style="background:#9dbdf8"></i><i style="background:#cddffb"></i><i style="background:#6a9df5"></i><i style="background:#cddffb"></i><i style="background:#e8edf4"></i><i style="background:#9dbdf8"></i>
+                  <i style="background:#cddffb"></i><i style="background:#e8edf4"></i><i style="background:#e8edf4"></i><i style="background:#9dbdf8"></i><i style="background:#2f6bff"></i><i style="background:#6a9df5"></i><i style="background:#cddffb"></i>
+                </div>
+              </div>
+
+              <div class="ui-tabs"><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-head">
+          <h3>SnussCounter</h3>
+          <span class="role">Habit tracker</span>
+        </div>
+        <p>
+          Cutting down on nicotine with daily goals, streaks and a GitHub-style heatmap. Three
+          tracking modes, 40+ brands with nicotine per unit, a decay model, native iOS widgets
+          and a leaderboard for friends.
+        </p>
+        <div class="stack">
+          <span>Expo</span><span>Swift WidgetKit</span><span>Supabase</span>
+        </div>
+        <div class="links"><span>Private repo</span></div>
+      </article>
+
+      <!-- ---------------------------------------------- Agora -->
+      <article class="project grow" style="--glow: rgba(255,255,255,0.4)">
+        <div class="device">
+          <div class="notch"></div>
+          <div class="screen m-agora">
+            <div class="ui">
+              <div class="masthead">AGORA</div>
+              <div class="dateline"><span>Issue 14</span><span>Week 31</span></div>
+
+              <div class="head">The trip to Lisbon, in five photos</div>
+              <div class="photo"></div>
+
+              <div class="cols">
+                <div>
+                  <div class="ui-line" style="width:100%"></div>
+                  <div class="ui-line" style="width:92%;margin-top:.4em"></div>
+                  <div class="ui-line" style="width:97%;margin-top:.4em"></div>
+                  <div class="ui-line" style="width:64%;margin-top:.4em"></div>
+                </div>
+                <div>
+                  <div class="ui-line" style="width:88%"></div>
+                  <div class="ui-line" style="width:100%;margin-top:.4em"></div>
+                  <div class="ui-line" style="width:71%;margin-top:.4em"></div>
+                  <div class="ui-line" style="width:95%;margin-top:.4em"></div>
+                </div>
+              </div>
+
+              <div class="head" style="font-size:1.5em;border-top:1px solid rgba(0,0,0,.2);padding-top:.5em">
+                Poll: who cooks on Saturday?
+              </div>
+              <div class="ui-row" style="gap:.4em">
+                <div class="ui-bar" style="flex:1;background:rgba(0,0,0,.1)"><i style="width:64%;background:#0a0a0a"></i></div>
+                <span style="font-size:.9em;opacity:.6">64%</span>
+              </div>
+
+              <div class="ui-tabs"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-head">
+          <h3>Agora</h3>
+          <span class="role">Social</span>
+        </div>
+        <p>
+          A private weekly newspaper for a group of friends, in black-and-white print style.
+          Everyone submits articles, photos, events and polls; one admin decides what makes the
+          issue. Locked down per group with Row Level Security and GDPR-ready by design.
+        </p>
+        <div class="stack">
+          <span>Expo Router</span><span>Supabase RLS</span><span>PostgreSQL</span>
+        </div>
+        <div class="links"><span>Private repo</span></div>
+      </article>
+
+      <!-- ---------------------------------------------- Dispatch -->
+      <article class="project grow" style="--glow: rgba(245,177,76,0.5)">
+        <div class="device">
+          <div class="notch"></div>
+          <div class="screen m-dispatch">
+            <div class="ui">
+              <div class="push">
+                <span class="ui-sq"></span>
+                <span>
+                  <b>Time to shine ✨</b>
+                  <em>You have 2 minutes</em>
+                </span>
+              </div>
+
+              <div class="ui-top">
+                <span class="ui-h">Lisbon</span>
+                <span class="ui-k">day 4</span>
+              </div>
+
+              <div class="faces">
+                <i style="background:linear-gradient(140deg,#f5b14c,#ec6a5e)"></i>
+                <i style="background:linear-gradient(140deg,#56cfe1,#3b82f6)"></i>
+                <i style="background:linear-gradient(140deg,#7ee7a7,#22a06b)"></i>
+                <i style="background:linear-gradient(140deg,#a78bfa,#6d5ae0)"></i>
+              </div>
+
+              <div class="album">
+                <i style="background:linear-gradient(150deg,#f7c17a,#d97757)"></i>
+                <i style="background:linear-gradient(150deg,#9fd8e8,#4a90b8)"></i>
+                <i style="background:linear-gradient(150deg,#c9e5c1,#5e9c6a)"></i>
+                <i style="background:linear-gradient(150deg,#d8c7ee,#8567c4)"></i>
+                <i style="background:linear-gradient(150deg,#f2d0c9,#c47f6f)"></i>
+                <i style="background:linear-gradient(150deg,#cfd8e3,#6c7f96)"></i>
+                <i style="background:linear-gradient(150deg,#f7e2a1,#c9a03f)"></i>
+                <i style="background:linear-gradient(150deg,#bfe3d6,#4f9c85)"></i>
+                <i style="background:linear-gradient(150deg,#e8c8d8,#b3688f)"></i>
+              </div>
+
+              <div class="ui-tabs"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-head">
+          <h3>Dispatch</h3>
+          <span class="role">Family &amp; travel</span>
+        </div>
+        <p>
+          BeReal, but for your family on a trip. At a random moment each day everyone gets a
+          "Time to shine" push, takes a photo, and it lands in a shared live album — with an
+          Android home-screen widget showing the latest one.
+        </p>
+        <div class="stack">
+          <span>Expo</span><span>Supabase Storage</span><span>Push</span>
+        </div>
+        <div class="links"><span>Private repo</span></div>
+      </article>
+
+      <!-- ---------------------------------------------- Lumina -->
+      <article class="project grow" style="--glow: rgba(232,137,158,0.5)">
+        <div class="device">
+          <div class="notch"></div>
+          <div class="screen m-lumina">
+            <div class="ui">
+              <div class="ui-top">
+                <span class="ui-h">Today</span>
+                <span class="ui-k">♡ 12</span>
+              </div>
+
+              <div class="band">
+                <span style="font-size:.95em;opacity:.8;letter-spacing:.1em">MORNING</span>
+                <div style="font-size:1.5em;font-weight:600;margin-top:.2em">3 products due</div>
+              </div>
+
+              <div class="ui-card prod">
+                <div class="ui-row">
+                  <span class="ui-sq" style="background:linear-gradient(140deg,#f7d9e1,#e8899e)"></span>
+                  <div style="flex:1">
+                    <div class="ui-line" style="width:78%"></div>
+                    <div class="ui-line" style="width:48%;margin-top:.4em;height:.5em"></div>
+                  </div>
+                  <span class="time">08:00</span>
+                </div>
+                <div class="ui-row">
+                  <span class="ui-sq" style="background:linear-gradient(140deg,#e6e3f5,#a99ad6)"></span>
+                  <div style="flex:1">
+                    <div class="ui-line" style="width:64%"></div>
+                    <div class="ui-line" style="width:56%;margin-top:.4em;height:.5em"></div>
+                  </div>
+                  <span class="heart">♥</span>
+                </div>
+                <div class="ui-row">
+                  <span class="ui-sq" style="background:linear-gradient(140deg,#fde9c9,#e0b063)"></span>
+                  <div style="flex:1">
+                    <div class="ui-line" style="width:84%"></div>
+                    <div class="ui-line" style="width:40%;margin-top:.4em;height:.5em"></div>
+                  </div>
+                  <span class="time">SPF</span>
+                </div>
+              </div>
+
+              <div class="ui-card">
+                <div class="ui-row">
+                  <span style="font-size:1.6em">▣</span>
+                  <div class="ui-line" style="flex:1"></div>
+                </div>
+              </div>
+
+              <div class="ui-tabs"><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-head">
+          <h3>Lumina</h3>
+          <span class="role">Routine</span>
+        </div>
+        <p>
+          Tells you which skincare product to use and when. Live search across thousands of real
+          products through the Open Beauty Facts API — by name, brand or barcode, scannable with
+          the camera — with a category guide explaining what each one is for.
+        </p>
+        <div class="stack">
+          <span>Expo</span><span>expo-camera</span><span>Open Beauty Facts</span>
+        </div>
+        <div class="links"><span>Private repo</span></div>
+      </article>
+
+      <!-- ---------------------------------------------- Vigor -->
+      <article class="project grow" style="--glow: rgba(43,182,115,0.55)">
+        <div class="device">
+          <div class="notch"></div>
+          <div class="screen m-vigor">
+            <div class="ui">
+              <div class="ui-top">
+                <span class="ui-h">Today</span>
+                <span class="ui-k">3/5</span>
+              </div>
+
+              <div class="ui-bar"><i></i></div>
+
+              <div class="ui-card">
+                <div class="ui-row">
+                  <span class="check on">✓</span>
+                  <div style="flex:1"><div class="ui-line" style="width:62%"></div></div>
+                  <span style="font-size:.95em;opacity:.5;font-family:var(--mono)">1000 IU</span>
+                </div>
+                <div class="ui-row">
+                  <span class="check on">✓</span>
+                  <div style="flex:1"><div class="ui-line" style="width:74%"></div></div>
+                  <span style="font-size:.95em;opacity:.5;font-family:var(--mono)">2 caps</span>
+                </div>
+                <div class="ui-row">
+                  <span class="check on">✓</span>
+                  <div style="flex:1"><div class="ui-line" style="width:52%"></div></div>
+                  <span style="font-size:.95em;opacity:.5;font-family:var(--mono)">5 g</span>
+                </div>
+                <div class="ui-row">
+                  <span class="check"></span>
+                  <div style="flex:1"><div class="ui-line" style="width:68%"></div></div>
+                  <span style="font-size:.95em;opacity:.5;font-family:var(--mono)">400 mg</span>
+                </div>
+                <div class="ui-row">
+                  <span class="check"></span>
+                  <div style="flex:1"><div class="ui-line" style="width:44%"></div></div>
+                  <span style="font-size:.95em;opacity:.5;font-family:var(--mono)">1 tab</span>
+                </div>
+              </div>
+
+              <div class="ui-card" style="background:linear-gradient(115deg,#2bb673,#dfa046);color:#fff">
+                <span style="font-size:1.1em;font-weight:600">Add a note</span>
+                <span style="font-size:.95em;opacity:.85">Energy, sleep, changes</span>
+              </div>
+
+              <div class="ui-tabs"><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-head">
+          <h3>Vigor</h3>
+          <span class="role">Supplements</span>
+        </div>
+        <p>
+          Spun out of Lumina into its own app: a daily supplement checklist with barcode lookup
+          across the Open Food, Products and Beauty Facts databases, per-weekday reminders and a
+          progress log. Shares one Supabase project with Lumina, but with its own tables.
+        </p>
+        <div class="stack">
+          <span>Expo</span><span>Supabase</span><span>expo-notifications</span>
+        </div>
+        <div class="links"><span>Private repo</span></div>
+      </article>
+
+      <!-- ---------------------------------------------- Simple Save -->
+      <article class="project grow" style="--glow: rgba(16,185,129,0.5)">
+        <div class="device">
+          <div class="notch"></div>
+          <div class="screen m-save">
+            <div class="ui">
+              <div class="ui-top">
+                <span class="ui-h">My goal</span>
+                <span class="ui-k">€1,240</span>
+              </div>
+
+              <div class="ui-card">
+                <div class="gauge"><b>62%</b></div>
+                <div class="ui-row" style="justify-content:space-between">
+                  <span style="font-size:1em;opacity:.55">Saved</span>
+                  <span style="font-size:1.15em;font-weight:600">€ 770</span>
+                </div>
+              </div>
+
+              <div class="goal">
+                <i></i>
+                <em>€ 470 to go</em>
+              </div>
+
+              <div class="ui-card">
+                <div class="ui-row">
+                  <span class="ui-sq" style="width:2.2em;height:2.2em;background:linear-gradient(140deg,#10b981,#06b6d4)"></span>
+                  <div style="flex:1"><div class="ui-line" style="width:56%"></div></div>
+                  <span style="font-size:1em;font-weight:600">+ € 50</span>
+                </div>
+                <div class="ui-row">
+                  <span class="ui-sq" style="width:2.2em;height:2.2em;background:#eef2f8"></span>
+                  <div style="flex:1"><div class="ui-line" style="width:44%"></div></div>
+                  <span style="font-size:1em;font-weight:600">+ € 20</span>
+                </div>
+              </div>
+
+              <div class="ui-tabs"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-head">
+          <h3>Simple Save</h3>
+          <span class="role">Savings goals</span>
+        </div>
+        <p>
+          Set a goal for something you want, import a photo whose background is cut out
+          on-device, and watch a gauge fill while the photo floods from the bottom up. No
+          backend, no account — everything stays on the phone.
+        </p>
+        <div class="stack">
+          <span>Expo SDK 54</span><span>upng-js</span><span>Offline</span>
+        </div>
+        <div class="links"><span>Private repo</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== EARLY -->
+<section id="early">
+  <div class="wrap">
+    <div class="section-head grow">
+      <p class="eyebrow">04 — Where it started</p>
+      <h2 class="title">The <em>first</em> lines.</h2>
+    </div>
+
+    <div class="dept grow">
+      <article>
+        <span class="yr">2023 — 2024</span>
+        <h3>Pygame</h3>
+        <p>
+          Small games in Python — a racing game, collision detection, sound and hand-rolled
+          drawing routines. The year "how does a game loop actually work?" became a real
+          question.
+        </p>
+        <div class="stack"><span>Python</span><span>Pygame</span></div>
+        <a class="src" href="https://github.com/JackvanHecke/pygame23-24-kopie" target="_blank" rel="noopener">Source ↗</a>
+      </article>
+
+      <article>
+        <span class="yr">2023 — 2024</span>
+        <h3>Data analysis &amp; machine learning</h3>
+        <p>
+          Coursework in Python and Jupyter: cleaning and joining datasets, querying them in SQL,
+          and building the first models — the reason Data Analyst is a role I actually enjoy
+          taking on in a team.
+        </p>
+        <div class="stack"><span>Python</span><span>Jupyter</span><span>SQL</span><span>pandas</span></div>
+      </article>
+
+      <article>
+        <span class="yr">2026</span>
+        <h3>Neural AI — internship</h3>
+        <p>
+          Four months at an AI startup in Malta, contributing to complex web applications built
+          with React.js and Supabase, in a hybrid team.
+        </p>
+        <div class="stack"><span>React.js</span><span>Supabase</span><span>Startup</span></div>
+      </article>
+
+      <article>
+        <span class="yr">github.com/JackvanHecke</span>
+        <h3>Everything else</h3>
+        <p>
+          Coursework, experiments and repositories that never grew into a project page. The
+          public ones are all on my GitHub profile.
+        </p>
+        <div class="stack"><span>Java</span><span>TypeScript</span><span>Python</span><span>Shell</span></div>
+        <a class="src" href="https://github.com/JackvanHecke?tab=repositories" target="_blank" rel="noopener">All repositories ↗</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== TOOLKIT -->
+<section id="stack">
+  <div class="wrap">
+    <div class="section-head grow">
+      <p class="eyebrow">05 — Toolkit</p>
+      <h2 class="title">What I <em>work</em> with.</h2>
+    </div>
+
+    <div class="organism grow">
+      <div class="organ">
+        <h4>Back-end</h4>
+        <ul>
+          <li>Java &amp; Spring Boot</li>
+          <li>Python</li>
+          <li>Node.js</li>
+          <li>REST &amp; OpenAPI</li>
+          <li>JWT &amp; role-based auth</li>
+        </ul>
+      </div>
+      <div class="organ">
+        <h4>Data</h4>
+        <ul>
+          <li>SQL &amp; PostgreSQL</li>
+          <li>Data analysis in Python</li>
+          <li>JPA / Hibernate · Prisma</li>
+          <li>Supabase (Auth, RLS, Storage)</li>
+          <li>Schema design &amp; migrations</li>
+        </ul>
+      </div>
+      <div class="organ">
+        <h4>Front-end</h4>
+        <ul>
+          <li>React &amp; Next.js</li>
+          <li>TypeScript</li>
+          <li>React Native · Expo</li>
+          <li>HTML / CSS</li>
+          <li>SVG &amp; animation</li>
+        </ul>
+      </div>
+      <div class="organ">
+        <h4>Platform</h4>
+        <ul>
+          <li>Docker &amp; Compose</li>
+          <li>GitHub Actions</li>
+          <li>Azure</li>
+          <li>Linux &amp; Bash</li>
+          <li>xcodebuild &amp; sideloading</li>
+        </ul>
+      </div>
+      <div class="organ">
+        <h4>How I work</h4>
+        <ul>
+          <li>Product Owner</li>
+          <li>Data Analyst</li>
+          <li>BDD with Gherkin</li>
+          <li>Jest &amp; Cypress</li>
+          <li>GDPR by design</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== PATH -->
+<section id="path">
+  <div class="wrap">
+    <div class="section-head grow">
+      <p class="eyebrow">06 — Path</p>
+      <h2 class="title">How I got <em>here</em>.</h2>
+    </div>
+
+    <div class="vine grow">
+      <div class="node">
+        <span class="when">Feb — May 2026</span>
+        <h3>Full-Stack Developer Intern <small>· Neural AI, Malta (hybrid)</small></h3>
+        <p>Contributed to complex web applications using React.js and Supabase at an AI startup.</p>
+      </div>
+      <div class="node">
+        <span class="when">2023 — 2026</span>
+        <h3>Bachelor of Applied Computer Science <small>· UCLL, Leuven</small></h3>
+        <p>Software Development. Third and final year, graduating in 2026.</p>
+      </div>
+      <div class="node">
+        <span class="when">2024 — present</span>
+        <h3>Model <small>· Modelsonline</small></h3>
+        <p>Commercial, fashion and event shoots for a range of brands and clients.</p>
+      </div>
+      <div class="node">
+        <span class="when">2023 — present</span>
+        <h3>Student Server <small>· Mise en Place</small></h3>
+        <p>Formal events, banquets and corporate receptions — teamwork under time pressure.</p>
+      </div>
+      <div class="node">
+        <span class="when">2023 — 2024</span>
+        <h3>Student Employee <small>· Lab9</small></h3>
+        <p>Helping customers with purchases and basic technical troubleshooting.</p>
+      </div>
+      <div class="node">
+        <span class="when">July 2022</span>
+        <h3>Host <small>· Tomorrowland, Global Journey</small></h3>
+        <p>Guest logistics and hospitality at a large-scale international event.</p>
+      </div>
+    </div>
+
+    <div class="cta-row grow" style="margin-top:1rem">
+      <a class="btn btn--seed" href="cv.html">Read the full CV →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow grow">07 — Contact</p>
+    <h2 class="display grow">Let's build <em>something</em>.</h2>
+    <p class="lede grow">
+      Looking for a junior full-stack developer who ships his own work end to end? I'd like to
+      hear from you.
+    </p>
+
+    <div class="contact-grid grow">
+      <div>
+        <span class="lbl">Email</span>
+        <a href="mailto:jackvanhecke1@gmail.com">jackvanhecke1@gmail.com</a>
+      </div>
+      <div>
+        <span class="lbl">Phone</span>
+        <a href="tel:+32490432550">+32 490 43 25 50</a>
+      </div>
+      <div>
+        <span class="lbl">GitHub</span>
+        <a href="https://github.com/JackvanHecke" target="_blank" rel="noopener">@JackvanHecke</a>
+      </div>
+      <div>
+        <span class="lbl">LinkedIn</span>
+        <a href="https://www.linkedin.com/in/jack-van-hecke-mvp/" target="_blank" rel="noopener">jack-van-hecke-mvp</a>
+      </div>
+      <div>
+        <span class="lbl">Location</span>
+        <p>Bouwel, Belgium</p>
+      </div>
+      <div>
+        <span class="lbl">CV</span>
+        <a href="cv.html">Online &amp; as PDF</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot wrap">
+  <span>© 2026 Jack Van Hecke</span>
+  <span>Hand-built · GitHub Pages</span>
+  <a href="#top" style="color:inherit;text-decoration:none">Back to top ↑</a>
+</footer>
+
+<script>
+(() => {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* --- Reveal on scroll ---------------------------------------------- */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+  document.querySelectorAll('.grow').forEach((el) => io.observe(el));
+
+  /* --- Mycelium: roots growing slowly through the background ---------- */
+  const cv = document.getElementById('roots');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  let w, h, dpr, tips = [], raf = null;
+
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const newTip = () => ({
+    x: rand(0, w),
+    y: rand(0, h),
+    a: rand(0, Math.PI * 2),
+    life: rand(140, 420),
+    width: rand(0.35, 1.1),
+    hue: Math.random() < 0.62 ? [126, 231, 167] : [86, 207, 225],
+  });
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = cv.clientWidth; h = cv.clientHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    tips = [];
+    const count = Math.round(Math.min(16, Math.max(6, w / 130)));
+    for (let i = 0; i < count; i++) tips.push(newTip());
+  }
+
+  function step() {
+    // fade very slowly, so the traces stay behind as a network
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(0,0,0,0.006)';
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'source-over';
+
+    for (let i = tips.length - 1; i >= 0; i--) {
+      const t = tips[i];
+      const px = t.x, py = t.y;
+
+      // the heading meanders organically, with a slight upward drift
+      t.a += rand(-0.28, 0.28);
+      t.x += Math.cos(t.a) * 1.5;
+      t.y += Math.sin(t.a) * 1.5 - 0.06;
+      t.life--;
+
+      const [r, g, b] = t.hue;
+      ctx.strokeStyle = 'rgba(' + r + ',' + g + ',' + b + ',0.075)';
+      ctx.lineWidth = t.width;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(t.x, t.y);
+      ctx.stroke();
+
+      // branch now and then, the way mycelium does
+      if (Math.random() < 0.014 && tips.length < 46) {
+        tips.push(Object.assign({}, t, {
+          a: t.a + rand(-1.1, 1.1),
+          life: t.life * 0.6,
+          width: t.width * 0.72,
+        }));
+      }
+
+      // a node at the branch
+      if (Math.random() < 0.006) {
+        ctx.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',0.16)';
+        ctx.beginPath();
+        ctx.arc(t.x, t.y, t.width * 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (t.life <= 0 || t.x < -60 || t.x > w + 60 || t.y < -60 || t.y > h + 60) {
+        tips.splice(i, 1);
+      }
+    }
+
+    // always seed a little new life
+    if (tips.length < 8) tips.push(newTip());
+
+    raf = requestAnimationFrame(step);
+  }
+
+  function start() { if (raf === null) raf = requestAnimationFrame(step); }
+  function stop() { if (raf !== null) { cancelAnimationFrame(raf); raf = null; } }
+
+  if (reduced) {
+    cv.style.display = 'none';
+  } else {
+    resize();
+    start();
+    window.addEventListener('resize', () => { stop(); resize(); start(); });
+    document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  }
+})();
+</script>
+
 </body>
 </html>
