@@ -11,6 +11,16 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jackvanhecke.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237ee7a7'/%3E%3Cstop offset='1' stop-color='%2356cfe1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23060a08'/%3E%3Cpath d='M16 6c5 3 8 6 8 10a8 8 0 1 1-16 0c0-4 3-7 8-10z' fill='url(%23g)'/%3E%3C/svg%3E">
+<script>
+/* Vroeg zetten, anders flitst het verkeerde thema even door. */
+(() => {
+  try {
+    const saved = localStorage.getItem('theme');
+    document.documentElement.dataset.theme =
+      saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+})();
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -32,6 +42,20 @@
       <a href="cv.html">CV</a>
       <a href="#contact">Contact</a>
     </nav>
+      <button class="theme-toggle" type="button" role="switch" aria-checked="true"
+              aria-label="Switch between dark and light">
+        <span class="track">
+          <svg class="ico sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 1.6v2.6M12 19.8v2.6M4.2 4.2l1.9 1.9M17.9 17.9l1.9 1.9M1.6 12h2.6M19.8 12h2.6M4.2 19.8l1.9-1.9M17.9 6.1l1.9-1.9"/>
+          </svg>
+          <svg class="ico moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.7 14.6A9 9 0 1 1 9.4 3.3a7.2 7.2 0 0 0 11.3 11.3z"/>
+          </svg>
+          <span class="knob"></span>
+        </span>
+      </button>
   </div>
 </header>
 
@@ -1250,10 +1274,73 @@
   </div>
 </section>
 
+<!-- ===================================================== OFF THE CLOCK -->
+<section id="about">
+  <div class="wrap">
+    <div class="section-head grow">
+      <p class="eyebrow">07 — Off the clock</p>
+      <h2 class="title">Things that don't <em>compile</em>.</h2>
+    </div>
+
+    <div class="about-grid grow">
+      <div class="streak">
+        <span class="lbl">Duolingo · Danish</span>
+        <div class="count">
+          <b id="streak-days">682</b>
+          <span class="flame" aria-hidden="true">🔥</span>
+          <span class="unit">days in a row</span>
+        </div>
+        <p>
+          Yes, Danish. No, I have not been to Denmark. At this point I'm not learning a
+          language, I'm in a hostage situation with an owl.
+        </p>
+        <p>
+          I still can't ask for <span class="da">rødgrød med fløde</span> without sounding
+          like I'm gargling a potato, and I've quietly accepted that
+          <span class="da">halvfems</span> means ninety because it is "half of the fifth
+          twenty". Danish counts in twenties. In 2026. Meanwhile the number that keeps
+          going up is this one.
+        </p>
+      </div>
+
+      <div class="about-facts">
+        <div>
+          <span class="k">On set</span>
+          <p class="v">
+            <strong>Modelsonline</strong> — commercial, fashion and event shoots. Excellent
+            training in standing still, which is not my natural state.
+          </p>
+        </div>
+        <div>
+          <span class="k">On the floor</span>
+          <p class="v">
+            <strong>Mise en Place</strong> — banquets and corporate receptions. Nothing
+            teaches you about edge cases quite like 200 guests and one coffee machine.
+          </p>
+        </div>
+        <div>
+          <span class="k">In the gym</span>
+          <p class="v">
+            Most mornings. Two of my apps exist purely because I wanted better numbers
+            about it, which is either discipline or a very elaborate procrastination.
+          </p>
+        </div>
+        <div>
+          <span class="k">Elsewhere</span>
+          <p class="v">
+            Travel, music, and an ongoing weakness for rebuilding things that already work
+            fine, just to see how they're put together.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===================================================== CONTACT -->
 <section class="contact" id="contact">
   <div class="wrap">
-    <p class="eyebrow grow">07 — Contact</p>
+    <p class="eyebrow grow">08 — Contact</p>
     <h2 class="display grow">Let's build <em>something</em>.</h2>
     <p class="lede grow">
       Looking for a junior full-stack developer who ships his own work end to end? I'd like to
@@ -1316,13 +1403,27 @@
   let w, h, dpr, tips = [], raf = null;
 
   const rand = (a, b) => a + Math.random() * (b - a);
+
+  // De twee kleuren komen uit de stylesheet, zodat ze het thema volgen.
+  let hues = [[126, 231, 167], [86, 207, 225]], alpha = 0.075;
+  function readPalette() {
+    const cs = getComputedStyle(document.documentElement);
+    const parse = (name, fallback) => {
+      const v = cs.getPropertyValue(name).trim().split(',').map(Number);
+      return v.length === 3 && v.every((n) => !isNaN(n)) ? v : fallback;
+    };
+    hues = [parse('--roots-a', hues[0]), parse('--roots-b', hues[1])];
+    const a = parseFloat(cs.getPropertyValue('--roots-alpha'));
+    if (!isNaN(a)) alpha = a;
+  }
+
   const newTip = () => ({
     x: rand(0, w),
     y: rand(0, h),
     a: rand(0, Math.PI * 2),
     life: rand(140, 420),
     width: rand(0.35, 1.1),
-    hue: Math.random() < 0.62 ? [126, 231, 167] : [86, 207, 225],
+    tone: Math.random() < 0.62 ? 0 : 1,
   });
 
   function resize() {
@@ -1353,8 +1454,8 @@
       t.y += Math.sin(t.a) * 1.5 - 0.06;
       t.life--;
 
-      const [r, g, b] = t.hue;
-      ctx.strokeStyle = 'rgba(' + r + ',' + g + ',' + b + ',0.075)';
+      const [r, g, b] = hues[t.tone];
+      ctx.strokeStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
       ctx.lineWidth = t.width;
       ctx.lineCap = 'round';
       ctx.beginPath();
@@ -1373,7 +1474,7 @@
 
       // a node at the branch
       if (Math.random() < 0.006) {
-        ctx.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',0.16)';
+        ctx.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + (alpha * 2.1) + ')';
         ctx.beginPath();
         ctx.arc(t.x, t.y, t.width * 1.6, 0, Math.PI * 2);
         ctx.fill();
@@ -1396,13 +1497,18 @@
   if (reduced) {
     cv.style.display = 'none';
   } else {
+    readPalette();
     resize();
     start();
+    // bij het omschakelen: nieuwe kleuren, en de oude sporen weg
+    document.addEventListener('themechange', () => { readPalette(); resize(); });
     window.addEventListener('resize', () => { stop(); resize(); start(); });
     document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
   }
 })();
 </script>
+
+<script src="theme.js"></script>
 
 </body>
 </html>

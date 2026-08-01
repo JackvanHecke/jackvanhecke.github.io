@@ -1,0 +1,54 @@
+/* Dag/nacht-schakelaar + de Deense streak.
+   Wordt door beide pagina's geladen; alles is optioneel, dus een pagina
+   zonder streak-teller of zonder knop werkt gewoon. */
+(() => {
+  const root = document.documentElement;
+
+  /* --- Thema ---------------------------------------------------------- */
+  const btn = document.querySelector('.theme-toggle');
+
+  function apply(theme, remember) {
+    root.dataset.theme = theme;
+    if (btn) btn.setAttribute('aria-checked', String(theme === 'dark'));
+    if (remember) {
+      try { localStorage.setItem('theme', theme); } catch (e) { /* privémodus */ }
+    }
+    // het wortelcanvas tekent met andere kleuren per thema
+    document.dispatchEvent(new CustomEvent('themechange', { detail: theme }));
+  }
+
+  apply(root.dataset.theme || 'dark', false);
+
+  if (btn) {
+    btn.addEventListener('click', () => {
+      apply(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
+    });
+  }
+
+  // Volg het systeem zolang er nog niets zelf gekozen is.
+  const system = window.matchMedia('(prefers-color-scheme: light)');
+  system.addEventListener('change', (e) => {
+    let chosen = null;
+    try { chosen = localStorage.getItem('theme'); } catch (err) { /* niets */ }
+    if (!chosen) apply(e.matches ? 'light' : 'dark', false);
+  });
+
+  /* --- Duolingo: dagen Deens ------------------------------------------ */
+  /* Op 1 augustus 2026 stond de teller op 682 dagen. Vanaf dat ankerpunt
+     telt de pagina zelf verder, zodat ik dit nooit meer hoef bij te werken.
+     (Optimistisch, ja. Vraag de uil.) */
+  const ANCHOR_DAY = Date.UTC(2026, 7, 1);   // maanden zijn 0-based
+  const ANCHOR_STREAK = 682;
+  const DAY = 86400000;
+
+  const el = document.getElementById('streak-days');
+  if (el) {
+    const now = new Date();
+    const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const days = ANCHOR_STREAK + Math.round((today - ANCHOR_DAY) / DAY);
+    el.textContent = days.toLocaleString('en-GB');
+    el.closest('.streak')?.setAttribute(
+      'title', `Day ${days}. Still no idea how to pronounce "rødgrød med fløde".`
+    );
+  }
+})();

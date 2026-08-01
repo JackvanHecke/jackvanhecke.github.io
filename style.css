@@ -33,7 +33,56 @@
   --pad: clamp(1.25rem, 5vw, 5rem);
   --maxw: 1180px;
   --r: 18px;
+
+  /* Alles wat per thema verschilt staat hier, zodat het lichte thema
+     alleen deze waarden hoeft te overschrijven. */
+  --nav-bg:    linear-gradient(to bottom, rgba(6, 10, 8, 0.82), rgba(6, 10, 8, 0.45));
+  --card-bg:   linear-gradient(168deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
+  --band-bg:   linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+  --row-hover: #0e1714;
+  --glow-strength: 0.28;
+  --grain: 0.32;
+  --roots-opacity: 0.55;
+  --roots-a: 126, 231, 167;      /* mos */
+  --roots-b: 86, 207, 225;       /* water */
+  --roots-alpha: 0.075;
+  --device-shadow: rgba(0, 0, 0, 0.9);
 }
+
+/* Licht thema: papier met een groene ondertoon, dezelfde twee stemmen. */
+:root[data-theme="light"] {
+  --bg:        #f4f7f2;
+  --bg-2:      #eaefe6;
+  --surface:   rgba(18, 45, 30, 0.035);
+  --surface-2: rgba(18, 45, 30, 0.075);
+  --line:      rgba(30, 80, 55, 0.18);
+  --line-soft: rgba(30, 80, 55, 0.1);
+
+  --text:      #10201a;
+  --muted:     #47584e;
+  --faint:     #74857a;
+
+  --spore:     #17915a;
+  --water:     #0d8ba6;
+  --bloom:     #6b4fd6;
+  --ember:     #b8791a;
+
+  --nav-bg:    linear-gradient(to bottom, rgba(244, 247, 242, 0.88), rgba(244, 247, 242, 0.55));
+  --card-bg:   linear-gradient(168deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.55));
+  --band-bg:   linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.35));
+  --row-hover: #e3ebdf;
+  --glow-strength: 0.16;
+  --grain: 0.12;
+  --roots-opacity: 0.4;
+  --roots-a: 22, 120, 78;
+  --roots-b: 12, 110, 138;
+  --roots-alpha: 0.055;
+  --device-shadow: rgba(24, 48, 36, 0.28);
+}
+
+/* Kleuren mogen zacht overvloeien bij het omschakelen, maar niet tijdens
+   het scrollen — daarom alleen op de dragende vlakken. */
+body, .nav, .project, .dept article, .stats { transition: background-color 0.5s ease, color 0.5s ease; }
 
 * { box-sizing: border-box; }
 
@@ -68,7 +117,7 @@ body {
   content: '';
   position: absolute;
   inset: -50%;
-  opacity: 0.32;
+  opacity: var(--grain);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
   animation: drift 24s steps(6) infinite;
 }
@@ -80,6 +129,15 @@ body {
   80% { transform: translate(1.5%, 1%); }
 }
 
+:root[data-theme="light"] .substrate {
+  background:
+    radial-gradient(58vw 48vw at 12% -6%,  rgba(23, 145, 90, 0.13),  transparent 62%),
+    radial-gradient(46vw 44vw at 96% 12%,  rgba(13, 139, 166, 0.10), transparent 60%),
+    radial-gradient(60vw 52vw at 72% 88%,  rgba(107, 79, 214, 0.08), transparent 64%),
+    radial-gradient(40vw 40vw at 4% 76%,   rgba(184, 121, 26, 0.07), transparent 60%),
+    var(--bg);
+}
+
 /* Het mycelium-canvas: wortels die de pagina in groeien */
 #roots {
   position: fixed;
@@ -88,7 +146,7 @@ body {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  opacity: 0.55;
+  opacity: var(--roots-opacity);
 }
 
 /* Layout ---------------------------------------------------------------- */
@@ -103,7 +161,7 @@ section { padding-block: clamp(4.5rem, 11vw, 8.5rem); position: relative; }
   z-index: 50;
   backdrop-filter: blur(18px) saturate(1.5);
   -webkit-backdrop-filter: blur(18px) saturate(1.5);
-  background: linear-gradient(to bottom, rgba(6, 10, 8, 0.82), rgba(6, 10, 8, 0.45));
+  background: var(--nav-bg);
   border-bottom: 1px solid var(--line-soft);
 }
 .nav-inner {
@@ -153,14 +211,65 @@ section { padding-block: clamp(4.5rem, 11vw, 8.5rem); position: relative; }
 .nav-links a::after {
   content: '';
   position: absolute;
-  left: 0; bottom: 0;
-  height: 1px; width: 0;
+  left: 0; right: 100%; bottom: 0;
+  height: 1px;
+  transition: right 0.35s cubic-bezier(0.2, 0.9, 0.2, 1);
   background: linear-gradient(90deg, var(--spore), var(--water));
-  transition: width 0.35s cubic-bezier(0.2, 0.9, 0.2, 1);
 }
 .nav-links a:hover { color: var(--text); }
-.nav-links a:hover::after, .nav-links a[aria-current]::after { width: 100%; }
+.nav-links a:hover::after, .nav-links a[aria-current]::after { width: auto; right: 0; }
 .nav-links a[aria-current] { color: var(--text); }
+
+/* Dag/nacht-schakelaar ---------------------------------------------------- */
+.theme-toggle {
+  flex: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-left: 0.2rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+}
+.theme-toggle:focus-visible { outline: 2px solid var(--spore); outline-offset: 3px; }
+.theme-toggle .track {
+  position: relative;
+  width: 44px;
+  height: 23px;
+  padding: 0 5px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: border-color 0.4s, background 0.4s;
+}
+.theme-toggle:hover .track { border-color: rgba(126, 231, 167, 0.45); }
+.theme-toggle .ico {
+  width: 11px;
+  height: 11px;
+  color: var(--faint);
+  position: relative;
+  z-index: 1;
+  transition: color 0.4s;
+}
+.theme-toggle .knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--spore), var(--water));
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+/* donker = knop rechts, over de maan */
+:root[data-theme="dark"] .theme-toggle .knob { transform: translateX(21px); }
+:root[data-theme="light"] .theme-toggle .sun,
+:root[data-theme="dark"] .theme-toggle .moon { color: transparent; }
 
 /* Typografie ------------------------------------------------------------- */
 h1, h2, h3 { font-weight: 400; line-height: 1.06; margin: 0; }
@@ -329,7 +438,7 @@ a { color: var(--spore); }
   flex-direction: column;
   border: 1px solid var(--line-soft);
   border-radius: var(--r);
-  background: linear-gradient(168deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012));
+  background: var(--card-bg);
   padding: 1.5rem 1.5rem 1.7rem;
   overflow: hidden;
   transition: transform 0.5s cubic-bezier(0.2,0.9,0.2,1), border-color 0.5s;
@@ -345,7 +454,7 @@ a { color: var(--spore); }
   pointer-events: none;
 }
 .project:hover { transform: translateY(-6px); border-color: var(--line); }
-.project:hover::before { opacity: 0.28; }
+.project:hover::before { opacity: var(--glow-strength); }
 
 .project-head {
   display: flex;
@@ -411,7 +520,7 @@ a { color: var(--spore); }
   padding: 7px;
   background: linear-gradient(160deg, #2b3733, #0d1211 55%, #222c28);
   box-shadow:
-    0 26px 55px -22px rgba(0,0,0,0.9),
+    0 26px 55px -22px var(--device-shadow),
     0 0 0 1px rgba(255,255,255,0.06) inset;
   transition: transform 0.6s cubic-bezier(0.2,0.9,0.2,1);
   container-type: inline-size;
@@ -935,7 +1044,7 @@ a { color: var(--spore); }
   z-index: -1;
   background:
     radial-gradient(70% 50% at 50% 0%, rgba(126, 231, 167, 0.07), transparent 70%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+    var(--band-bg);
   border-top: 1px solid var(--line-soft);
   border-bottom: 1px solid var(--line-soft);
   pointer-events: none;
@@ -980,7 +1089,7 @@ a { color: var(--spore); }
   transition: background 0.4s;
   position: relative;
 }
-.dept article:hover { background: #0e1714; }
+.dept article:hover { background: var(--row-hover); }
 .dept .yr {
   font-family: var(--mono);
   font-size: 0.64rem;
@@ -1060,6 +1169,90 @@ a { color: var(--spore); }
 .vine h3 { font-family: var(--serif); font-size: 1.5rem; margin: 0.2rem 0 0.4rem; }
 .vine h3 small { font-family: var(--sans); font-size: 0.82rem; font-weight: 300; color: var(--muted); }
 .vine p { font-size: 0.94rem; color: var(--muted); margin: 0; max-width: 60ch; }
+
+/* Buiten de uren: de Deense streak en wat losse feiten -------------------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(min(300px, 100%), 0.9fr) 1.1fr;
+  gap: clamp(1.6rem, 4vw, 3rem);
+  align-items: start;
+}
+@media (max-width: 780px) { .about-grid { grid-template-columns: 1fr; } }
+
+.streak {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r);
+  background: var(--card-bg);
+  padding: 1.8rem 1.6rem;
+  position: relative;
+  overflow: hidden;
+}
+.streak::before {
+  content: '';
+  position: absolute;
+  inset: -60% -30% auto -30%;
+  height: 90%;
+  background: radial-gradient(60% 100% at 50% 100%, rgba(245, 177, 76, 0.5), transparent 70%);
+  opacity: 0.22;
+  pointer-events: none;
+}
+.streak .lbl {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--faint);
+  display: block;
+  margin-bottom: 0.8rem;
+}
+.streak .count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.streak b {
+  font-family: var(--serif);
+  font-size: clamp(3.4rem, 9vw, 5.2rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  background: linear-gradient(120deg, var(--ember), var(--spore));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+.streak .unit { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+.streak .flame { font-size: 1.5rem; line-height: 1; animation: flicker 2.6s ease-in-out infinite; }
+@keyframes flicker {
+  0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+  40%      { transform: scale(1.12) rotate(3deg); opacity: 0.88; }
+  70%      { transform: scale(0.97) rotate(-1deg); opacity: 1; }
+}
+.streak p { font-size: 0.94rem; color: var(--muted); margin: 1.2rem 0 0; }
+.streak p:last-child { margin-bottom: 0; }
+.streak .da { color: var(--text); font-style: italic; }
+
+.about-facts { display: grid; gap: 1.4rem; }
+.about-facts div {
+  display: grid;
+  grid-template-columns: minmax(90px, 130px) 1fr;
+  gap: 0.4rem 1.4rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+.about-facts div:last-child { border-bottom: 0; padding-bottom: 0; }
+.about-facts dt, .about-facts .k {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+  padding-top: 0.2rem;
+}
+.about-facts .v { font-size: 0.96rem; color: var(--muted); margin: 0; }
+.about-facts .v strong { color: var(--text); font-weight: 400; }
 
 /* Contact / footer ------------------------------------------------------- */
 .contact { border-top: 1px solid var(--line-soft); }
@@ -1155,7 +1348,12 @@ footer.foot {
 
 /* Print: het CV moet er op papier ook uitzien ---------------------------- */
 @media print {
-  .substrate, #roots, .nav, .cta-row, footer.foot { display: none !important; }
+  :root, :root[data-theme="dark"], :root[data-theme="light"] {
+    --text: #111; --muted: #333; --faint: #555;
+    --line: #ccc; --line-soft: #ddd;
+    --card-bg: none; --band-bg: none; --bg-2: #fff;
+  }
+  .substrate, #roots, .nav, .theme-toggle, .cta-row, footer.foot { display: none !important; }
   body { background: #fff; color: #111; font-size: 11pt; }
   .grow { opacity: 1 !important; transform: none !important; }
   .display, .cv-what h3 { color: #111; }
@@ -1178,12 +1376,56 @@ footer.foot {
 }
 
 /* Smalle telefoons: de navigatie mag niet vechten om de ruimte */
-@media (max-width: 560px) {
+@media (max-width: 620px) {
   .mark .full { display: none; }
   .mark .short { display: inline; }
-  .nav-links { gap: 1.05rem; }
+  .nav-links { gap: 1.1rem; }
   .nav-links a.secondary { display: none; }
-  .nav-inner { padding-block: 0.7rem; }
+  .nav-inner { padding-block: 0.55rem; gap: 0.7rem; }
+
+  /* Genoeg vlees om met een duim te raken, zonder de balk op te blazen:
+     ~40px hoog en breder dan het woord zelf. */
+  .nav-links { gap: 0.5rem; }
+  .nav-links a { padding: 0.7rem 0.4rem; }
+  /* de streep blijft binnen de padding, maar nog steeds ingeklapt */
+  .nav-links a::after { left: 0.4rem; }
+  .nav-links a:hover::after,
+  .nav-links a[aria-current]::after { right: 0.4rem; }
+  .theme-toggle { margin-left: 0.1rem; padding: 0.6rem 0.2rem; }
+
+  /* Label boven de tekst in plaats van ernaast — anders blijft er een
+     kolom van drie woorden breed over. */
+  .about-facts div { grid-template-columns: 1fr; gap: 0.3rem; }
+  .about-facts .k { padding-top: 0; }
+
+  .work-grid--lead .project { padding: 1.15rem 1.15rem 1.4rem; }
+  .work-grid--lead .project h3 { font-size: 1.75rem; }
+  .work-grid--lead .project p { font-size: 0.94rem; }
+  .project { padding: 1.15rem 1.15rem 1.4rem; }
+  .streak { padding: 1.4rem 1.2rem; }
+  .dept article { padding: 1.4rem 1.2rem; }
+}
+
+/* De kleinste toestellen (iPhone SE en kleiner) */
+@media (max-width: 380px) {
+  .nav-links { gap: 0.25rem; }
+  .nav-links a { font-size: 0.63rem; letter-spacing: 0.04em; }
+  .mark { font-size: 0.7rem; letter-spacing: 0.1em; }
+  .theme-toggle .track { width: 38px; height: 20px; }
+  .theme-toggle .knob { width: 14px; height: 14px; }
+  :root[data-theme="dark"] .theme-toggle .knob { transform: translateX(18px); }
+  .theme-toggle .ico { width: 9px; height: 9px; }
+
+  .tag { font-size: 0.64rem; padding: 0.3rem 0.65rem; }
+  .btn { padding: 0.75rem 1.1rem; font-size: 0.7rem; }
+  .cta-row { gap: 0.6rem; }
+  .eyebrow { font-size: 0.65rem; letter-spacing: 0.16em; }
+  .device { max-width: 100%; }
+}
+
+/* Landschap op een telefoon: de hero mag de hele hoogte niet opeisen. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero { min-height: auto; padding-block: 3rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
