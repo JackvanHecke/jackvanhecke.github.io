@@ -86,7 +86,12 @@ body, .nav, .project, .dept article, .stats { transition: background-color 0.5s 
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  /* de navigatie plakt bovenaan; zonder deze marge landt een ankerlink
+     met de sectiekop eronder verstopt */
+  scroll-padding-top: 5.5rem;
+}
 
 body {
   margin: 0;
@@ -286,6 +291,11 @@ h1, h2, h3 { font-weight: 400; line-height: 1.06; margin: 0; }
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  /* De schuine letters steken buiten hun eigen letterbreedte uit; zonder deze
+     marge knipt background-clip de staart van bv. de "e" af. De negatieve
+     marge houdt de opmaak precies waar ze stond. */
+  padding-inline: 0.09em;
+  margin-inline: -0.09em;
 }
 
 h2.title {
@@ -1292,6 +1302,33 @@ footer.foot {
   color: var(--faint);
 }
 
+/* Terug naar boven — op een pagina van 20 schermen wil je niet terugvegen */
+.to-top {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 1rem;
+  opacity: 0;
+  transform: translateY(12px) scale(0.9);
+  pointer-events: none;
+  transition: opacity 0.4s, transform 0.4s cubic-bezier(0.2, 0.9, 0.2, 1), color 0.3s;
+}
+.to-top.on { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover, .to-top:focus-visible { color: var(--spore); border-color: rgba(126, 231, 167, 0.45); }
+@media (min-width: 900px) { .to-top { display: none; } }
+
 /* Scroll-onthulling ------------------------------------------------------ */
 .grow { opacity: 0; transform: translateY(22px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2,0.9,0.2,1); }
 .grow.seen { opacity: 1; transform: none; }
@@ -1398,6 +1435,12 @@ footer.foot {
   .about-facts div { grid-template-columns: 1fr; gap: 0.3rem; }
   .about-facts .k { padding-top: 0; }
 
+  section { padding-block: 3.4rem; }
+  .hero { padding-block: 2rem 3rem; }
+  .section-head { margin-bottom: 2rem; }
+  .project p, .dept p { line-height: 1.6; }
+  .lede { line-height: 1.6; }
+  .work-grid { gap: 1.4rem; }
   .work-grid--lead .project { padding: 1.15rem 1.15rem 1.4rem; }
   .work-grid--lead .project h3 { font-size: 1.75rem; }
   .work-grid--lead .project p { font-size: 0.94rem; }

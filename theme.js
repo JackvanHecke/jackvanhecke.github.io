@@ -48,4 +48,12 @@
     const days = ANCHOR_STREAK + Math.round((today - ANCHOR_DAY) / DAY);
     el.textContent = days.toLocaleString('en-GB');
   }
+
+  /* --- Terug naar boven ----------------------------------------------- */
+  const toTop = document.querySelector('.to-top');
+  if (toTop) {
+    const sync = () => toTop.classList.toggle('on', window.scrollY > window.innerHeight * 0.9);
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+  }
 })();
