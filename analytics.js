@@ -11,7 +11,7 @@
    er niets geladen en vertrekt er geen enkel verzoek.
    ========================================================================== */
 (() => {
-  const SITE = '';            // bv. 'jackvanhecke'  →  jackvanhecke.goatcounter.com
+  const SITE = 'captainjack';   // → captainjack.goatcounter.com
   if (!SITE) return;
 
   // Wie expliciet zegt niet gevolgd te willen worden, wordt niet geteld.
