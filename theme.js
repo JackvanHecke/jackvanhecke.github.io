@@ -95,4 +95,15 @@
 
   setupClamps();
   narrow.addEventListener('change', setupClamps);
+
+  /* --- Mockups laten bewegen zodra ze in beeld komen --------------------
+     De klasse gaat er weer af zodra het toestel uit beeld is: lopende
+     animaties buiten het scherm kosten alleen maar batterij. */
+  if ('IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const live = new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.target.classList.toggle('in-view', e.isIntersecting));
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.25 });
+    document.querySelectorAll('.device').forEach((d) => live.observe(d));
+  }
 })();

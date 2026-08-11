@@ -51,8 +51,8 @@
 
 /* Licht thema: papier met een groene ondertoon, dezelfde twee stemmen. */
 :root[data-theme="light"] {
-  --bg:        #f4f7f2;
-  --bg-2:      #eaefe6;
+  --bg:        #eef3ec;
+  --bg-2:      #e5ebe1;
   --surface:   rgba(18, 45, 30, 0.035);
   --surface-2: rgba(18, 45, 30, 0.075);
   --line:      rgba(30, 80, 55, 0.18);
@@ -67,16 +67,16 @@
   --bloom:     #6b4fd6;
   --ember:     #b8791a;
 
-  --nav-bg:    linear-gradient(to bottom, rgba(244, 247, 242, 0.88), rgba(244, 247, 242, 0.55));
-  --card-bg:   linear-gradient(168deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.55));
-  --band-bg:   linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.35));
+  --nav-bg:    linear-gradient(to bottom, rgba(238, 243, 236, 0.9), rgba(238, 243, 236, 0.6));
+  --card-bg:   linear-gradient(168deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.6));
+  --band-bg:   linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.3));
   --row-hover: #e3ebdf;
-  --glow-strength: 0.16;
-  --grain: 0.12;
-  --roots-opacity: 0.4;
-  --roots-a: 22, 120, 78;
-  --roots-b: 12, 110, 138;
-  --roots-alpha: 0.055;
+  --glow-strength: 0.2;
+  --grain: 0.22;
+  --roots-opacity: 0.75;
+  --roots-a: 20, 110, 72;
+  --roots-b: 10, 100, 128;
+  --roots-alpha: 0.13;
   --device-shadow: rgba(24, 48, 36, 0.28);
 }
 
@@ -136,10 +136,10 @@ body {
 
 :root[data-theme="light"] .substrate {
   background:
-    radial-gradient(58vw 48vw at 12% -6%,  rgba(23, 145, 90, 0.13),  transparent 62%),
-    radial-gradient(46vw 44vw at 96% 12%,  rgba(13, 139, 166, 0.10), transparent 60%),
-    radial-gradient(60vw 52vw at 72% 88%,  rgba(107, 79, 214, 0.08), transparent 64%),
-    radial-gradient(40vw 40vw at 4% 76%,   rgba(184, 121, 26, 0.07), transparent 60%),
+    radial-gradient(62vw 52vw at 10% -8%,  rgba(23, 145, 90, 0.30),  transparent 64%),
+    radial-gradient(50vw 48vw at 98% 10%,  rgba(13, 139, 166, 0.24), transparent 62%),
+    radial-gradient(64vw 56vw at 74% 86%,  rgba(107, 79, 214, 0.20), transparent 66%),
+    radial-gradient(46vw 44vw at 2% 74%,   rgba(212, 148, 40, 0.16), transparent 62%),
     var(--bg);
 }
 
@@ -1087,6 +1087,138 @@ a { color: var(--spore); }
   background: linear-gradient(135deg, var(--spore), var(--water));
 }
 
+/* ==========================================================================
+   Leven in de mockups.
+
+   Niet alles beweegt — alleen daar waar de beweging het idee van de app is:
+   een ring die vol loopt, een pijplijn die oplicht, een teller die tikt.
+   De animaties starten pas als het toestel in beeld komt (.in-view) en
+   stoppen weer als het uit beeld gaat, zodat er nooit zestien schermen
+   tegelijk staan te rekenen.
+   ========================================================================== */
+
+/* Percentages in een conic-gradient zijn alleen te animeren als de custom
+   property geregistreerd is. */
+@property --sweep {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 74%;
+}
+@property --gauge {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 50%;
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.55); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes rise {
+  from { transform: scaleY(0.05); }
+  to   { transform: none; }
+}
+@keyframes wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+@keyframes grow-w {
+  from { width: 0; }
+}
+@keyframes ping {
+  0%        { box-shadow: 0 0 0 0.25em rgba(245, 177, 76, 0.35); }
+  70%, 100% { box-shadow: 0 0 0 0.9em rgba(245, 177, 76, 0); }
+}
+@keyframes relay {
+  0%, 100% { border-color: rgba(126, 231, 167, 0.28); background: rgba(126, 231, 167, 0.06); }
+  50%      { border-color: rgba(126, 231, 167, 0.85); background: rgba(126, 231, 167, 0.2); }
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1);    opacity: 0.85; }
+  50%      { transform: scale(1.07); opacity: 1; }
+}
+
+/* — anima: de readiness-ring loopt vol ---------------------------------- */
+.m-anima .ring--big {
+  background: conic-gradient(#37e2b0 0 var(--sweep), rgba(255, 255, 255, 0.07) var(--sweep));
+}
+.in-view .m-anima .ring--big { animation: sweep 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes sweep { from { --sweep: 0%; } }
+
+.in-view .m-anima .mini .ring { animation: pop-in 0.5s cubic-bezier(0.2, 0.9, 0.2, 1) backwards; }
+.in-view .m-anima .mini .ring:nth-child(1) { animation-delay: 0.55s; }
+.in-view .m-anima .mini .ring:nth-child(2) { animation-delay: 0.65s; }
+.in-view .m-anima .mini .ring:nth-child(3) { animation-delay: 0.75s; }
+.in-view .m-anima .mini .ring:nth-child(4) { animation-delay: 0.85s; }
+
+.m-anima .ui-spark i { transform-origin: bottom; }
+.in-view .m-anima .ui-spark i { animation: rise 0.55s cubic-bezier(0.2, 0.9, 0.2, 1) backwards; }
+.in-view .m-anima .ui-spark i:nth-child(1) { animation-delay: 0.80s; }
+.in-view .m-anima .ui-spark i:nth-child(2) { animation-delay: 0.86s; }
+.in-view .m-anima .ui-spark i:nth-child(3) { animation-delay: 0.92s; }
+.in-view .m-anima .ui-spark i:nth-child(4) { animation-delay: 0.98s; }
+.in-view .m-anima .ui-spark i:nth-child(5) { animation-delay: 1.04s; }
+.in-view .m-anima .ui-spark i:nth-child(6) { animation-delay: 1.10s; }
+.in-view .m-anima .ui-spark i:nth-child(7) { animation-delay: 1.16s; }
+
+/* — vana: dagdoel loopt vol, daarna verschijnt de heatmap --------------- */
+.in-view .m-snus .hero-card .ui-bar i { animation: grow-w 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.in-view .m-snus .ui-heat { animation: wipe 1.1s ease-out 0.5s backwards; }
+
+/* — Simple Save: de meter zwaait, de foto loopt van onder vol ----------- */
+.m-save .gauge::before {
+  background: conic-gradient(from 270deg,
+    #10b981 0 calc(var(--gauge) * 0.66),
+    #06b6d4 calc(var(--gauge) * 0.66) var(--gauge),
+    rgba(17, 24, 39, 0.08) var(--gauge));
+}
+.in-view .m-save .gauge::before { animation: swing 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes swing { from { --gauge: 0%; } }
+.in-view .m-save .goal i { animation: flood 1.8s cubic-bezier(0.3, 0.8, 0.3, 1) both; }
+@keyframes flood { from { height: 0; } }
+
+/* — IPitup: bankjes vallen op de kaart, twee tellen live mee ------------ */
+.in-view .m-ipit .map i { animation: pop-in 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) backwards; }
+.in-view .m-ipit .map i:nth-child(1) { animation-delay: 0.15s; }
+.in-view .m-ipit .map i:nth-child(2) { animation-delay: 0.24s; }
+.in-view .m-ipit .map i:nth-child(3) { animation-delay: 0.33s; }
+.in-view .m-ipit .map i:nth-child(4) { animation-delay: 0.42s; }
+.in-view .m-ipit .map i:nth-child(5) { animation-delay: 0.51s; }
+.in-view .m-ipit .map i:nth-child(6) { animation-delay: 0.60s; }
+.in-view .m-ipit .map i:nth-child(7) { animation-delay: 0.69s; }
+.in-view .m-ipit .map i.live { animation: pop-in 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) backwards, ping 2.6s ease-out 1s infinite; }
+.m-ipit .spark i { transform-origin: bottom; }
+.in-view .m-ipit .spark i { animation: rise 0.6s cubic-bezier(0.2, 0.9, 0.2, 1) backwards; }
+.in-view .m-ipit .spark i:nth-child(1) { animation-delay: 0.5s; }
+.in-view .m-ipit .spark i:nth-child(2) { animation-delay: 0.57s; }
+.in-view .m-ipit .spark i:nth-child(3) { animation-delay: 0.64s; }
+.in-view .m-ipit .spark i:nth-child(4) { animation-delay: 0.71s; }
+.in-view .m-ipit .spark i:nth-child(5) { animation-delay: 0.78s; }
+.in-view .m-ipit .spark i:nth-child(6) { animation-delay: 0.85s; }
+.in-view .m-ipit .spark i:nth-child(7) { animation-delay: 0.92s; }
+
+/* — app-distribution: de pijplijn licht stap voor stap op -------------- */
+.in-view .m-pipe .node { animation: relay 4s ease-in-out infinite; }
+.in-view .m-pipe .node:nth-child(1) { animation-delay: 0s; }
+.in-view .m-pipe .node:nth-child(3) { animation-delay: 0.5s; }
+.in-view .m-pipe .node:nth-child(5) { animation-delay: 1s; }
+.in-view .m-pipe .node:nth-child(7) { animation-delay: 1.5s; }
+.in-view .m-pipe .log div { animation: pop-in 0.4s ease-out backwards; }
+.in-view .m-pipe .log div:nth-child(1) { animation-delay: 0.3s; }
+.in-view .m-pipe .log div:nth-child(2) { animation-delay: 0.5s; }
+.in-view .m-pipe .log div:nth-child(3) { animation-delay: 0.7s; }
+.in-view .m-pipe .log div:nth-child(4) { animation-delay: 0.9s; }
+
+/* — kiosk: het toestel wacht op een kaart ------------------------------- */
+.in-view .m-kiosk .scan .card { animation: breathe 2.4s ease-in-out infinite; }
+
+/* — Vigor: de checklist vinkt zichzelf af ------------------------------- */
+.in-view .m-vigor .ui-bar i { animation: grow-w 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.in-view .m-vigor .check.on { animation: pop-in 0.4s cubic-bezier(0.2, 1.5, 0.4, 1) backwards; }
+.in-view .m-vigor .ui-card .ui-row:nth-child(1) .check.on { animation-delay: 0.35s; }
+.in-view .m-vigor .ui-card .ui-row:nth-child(2) .check.on { animation-delay: 0.6s; }
+.in-view .m-vigor .ui-card .ui-row:nth-child(3) .check.on { animation-delay: 0.85s; }
+
 /* Academisch raster ------------------------------------------------------ */
 .dept {
   display: grid;
@@ -1426,6 +1558,12 @@ footer.foot {
   .nav-links { gap: 1.1rem; }
   .nav-links a.secondary { display: none; }
   .nav-inner { padding-block: 0.55rem; gap: 0.7rem; }
+
+  /* Bij twee kolommen naast elkaar plakten de cijfers uit de rechterkolom
+     tegen de scheidingslijn. Gelijke ruimte links en rechts, en de strook
+     schuift terug zodat kolom 1 in de rooilijn van de tekst blijft. */
+  .stats { margin-inline: -0.9rem; }
+  .stat { padding: 1.15rem 0.9rem; border-right: 0; }
 
   /* Genoeg vlees om met een duim te raken, zonder de balk op te blazen:
      ~40px hoog en breder dan het woord zelf. */
