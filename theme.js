@@ -56,4 +56,43 @@
     sync();
     window.addEventListener('scroll', sync, { passive: true });
   }
+
+  /* --- Lange omschrijvingen inklappen op een telefoon -------------------
+     Progressieve verbetering: zonder JavaScript staat alles gewoon open. */
+  const narrow = window.matchMedia('(max-width: 620px)');
+
+  function setupClamps() {
+    document.querySelectorAll('.project-body > p, .project > p, .dept p').forEach((p) => {
+      const btn = p.nextElementSibling?.classList?.contains('more') ? p.nextElementSibling : null;
+
+      if (!narrow.matches) {                       // terug naar volledig op groot scherm
+        p.classList.remove('clamped');
+        btn?.remove();
+        return;
+      }
+      if (btn) return;                             // al klaar
+
+      p.classList.add('clamped');
+      // past de tekst toch binnen drie regels? dan geen knop
+      if (p.scrollHeight <= p.clientHeight + 2) {
+        p.classList.remove('clamped');
+        return;
+      }
+
+      const more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'more';
+      more.setAttribute('aria-expanded', 'false');
+      more.textContent = 'More';
+      more.addEventListener('click', () => {
+        const open = p.classList.toggle('clamped') === false;
+        more.setAttribute('aria-expanded', String(open));
+        more.textContent = open ? 'Less' : 'More';
+      });
+      p.insertAdjacentElement('afterend', more);
+    });
+  }
+
+  setupClamps();
+  narrow.addEventListener('change', setupClamps);
 })();

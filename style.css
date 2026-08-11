@@ -466,6 +466,13 @@ a { color: var(--spore); }
 .project:hover { transform: translateY(-6px); border-color: var(--line); }
 .project:hover::before { opacity: var(--glow-strength); }
 
+/* De "More"-knop hoort alleen op een telefoon; buiten die breedte is hij
+   onzichtbaar, ongeacht wat het script gedaan heeft. */
+.more { display: none; }
+
+/* Valt standaard weg uit de opmaak; alleen mobiel wordt het een kolom. */
+.project-body { display: contents; }
+
 .project-head {
   display: flex;
   flex-wrap: wrap;
@@ -1447,6 +1454,78 @@ footer.foot {
   .project { padding: 1.15rem 1.15rem 1.4rem; }
   .streak { padding: 1.4rem 1.2rem; }
   .dept article { padding: 1.4rem 1.2rem; }
+}
+
+/* ==========================================================================
+   Mobiel compact — met 17 projecten wordt de pagina anders eindeloos.
+   Op een telefoon worden de side projects een lijst met een klein toestel
+   ernaast, en staat elke omschrijving ingeklapt achter "More".
+   ========================================================================== */
+@media (max-width: 620px) {
+  /* Side projects: toestel links, tekst rechts */
+  .work-grid--side { gap: 1rem; }
+  .work-grid--side .project {
+    display: grid;
+    grid-template-columns: 104px 1fr;
+    column-gap: 1.1rem;
+    align-items: start;
+  }
+  .work-grid--side .project-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .work-grid--side .device {
+    align-self: start;
+    max-width: 104px;
+    margin: 0;
+    border-radius: 16px;
+    padding: 4px;
+  }
+  .work-grid--side .device .screen { border-radius: 13px; }
+  .work-grid--side .device .notch { height: 5px; top: 3px; }
+  .work-grid--side .project-head { flex-direction: column; gap: 0.1rem; margin-bottom: 0.2rem; }
+  .work-grid--side .project h3 { font-size: 1.35rem; }
+  .work-grid--side .project p { margin: 0.2rem 0 0.6rem; font-size: 0.86rem; }
+  .work-grid--side .project .stack { padding-top: 0; }
+  .work-grid--side .project .stack span { font-size: 0.58rem; }
+  .work-grid--side .project .links { margin-top: 0.6rem; }
+
+  /* Ingeklapte omschrijving + knop; zonder JavaScript blijft alles zichtbaar */
+  .project > p.clamped,
+  .project-body > p.clamped,
+  .dept p.clamped {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 0.35rem;
+  }
+  .more {
+    display: inline-flex;
+    background: none;
+    border: 0;
+    padding: 0.35rem 0 0.7rem;
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--spore);
+    cursor: pointer;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .more::after { content: '+'; font-size: 0.9rem; line-height: 1; }
+  .more[aria-expanded="true"]::after { content: '−'; }
+
+  /* Gereedschapskist in twee kolommen scheelt een half scherm */
+  .vine .node { padding-bottom: 1.5rem; }
+  .vine h3 { font-size: 1.3rem; }
+  .about-facts div { padding-bottom: 0.9rem; }
+  .organism { grid-template-columns: 1fr 1fr; gap: 1.4rem 1.2rem; }
+  .organ h4 { font-size: 0.62rem; letter-spacing: 0.12em; margin-bottom: 0.6rem; padding-bottom: 0.5rem; }
+  .organ li { font-size: 0.82rem; padding: 0.16rem 0; }
 }
 
 /* De kleinste toestellen (iPhone SE en kleiner) */
