@@ -96,14 +96,52 @@
   setupClamps();
   narrow.addEventListener('change', setupClamps);
 
-  /* --- Mockups laten bewegen zodra ze in beeld komen --------------------
-     De klasse gaat er weer af zodra het toestel uit beeld is: lopende
-     animaties buiten het scherm kosten alleen maar batterij. */
+  /* --- Mockups laten bewegen ------------------------------------------
+     Alleen in het donkere thema, en pas wanneer het toestel echt in beeld
+     staat — niet al bij het laden van de pagina. Een korte vertraging maakt
+     dat het voelt alsof de mockup reageert op jouw aankomst. */
   if ('IntersectionObserver' in window &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+
+    const DELAY = 220;                    // ms nadat het toestel in beeld komt
+    const isDark = () => document.documentElement.dataset.theme === 'dark';
+    const visible = new Set();
+    const timers = new Map();
+
+    const show = (el) => { if (isDark()) el.classList.add('in-view'); };
+    const hide = (el) => el.classList.remove('in-view');
+
+    const devices = [...document.querySelectorAll('.device')];
+
     const live = new IntersectionObserver((entries) => {
-      entries.forEach((e) => e.target.classList.toggle('in-view', e.isIntersecting));
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.25 });
-    document.querySelectorAll('.device').forEach((d) => live.observe(d));
+      entries.forEach((entry) => {
+        const el = entry.target;
+        clearTimeout(timers.get(el));
+        timers.delete(el);
+
+        if (entry.isIntersecting) {
+          visible.add(el);
+          // staan er meerdere naast elkaar, dan komen ze na elkaar op gang
+          const stagger = (devices.indexOf(el) % 3) * 130;
+          timers.set(el, setTimeout(() => { show(el); timers.delete(el); }, DELAY + stagger));
+        } else {
+          visible.delete(el);
+          hide(el);
+        }
+      });
+    }, {
+      // pas tellen als het toestel voor meer dan de helft en dicht bij het
+      // midden van het scherm staat
+      threshold: 0.55,
+      rootMargin: '-8% 0px -12% 0px',
+    });
+
+    devices.forEach((d) => live.observe(d));
+
+    // wisselen van thema: in het licht staat alles stil
+    document.addEventListener('themechange', () => {
+      if (isDark()) visible.forEach(show);
+      else document.querySelectorAll('.device.in-view').forEach(hide);
+    });
   }
 })();

@@ -1097,6 +1097,15 @@ a { color: var(--spore); }
    tegelijk staan te rekenen.
    ========================================================================== */
 
+/* In het lichte thema staat alles stil. Het script zet de klasse daar niet,
+   dit is het vangnet voor het geval er toch één blijft hangen. */
+:root[data-theme="light"] .device,
+:root[data-theme="light"] .device *,
+:root[data-theme="light"] .device *::before,
+:root[data-theme="light"] .device *::after {
+  animation: none !important;
+}
+
 /* Percentages in een conic-gradient zijn alleen te animeren als de custom
    property geregistreerd is. */
 @property --sweep {
