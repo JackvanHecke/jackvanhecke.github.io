@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — Forma</title>
+<meta name="description" content="What Forma stores, and what it does not.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23E4471B'/%3E%3Cpath d='M9 7h12v3h-8.5v4.5H19v3h-6.5V25H9z' fill='%23F7F0E4'/%3E%3Ccircle cx='23' cy='23' r='2.4' fill='%23F7F0E4'/%3E%3C/svg%3E">
+<script>
+/* Vroeg zetten, anders flitst het verkeerde thema even door. */
+(() => {
+  try {
+    const saved = localStorage.getItem('theme');
+    document.documentElement.dataset.theme =
+      saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+})();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="substrate"></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="mark" href="index.html">
+      <span class="seed"></span>
+      <span class="full">Jack Van Hecke</span>
+      <span class="short">JVH</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html#work">Work</a>
+      <a class="secondary" href="index.html#platform">Platform</a>
+      <a class="secondary" href="index.html#side">My apps</a>
+      <a href="cv.html">CV</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+      <button class="theme-toggle" type="button" role="switch" aria-checked="true"
+              aria-label="Switch between dark and light">
+        <span class="track">
+          <svg class="ico sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 1.6v2.6M12 19.8v2.6M4.2 4.2l1.9 1.9M17.9 17.9l1.9 1.9M1.6 12h2.6M19.8 12h2.6M4.2 19.8l1.9-1.9M17.9 6.1l1.9-1.9"/>
+          </svg>
+          <svg class="ico moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.7 14.6A9 9 0 1 1 9.4 3.3a7.2 7.2 0 0 0 11.3 11.3z"/>
+          </svg>
+          <span class="knob"></span>
+        </span>
+      </button>
+  </div>
+</header>
+
+<main>
+
+<section class="cv-head wrap">
+  <p class="eyebrow">Privacy · Forma</p>
+  <h1 class="display">What Forma <em>stores</em>.</h1>
+  <p class="lede">A coach next to your Garmin. There is no Forma account and no Forma server: your training, recovery and body data is analysed on your own devices.</p>
+</section>
+
+<div class="cv-body wrap">
+  <section class="cv-section grow">
+    <h2>Data on your device</h2>
+    <div class="cv-row">
+      <div class="cv-when">Read from Apple Health</div>
+      <div class="cv-what">
+        <ul>
+          <li>Workouts, heart rate, HRV, resting heart rate, sleep, VO2max, weight, body-fat percentage and lean body mass — including what Garmin Connect and FitDays write to Health.</li>
+          <li>Read and analysed on your device. Forma never writes to Health.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cv-row">
+      <div class="cv-when">Files you open</div>
+      <div class="cv-what">
+        <ul>
+          <li>FIT, ZIP, ICS and JSON files from Garmin that you import yourself are stored in the app's own storage.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cv-row">
+      <div class="cv-when">Heart-rate strap</div>
+      <div class="cv-what">
+        <ul>
+          <li>Bluetooth is only used for a morning HRV measurement you start yourself. Only the result is kept.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section grow">
+    <h2>What leaves your device</h2>
+    <div class="cv-row">
+      <div class="cv-when">Only when you connect it</div>
+      <div class="cv-what">
+        <ul>
+          <li><strong>Garmin Connect calendar</strong> — Forma downloads the training calendar you published in Garmin Connect from the address you paste in.</li>
+          <li><strong>intervals.icu</strong> — with the API key you enter, Forma downloads your activities and wellness data. The key stays in your device's Keychain.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cv-row">
+      <div class="cv-when">Never sent</div>
+      <div class="cv-what">
+        <ul>
+          <li>Your raw Health data, your routes, your weight history — to anyone else. There are no analytics or advertising trackers in the app.</li>
+          <li>All coaching — training plan, nutrition and supplement tips — is computed on your device. Nothing is sent to an AI service.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section grow">
+    <h2>Deleting your data</h2>
+    <div class="cv-row">
+      <div class="cv-when">How</div>
+      <div class="cv-what">
+        <ul>
+          <li>Settings → “Alle data wissen” removes everything Forma holds.</li>
+          <li>Deleting the app removes everything as well, including the widget data.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section grow">
+    <h2>Questions or a request</h2>
+    <div class="cv-row">
+      <div class="cv-when">Contact</div>
+      <div class="cv-what">
+        <ul>
+          <li>Mail <a href="mailto:jackvanhecke1@gmail.com">jackvanhecke1@gmail.com</a> with any question about your data.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+</main>
+
+<a class="to-top" href="#" aria-label="Back to top">↑</a>
+
+<footer class="foot wrap">
+  <span>© 2026 Jack Van Hecke</span>
+  <span>Hand-built · GitHub Pages</span>
+  <a href="index.html" style="color:inherit;text-decoration:none">Back to the projects ↗</a>
+</footer>
+
+<script src="theme.js"></script>
+<script src="analytics.js"></script>
+
+</body>
+</html>
