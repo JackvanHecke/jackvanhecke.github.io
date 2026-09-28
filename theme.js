@@ -49,6 +49,22 @@
     el.textContent = days.toLocaleString('en-GB');
   }
 
+  /* --- Secties laten opkomen ------------------------------------------
+     .grow staat in de stylesheet onzichtbaar tot het .seen krijgt. index en
+     cv doen dat zelf; de privacypagina's niet, en die bleven dus leeg op de
+     kop na. Een tweede waarnemer op dezelfde sectie kan geen kwaad. */
+  const grows = document.querySelectorAll('.grow:not(.seen)');
+  if (!('IntersectionObserver' in window)) {
+    grows.forEach((el) => el.classList.add('seen'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    grows.forEach((el) => io.observe(el));
+  }
+
   /* --- Terug naar boven ----------------------------------------------- */
   const toTop = document.querySelector('.to-top');
   if (toTop) {
