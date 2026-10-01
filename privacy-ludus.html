@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — Ludus</title>
+<meta name="description" content="What Ludus stores, and what it does not.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235B4BF5'/%3E%3Cpath d='M11 10l-5 6 5 6M21 10l5 6-5 6' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17.5 9l-3 14' stroke='%23FFBE3C' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+/* Vroeg zetten, anders flitst het verkeerde thema even door. */
+(() => {
+  try {
+    const saved = localStorage.getItem('theme');
+    document.documentElement.dataset.theme =
+      saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+})();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="substrate"></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="mark" href="index.html">
+      <span class="seed"></span>
+      <span class="full">Jack Van Hecke</span>
+      <span class="short">JVH</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html#work">Work</a>
+      <a class="secondary" href="index.html#platform">Platform</a>
+      <a class="secondary" href="index.html#side">My apps</a>
+      <a href="cv.html">CV</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+      <button class="theme-toggle" type="button" role="switch" aria-checked="true"
+              aria-label="Switch between dark and light">
+        <span class="track">
+          <svg class="ico sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 1.6v2.6M12 19.8v2.6M4.2 4.2l1.9 1.9M17.9 17.9l1.9 1.9M1.6 12h2.6M19.8 12h2.6M4.2 19.8l1.9-1.9M17.9 6.1l1.9-1.9"/>
+          </svg>
+          <svg class="ico moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.7 14.6A9 9 0 1 1 9.4 3.3a7.2 7.2 0 0 0 11.3 11.3z"/>
+          </svg>
+          <span class="knob"></span>
+        </span>
+      </button>
+  </div>
+</header>
+
+<main>
+
+<section class="cv-head wrap">
+  <p class="eyebrow">Privacy · Ludus</p>
+  <h1 class="display">What Ludus <em>stores</em>.</h1>
+  <p class="lede">Your lessons, streak and settings. Nothing leaves your device.</p>
+</section>
+
+<div class="cv-body wrap">
+  <section class="cv-section grow">
+    <h2>On your device</h2>
+    <div class="cv-row">
+      <div class="cv-when">Stored locally</div>
+      <div class="cv-what">
+        <ul>
+          <li>Finished lessons, your streak, the exercises you want to review and your settings live on your iPhone or iPad and are included in your own device backup.</li>
+          <li>The daily reminder, if you turn it on, is planned by your device itself. It uses no push service.</li>
+          <li>Nothing is sent to a server, because there is no server. The lessons ship inside the app.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cv-row">
+      <div class="cv-when">Not collected</div>
+      <div class="cv-what">
+        <ul>
+          <li>No account, no analytics, no advertising, no tracking of any kind.</li>
+          <li>No identifier that follows you between apps or across sessions.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section grow">
+    <h2>Deleting your data</h2>
+    <div class="cv-row">
+      <div class="cv-when">How</div>
+      <div class="cv-what">
+        <ul>
+          <li>Profile → Reset progress clears lessons, streak and review pile.</li>
+          <li>Delete the app. Everything it stored goes with it.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section grow">
+    <h2>Questions or a request</h2>
+    <div class="cv-row">
+      <div class="cv-when">Contact</div>
+      <div class="cv-what">
+        <ul>
+          <li>Mail <a href="mailto:jackvanhecke1@gmail.com">jackvanhecke1@gmail.com</a> for access, correction or deletion of your data.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+</main>
+
+<a class="to-top" href="#" aria-label="Back to top">↑</a>
+
+<footer class="foot wrap">
+  <span>© 2026 Jack Van Hecke</span>
+  <span>Hand-built · GitHub Pages</span>
+  <a href="index.html" style="color:inherit;text-decoration:none">Back to the projects ↗</a>
+</footer>
+
+<script src="theme.js"></script>
+<script src="analytics.js"></script>
+
+</body>
+</html>
