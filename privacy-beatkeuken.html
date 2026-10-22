@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — BeatKeuken</title>
+<meta name="description" content="What BeatKeuken stores on your Mac, what it asks of Spotify, and what it never collects.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141311'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23A39C92' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23D97A3C'/%3E%3Crect x='15' y='6' width='2' height='7' rx='1' fill='%23D97A3C' transform='rotate(32 16 16)'/%3E%3C/svg%3E">
+<script>
+/* Vroeg zetten, anders flitst het verkeerde thema even door. */
+(() => {
+  try {
+    const saved = localStorage.getItem('theme');
+    document.documentElement.dataset.theme =
+      saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+})();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="substrate"></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="mark" href="index.html">
+      <span class="seed"></span>
+      <span class="full">Jack Van Hecke</span>
+      <span class="short">JVH</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html#work">Work</a>
+      <a class="secondary" href="index.html#platform">Platform</a>
+      <a class="secondary" href="index.html#side">My apps</a>
+      <a href="cv.html">CV</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+      <button class="theme-toggle" type="button" role="switch" aria-checked="true"
+              aria-label="Switch between dark and light">
+        <span class="track">
+          <svg class="ico sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 1.6v2.6M12 19.8v2.6M4.2 4.2l1.9 1.9M17.9 17.9l1.9 1.9M1.6 12h2.6M19.8 12h2.6M4.2 19.8l1.9-1.9M17.9 6.1l1.9-1.9"/>
+          </svg>
+          <svg class="ico moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.7 14.6A9 9 0 1 1 9.4 3.3a7.2 7.2 0 0 0 11.3 11.3z"/>
+          </svg>
+          <span class="knob"></span>
+        </span>
+      </button>
+  </div>
+</header>
+
+<main>
+<section class="cv-head wrap">
+  <p class="eyebrow">Privacy · BeatKeuken</p>
+  <h1 class="display">What BeatKeuken <em>stores</em>.</h1>
+  <p class="lede">A Mac app for learning to DJ and making your own tracks. Two decks, a mixer, a step sequencer and a sixteen-lesson course.</p>
+</section>
+
+<div class="cv-body wrap">
+  <section class="cv-section grow">
+    <h2>On your Mac</h2>
+    <div class="cv-row">
+      <div class="cv-when">Stored locally</div>
+      <div class="cv-what">
+        <ul>
+          <li>Your music stays where it is. BeatKeuken reads the audio files you import and never copies, moves or changes them.</li>
+          <li>An index of your collection — title, artist, tempo, key, waveform and the location of each file — in Application Support › BeatKeuken.</li>
+          <li>Your studio project, including which audio files its clips point at, autosaved to the same folder.</li>
+          <li>Tracks you export from the studio, written to Music › BeatKeuken.</li>
+          <li>Which lessons you have completed, and your Spotify Client ID, in the standard macOS preferences.</li>
+          <li>Your Spotify refresh token in the macOS Keychain, never in a plain file.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cv-row">
+      <div class="cv-when">Not collected</div>
+      <div class="cv-what">
+        <ul>
+          <li>No analytics, no advertising, no tracking, no account. There is no BeatKeuken server, so nothing about you is sent anywhere by the app itself.</li>
+          <li>Nothing is listened to or recorded. The microphone is never used.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section grow">
+    <h2>What leaves your Mac</h2>
+    <div class="cv-row">
+      <div class="cv-when">Spotify</div>
+      <div class="cv-what">
+        <ul>
+          <li>Only if you connect an account yourself. You supply your own Spotify Client ID, and sign in through Spotify's own page using the Authorisation Code flow with PKCE — your password is never seen or stored by BeatKeuken.</li>
+          <li>With your permission it reads your profile name, your playlists and your saved songs, and runs searches you type. That is used to plan a set and to show which of those songs you already have as a file. Nothing is written back to your Spotify account.</li>
+          <li>Spotify does not give any application access to its audio. BeatKeuken cannot and does not play, download or copy music from Spotify; the decks only play files already on your Mac.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cv-row">
+      <div class="cv-when">Nothing else</div>
+      <div class="cv-what">
+        <ul>
+          <li>Without a Spotify connection, BeatKeuken makes no network requests at all.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section grow">
+    <h2>Deleting your data</h2>
+    <div class="cv-row">
+      <div class="cv-when">How</div>
+      <div class="cv-what">
+        <ul>
+          <li>Press “Log uit” on the Spotify screen to remove the token from the Keychain. You can also revoke access at <a href="https://www.spotify.com/account/apps/">spotify.com/account/apps</a>.</li>
+          <li>Delete the Application Support › BeatKeuken folder to remove the collection index and the autosaved project. Your music and your exports are untouched by this.</li>
+          <li>Delete the app to remove everything else.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section grow" id="terms">
+    <h2>Terms of use</h2>
+    <div class="cv-row">
+      <div class="cv-when">Use</div>
+      <div class="cv-what">
+        <ul>
+          <li>BeatKeuken is a personal tool provided as-is, without warranty.</li>
+          <li>You are responsible for having the right to use the music you import. The app deliberately offers no way to download or convert music from streaming services.</li>
+          <li>Tracks you make in the studio are yours. The sounds are generated by the app, not sampled from anyone.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section grow">
+    <h2>Questions or a request</h2>
+    <div class="cv-row">
+      <div class="cv-when">Contact</div>
+      <div class="cv-what">
+        <ul>
+          <li>Mail <a href="mailto:jackvanhecke1@gmail.com">jackvanhecke1@gmail.com</a> for access, correction or deletion of your data.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+</main>
+
+<a class="to-top" href="#" aria-label="Back to top">↑</a>
+
+<footer class="foot wrap">
+  <span>© 2026 Jack Van Hecke</span>
+  <span>Hand-built · GitHub Pages</span>
+  <a href="index.html" style="color:inherit;text-decoration:none">Back to the projects ↗</a>
+</footer>
+
+<script src="theme.js"></script>
+
+
+</body>
+</html>

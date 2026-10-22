@@ -11,70 +11,20 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jackvanhecke.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237ee7a7'/%3E%3Cstop offset='1' stop-color='%2356cfe1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23060a08'/%3E%3Cpath d='M16 6c5 3 8 6 8 10a8 8 0 1 1-16 0c0-4 3-7 8-10z' fill='url(%23g)'/%3E%3C/svg%3E">
-<script>
-/* Vroeg zetten, anders flitst het verkeerde thema even door. */
-(() => {
-  try {
-    const saved = localStorage.getItem('theme');
-    document.documentElement.dataset.theme =
-      saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-  } catch (e) { document.documentElement.dataset.theme = 'dark'; }
-})();
-</script>
-<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="playful-base.css"><link rel="stylesheet" href="playful.css">
 </head>
-<body>
+<body><a class="skip" href="#main-content">Skip to content</a>
 
-<div class="substrate"></div>
-<canvas id="roots" aria-hidden="true"></canvas>
 
-<header class="nav">
-  <div class="wrap nav-inner">
-    <a class="mark" href="index.html">
-      <span class="seed"></span>
-      <span class="full">Jack Van Hecke</span>
-      <span class="short">JVH</span>
-    </a>
-    <nav class="nav-links">
-      <a href="#work">Work</a>
-      <a class="secondary" href="#platform">Platform</a>
-      <a class="secondary" href="#side">My apps</a>
-      <a href="cv.html">CV</a>
-      <a href="#contact">Contact</a>
-    </nav>
-      <button class="theme-toggle" type="button" role="switch" aria-checked="true"
-              aria-label="Switch between dark and light">
-        <span class="track">
-          <svg class="ico sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4.2"/>
-            <path d="M12 1.6v2.6M12 19.8v2.6M4.2 4.2l1.9 1.9M17.9 17.9l1.9 1.9M1.6 12h2.6M19.8 12h2.6M4.2 19.8l1.9-1.9M17.9 6.1l1.9-1.9"/>
-          </svg>
-          <svg class="ico moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M20.7 14.6A9 9 0 1 1 9.4 3.3a7.2 7.2 0 0 0 11.3 11.3z"/>
-          </svg>
-          <span class="knob"></span>
-        </span>
-      </button>
-  </div>
-</header>
 
-<main>
+
+<header class="nav"><div class="wrap nav-inner"><a class="wordmark" href="index.html" aria-label="Jack Van Hecke home">JVH<span>®</span></a><nav class="nav-links" aria-label="Main navigation"><a href="index.html#work">Work</a><a href="index.html#side">My apps</a><a href="index.html#about">About</a><a href="cv.html">CV</a><a href="index.html#contact">Contact ↗</a></nav><button class="motion-toggle" aria-pressed="false">Pause motion</button></div></header>
+
+<main id="main-content">
 
 <!-- ===================================================== HERO -->
-<section class="hero wrap" id="top">
-  <div class="hero-meta">
-    <span class="tag live">Available now</span>
-    <span class="tag">Antwerp region, Belgium</span>
-    <span class="tag">BSc Applied Computer Science · UCLL</span>
-    <span class="tag">Micro-credential Entrepreneurship · KdG</span>
-  </div>
-
-  <h1 class="display">
-    I build systems<br>that <em>live</em>.
-  </h1>
-
-  <p class="hero-lede">
+<section class="play-hero wrap" id="top"><div class="hero-copy"><p class="eyebrow">SOFTWARE DEVELOPER / ANTWERP, BE</p><h1>SERIOUS CODE.<br>PLAYFUL MIND<span>.</span></h1><p class="hero-sign">Jack Van Hecke — Full-stack developer.</p><div class="hero-bottom"><p>I build systems that live.<br>From the first idea to the last deploy.</p><a class="circle-link" href="#work" aria-label="Explore my work">↘</a></div><span class="availability"><i></i> Available now</span></div><div class="playground" aria-label="Interactive featured projects"><span class="giant-number" aria-hidden="true">01</span><div class="deck" tabindex="0" role="group" aria-label="Featured projects. Drag or use left and right arrow keys."><article class="hero-card anima-card" data-project="anima"><span class="card-label">01 / PERSONAL APP</span><h2>anima<span>↗</span></h2><p>A daily plan. Built around you.</p><div class="phone"><div class="notch"></div><div class="app-top">Today <span>◉</span></div><p class="app-greeting">Good morning, Jack</p><h3>Find your<br>balance.</h3><div class="health-orbit"><b>82<small>READINESS</small></b></div><div class="app-row">Sleep <b>8h 12m</b></div><div class="app-row">Today’s focus <b>Recovery ↗</b></div><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><span class="card-caption">HEALTHKIT / REACT NATIVE</span></article><article class="hero-card agora-card" data-project="Agora"><span class="card-label">02 / PERSONAL APP</span><h2>Agora<span>↗</span></h2><p>Your people. Your weekly paper.</p><div class="newspaper"><span>THE FRIENDS EDITION</span><h3>Agora</h3><div class="paper-line">ISSUE 14 <span>WEEK 31</span></div><div class="paper-art"><span>Good times,<br>great stories.</span></div><h4>The trip to Lisbon,<br>in five photos.</h4><p>Small moments. Worth sharing.</p><div class="paper-cols"></div></div><span class="card-caption">EXPO / SUPABASE</span></article><article class="hero-card ipit-card" data-project="IPitup Portal"><span class="card-label">03 / TEAM PROJECT</span><h2>IPitup<span>↗</span></h2><p>Outdoor movement. Connected.</p><div class="portal"><span>Infrastructure <b>12 benches</b></span><div class="portal-map"><i></i><i></i><i></i><i></i><i></i><strong>ANTWERP ↗</strong></div><h4>Rollout phase 2 / 5</h4><p>✓ Site survey signed off</p><p>✓ Bench ordered</p><p>◯ Placement & photos</p><div class="portal-count">38 214 <small>STEPS THIS WEEK</small></div></div><span class="card-caption">SPRING BOOT / NEXT.JS</span></article></div><div class="deck-controls"><button id="prev-card" aria-label="Previous featured project">←</button><span id="deck-status" aria-live="polite">01 / 03 — anima</span><button id="next-card" aria-label="Next featured project">→</button></div><span class="drag-note">Drag to explore ↔</span><a class="featured-link" id="featured-link" href="#project-10">Explore anima ↗</a></div></section><section class="intro wrap" id="about"><p class="eyebrow">THE PERSON BEHIND THE CODE</p><h2>Curious by default.<br>Builder by choice.</h2><p class="hero-lede">
     Full-stack developer, <strong>graduated in Applied Computer Science</strong> at UCLL,
     with an internship at an <strong>AI startup in Malta</strong> behind me and a
     <strong>micro-credential in entrepreneurship</strong> at Karel de Grote Hogeschool in
@@ -82,19 +32,16 @@
     front-ends in <strong>TypeScript</strong>, data in <strong>Python and SQL</strong>, and
     the Docker and CI that tie it together — as Product Owner and Data Analyst as much as
     engineer.
-  </p>
-
-  <div class="cta-row">
-    <a class="btn btn--seed" href="#work">See the work →</a>
-    <a class="btn" href="cv.html">My CV</a>
-    <a class="btn" href="https://github.com/JackvanHecke" target="_blank" rel="noopener">GitHub</a>
-    <a class="btn" href="https://www.linkedin.com/in/jack-van-hecke-mvp/" target="_blank" rel="noopener">LinkedIn</a>
-  </div>
-</section>
+  </p><div class="hero-meta">
+    <span class="tag live">Available now</span>
+    <span class="tag">Antwerp region, Belgium</span>
+    <span class="tag">BSc Applied Computer Science · UCLL</span>
+    <span class="tag">Micro-credential Entrepreneurship · KdG</span>
+  </div></section>
 
 <!-- ===================================================== NUMBERS -->
 <div class="wrap">
-  <div class="stats grow">
+  <div class="stats grow" id="numbers">
     <div class="stat"><b>6</b><span>Team engineering projects</span></div>
     <div class="stat"><b>7</b><span>Apps built after hours</span></div>
     <div class="stat"><b>2026</b><span>Graduated, UCLL Leuven</span></div>
@@ -116,10 +63,10 @@
       </p>
     </div>
 
-    <div class="work-grid work-grid--lead">
+    <div class="project-toolbar"><label for="project-search">Find a project</label><input id="project-search" type="search" placeholder="Name, technology, idea…"><span id="search-status" aria-live="polite"></span></div><div class="work-grid work-grid--lead">
 
       <!-- ---------------------------------------------- IPitup -->
-      <article class="project grow" style="--glow: rgba(126,231,167,0.55)">
+      <article id="project-0" class="project grow" style="--glow: rgba(126,231,167,0.55)">
         <div class="device device--pane">
           <div class="screen m-ipit">
             <div class="ui">
@@ -195,7 +142,7 @@
       </article>
 
       <!-- ---------------------------------------------- GreenCity -->
-      <article class="project grow" style="--glow: rgba(95,208,127,0.5)">
+      <article id="project-1" class="project grow" style="--glow: rgba(95,208,127,0.5)">
         <div class="device device--pane">
           <div class="screen m-green">
             <div class="ui">
@@ -235,7 +182,7 @@
       </article>
 
       <!-- ---------------------------------------------- Distributed Applications -->
-      <article class="project grow" style="--glow: rgba(86,207,225,0.5)">
+      <article id="project-2" class="project grow" style="--glow: rgba(86,207,225,0.5)">
         <div class="device device--pane">
           <div class="screen m-arch">
             <div class="ui">
@@ -292,7 +239,7 @@
       </article>
 
       <!-- ---------------------------------------------- Application Security -->
-      <article class="project grow" style="--glow: rgba(245,177,76,0.45)">
+      <article id="project-3" class="project grow" style="--glow: rgba(245,177,76,0.45)">
         <div class="device device--pane">
           <div class="screen m-sec">
             <div class="ui">
@@ -335,7 +282,7 @@
       </article>
 
       <!-- ---------------------------------------------- Cloud Native Engineering -->
-      <article class="project grow" style="--glow: rgba(56,189,248,0.45)">
+      <article id="project-4" class="project grow" style="--glow: rgba(56,189,248,0.45)">
         <div class="device device--pane">
           <div class="screen m-cal">
             <div class="ui">
@@ -387,7 +334,7 @@
       </article>
 
       <!-- ---------------------------------------------- Integration project -->
-      <article class="project grow" style="--glow: rgba(217,67,47,0.45)">
+      <article id="project-5" class="project grow" style="--glow: rgba(217,67,47,0.45)">
         <div class="device device--pane">
           <div class="screen m-kiosk">
             <div class="ui">
@@ -469,7 +416,7 @@
       </article>
 
       <!-- ---------------------------------------------- Recall -->
-      <article class="project grow" style="--glow: rgba(124,111,240,0.5)">
+      <article id="project-6" class="project grow" style="--glow: rgba(124,111,240,0.5)">
         <div class="device">
           <div class="notch"></div>
           <div class="screen m-recall">
@@ -536,7 +483,7 @@
     <div class="work-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr))">
 
       <!-- ---------------------------------------------- app-distribution -->
-      <article class="project grow" style="--glow: rgba(126,231,167,0.5)">
+      <article id="project-7" class="project grow" style="--glow: rgba(126,231,167,0.5)">
         <div class="device device--pane">
           <div class="screen m-pipe">
             <div class="ui">
@@ -585,7 +532,7 @@
       </article>
 
       <!-- ---------------------------------------------- SolliciteerBot -->
-      <article class="project grow" style="--glow: rgba(10,102,194,0.5)">
+      <article id="project-8" class="project grow" style="--glow: rgba(10,102,194,0.5)">
         <div class="device device--pane">
           <div class="screen m-bot">
             <div class="ui">
@@ -630,7 +577,7 @@
       </article>
 
       <!-- ---------------------------------------------- Server management -->
-      <article class="project grow" style="--glow: rgba(86,207,225,0.4)">
+      <article id="project-9" class="project grow" style="--glow: rgba(86,207,225,0.4)">
         <div class="device device--pane">
           <div class="screen m-sec">
             <div class="ui">
@@ -676,7 +623,7 @@
   <div class="wrap">
     <div class="section-head grow">
       <p class="eyebrow">03 — My own work</p>
-      <span class="brand-stamp">JAVAC · personal apps</span>
+      <div class="app-strip"><div class="app-strip-label"><span class="app-spark" aria-hidden="true">✳</span><span class="brand-stamp">JAVAC · personal apps</span><small>IDEA → CODE → YOUR POCKET</small></div><nav aria-label="Personal apps"><a href="#project-10"><span aria-hidden="true">A</span>anima</a><a href="#project-11"><span aria-hidden="true">V</span>vana</a><a href="#project-12"><span aria-hidden="true">A</span>Agora</a><a href="#project-13"><span aria-hidden="true">D</span>Dispatch</a><a href="#project-14"><span aria-hidden="true">L</span>Lumina</a><a href="#project-15"><span aria-hidden="true">V</span>Vigor</a><a href="#project-16"><span aria-hidden="true">S</span>Simple Save</a></nav></div>
       <h2 class="title">Built after hours, under my <em>own</em> name.</h2>
       <p class="lede">
         Separate from the team projects above: these are mine end to end — idea, design, code,
@@ -690,7 +637,7 @@
     <div class="work-grid work-grid--side">
 
       <!-- ---------------------------------------------- anima -->
-      <article class="project grow" style="--glow: rgba(55,226,176,0.55)">
+      <article id="project-10" class="project grow" style="--glow: rgba(55,226,176,0.55)">
         <div class="device">
           <div class="notch"></div>
           <div class="screen m-anima">
@@ -750,7 +697,7 @@
       </article>
 
       <!-- ---------------------------------------------- vana -->
-      <article class="project grow" style="--glow: rgba(122,92,255,0.55)">
+      <article id="project-11" class="project grow" style="--glow: rgba(122,92,255,0.55)">
         <div class="device">
           <div class="notch"></div>
           <div class="screen m-snus">
@@ -806,7 +753,7 @@
       </article>
 
       <!-- ---------------------------------------------- Agora -->
-      <article class="project grow" style="--glow: rgba(255,255,255,0.4)">
+      <article id="project-12" class="project grow" style="--glow: rgba(255,255,255,0.4)">
         <div class="device">
           <div class="notch"></div>
           <div class="screen m-agora">
@@ -863,7 +810,7 @@
       </article>
 
       <!-- ---------------------------------------------- Dispatch -->
-      <article class="project grow" style="--glow: rgba(245,177,76,0.5)">
+      <article id="project-13" class="project grow" style="--glow: rgba(245,177,76,0.5)">
         <div class="device">
           <div class="notch"></div>
           <div class="screen m-dispatch">
@@ -923,7 +870,7 @@
       </article>
 
       <!-- ---------------------------------------------- Lumina -->
-      <article class="project grow" style="--glow: rgba(232,137,158,0.5)">
+      <article id="project-14" class="project grow" style="--glow: rgba(232,137,158,0.5)">
         <div class="device">
           <div class="notch"></div>
           <div class="screen m-lumina">
@@ -995,7 +942,7 @@
       </article>
 
       <!-- ---------------------------------------------- Vigor -->
-      <article class="project grow" style="--glow: rgba(43,182,115,0.55)">
+      <article id="project-15" class="project grow" style="--glow: rgba(43,182,115,0.55)">
         <div class="device">
           <div class="notch"></div>
           <div class="screen m-vigor">
@@ -1063,7 +1010,7 @@
       </article>
 
       <!-- ---------------------------------------------- Simple Save -->
-      <article class="project grow" style="--glow: rgba(16,185,129,0.5)">
+      <article id="project-16" class="project grow" style="--glow: rgba(16,185,129,0.5)">
         <div class="device">
           <div class="notch"></div>
           <div class="screen m-save">
@@ -1134,7 +1081,7 @@
     </div>
 
     <div class="dept grow">
-      <article>
+      <article id="project-17">
         <span class="yr">2023 — 2024</span>
         <h3>Pygame</h3>
         <p>
@@ -1146,7 +1093,7 @@
         <a class="src" href="https://github.com/JackvanHecke/pygame23-24-kopie" target="_blank" rel="noopener">Source ↗</a>
       </article>
 
-      <article>
+      <article id="project-18">
         <span class="yr">2023 — 2024</span>
         <h3>Data analysis &amp; machine learning</h3>
         <p>
@@ -1157,7 +1104,7 @@
         <div class="stack"><span>Python</span><span>Jupyter</span><span>SQL</span><span>pandas</span></div>
       </article>
 
-      <article>
+      <article id="project-19">
         <span class="yr">github.com/JackvanHecke</span>
         <h3>Everything else</h3>
         <p>
@@ -1242,7 +1189,7 @@
       <h2 class="title">How I got <em>here</em>.</h2>
     </div>
 
-    <div class="vine grow">
+    <div class="journey-layout"><div class="vine grow">
       <div class="node">
         <span class="when">2026 — 2027</span>
         <h3>Micro-credential Entrepreneurship <small>· Karel de Grote Hogeschool, Antwerp</small></h3>
@@ -1253,15 +1200,11 @@
         <h3>Full-Stack Developer Intern <small>· Neural AI, Malta (hybrid)</small></h3>
         <p>Contributed to complex web applications using React.js and Supabase at an AI startup.</p>
       </div>
-      <div class="node node--photo">
+      <div class="node graduation-event">
         <span class="when">2023 — 2026</span>
         <h3>Bachelor of Applied Computer Science <small>· UCLL, Leuven</small></h3>
         <p>Software Development. Graduated in 2026.</p>
-        <figure class="graduation">
-          <img src="images/graduation.jpg" width="720" height="1155" loading="lazy"
-               alt="Graduation day at UCLL: cap and gown, holding the bachelor's diploma">
-          <figcaption>Proclamation, UCLL Leuven</figcaption>
-        </figure>
+        
       </div>
       <div class="node">
         <span class="when">2024 — present</span>
@@ -1285,14 +1228,18 @@
       </div>
     </div>
 
-    <div class="cta-row grow" style="margin-top:1rem">
+    <aside class="journey-photo"><span class="photo-sticker">CLASS OF ’26 ↗</span><figure class="graduation">
+          <img src="images/graduation.jpg" width="720" height="1155" loading="lazy"
+               alt="Graduation day at UCLL: cap and gown, holding the bachelor's diploma">
+          <figcaption>Proclamation, UCLL Leuven</figcaption>
+        </figure><p>One milestone.<br><em>Many more to build.</em></p></aside></div><div class="cta-row grow" style="margin-top:1rem">
       <a class="btn btn--seed" href="cv.html">Read the full CV →</a>
     </div>
   </div>
 </section>
 
 <!-- ===================================================== OFF THE CLOCK -->
-<section id="about">
+<section id="off-clock">
   <div class="wrap">
     <div class="section-head grow">
       <p class="eyebrow">07 — Off the clock</p>
@@ -1390,132 +1337,10 @@
   <a href="#top" style="color:inherit;text-decoration:none">Back to top ↑</a>
 </footer>
 
-<script>
-(() => {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* --- Reveal on scroll ---------------------------------------------- */
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
-    });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
-  document.querySelectorAll('.grow').forEach((el) => io.observe(el));
 
-  /* --- Mycelium: roots growing slowly through the background ---------- */
-  const cv = document.getElementById('roots');
-  if (!cv) return;
-  const ctx = cv.getContext('2d');
-  let w, h, dpr, tips = [], raf = null;
 
-  const rand = (a, b) => a + Math.random() * (b - a);
 
-  // De twee kleuren komen uit de stylesheet, zodat ze het thema volgen.
-  let hues = [[126, 231, 167], [86, 207, 225]], alpha = 0.075;
-  function readPalette() {
-    const cs = getComputedStyle(document.documentElement);
-    const parse = (name, fallback) => {
-      const v = cs.getPropertyValue(name).trim().split(',').map(Number);
-      return v.length === 3 && v.every((n) => !isNaN(n)) ? v : fallback;
-    };
-    hues = [parse('--roots-a', hues[0]), parse('--roots-b', hues[1])];
-    const a = parseFloat(cs.getPropertyValue('--roots-alpha'));
-    if (!isNaN(a)) alpha = a;
-  }
 
-  const newTip = () => ({
-    x: rand(0, w),
-    y: rand(0, h),
-    a: rand(0, Math.PI * 2),
-    life: rand(140, 420),
-    width: rand(0.35, 1.1),
-    tone: Math.random() < 0.62 ? 0 : 1,
-  });
-
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = cv.clientWidth; h = cv.clientHeight;
-    cv.width = w * dpr; cv.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-    tips = [];
-    const count = Math.round(Math.min(16, Math.max(6, w / 130)));
-    for (let i = 0; i < count; i++) tips.push(newTip());
-  }
-
-  function step() {
-    // fade very slowly, so the traces stay behind as a network
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.fillStyle = 'rgba(0,0,0,0.006)';
-    ctx.fillRect(0, 0, w, h);
-    ctx.globalCompositeOperation = 'source-over';
-
-    for (let i = tips.length - 1; i >= 0; i--) {
-      const t = tips[i];
-      const px = t.x, py = t.y;
-
-      // the heading meanders organically, with a slight upward drift
-      t.a += rand(-0.28, 0.28);
-      t.x += Math.cos(t.a) * 1.5;
-      t.y += Math.sin(t.a) * 1.5 - 0.06;
-      t.life--;
-
-      const [r, g, b] = hues[t.tone];
-      ctx.strokeStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
-      ctx.lineWidth = t.width;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(px, py);
-      ctx.lineTo(t.x, t.y);
-      ctx.stroke();
-
-      // branch now and then, the way mycelium does
-      if (Math.random() < 0.014 && tips.length < 46) {
-        tips.push(Object.assign({}, t, {
-          a: t.a + rand(-1.1, 1.1),
-          life: t.life * 0.6,
-          width: t.width * 0.72,
-        }));
-      }
-
-      // a node at the branch
-      if (Math.random() < 0.006) {
-        ctx.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + (alpha * 2.1) + ')';
-        ctx.beginPath();
-        ctx.arc(t.x, t.y, t.width * 1.6, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      if (t.life <= 0 || t.x < -60 || t.x > w + 60 || t.y < -60 || t.y > h + 60) {
-        tips.splice(i, 1);
-      }
-    }
-
-    // always seed a little new life
-    if (tips.length < 8) tips.push(newTip());
-
-    raf = requestAnimationFrame(step);
-  }
-
-  function start() { if (raf === null) raf = requestAnimationFrame(step); }
-  function stop() { if (raf !== null) { cancelAnimationFrame(raf); raf = null; } }
-
-  if (reduced) {
-    cv.style.display = 'none';
-  } else {
-    readPalette();
-    resize();
-    start();
-    // bij het omschakelen: nieuwe kleuren, en de oude sporen weg
-    document.addEventListener('themechange', () => { readPalette(); resize(); });
-    window.addEventListener('resize', () => { stop(); resize(); start(); });
-    document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
-  }
-})();
-</script>
-
-<script src="theme.js"></script>
-<script src="analytics.js"></script>
-
-</body>
+<script src="interactions.js"></script></body>
 </html>
