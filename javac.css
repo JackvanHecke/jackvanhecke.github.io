@@ -105,3 +105,56 @@ h2 span,.outline{color:#bacdd6}
 .ai-engine{position:relative;flex-shrink:0}
 @media(max-width:1000px){.ai-flow{--node-gap:5px}}
 @media(max-width:800px){.ai-flow{--node-gap:7px}}
+/* JAVAC processor — illustration styles stay inside the hero. */
+.core-scene.chip-scene{height:auto;aspect-ratio:1;width:100%;margin:0;overflow:hidden;border-radius:12px;background:#050d14;isolation:isolate}
+.chip-scene svg{display:block;width:100%;height:100%}
+.core-scene.chip-scene:after{display:block;content:'';position:absolute;inset:0;border:0;border-radius:0;animation:none;pointer-events:none;box-shadow:inset 0 0 55px 15px #0b0e10}
+.chip-scene .trace{fill:none;stroke:#20516a;stroke-width:1;stroke-linecap:round}
+.chip-scene .trace.highlight{stroke:#2a829d;stroke-width:1.2}
+.chip-scene .signal{fill:none;stroke:#94eeff;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:2 98;stroke-dashoffset:100;animation:chip-signal-travel var(--duration) linear var(--delay) infinite;opacity:0}
+.chip-scene .signal.halo{stroke:#21b6ed;stroke-width:5;filter:url(#javac-chip-light)}
+.chip-scene .aura{animation:chip-aura-breathe 7s ease-in-out infinite}
+.chip-scene .chip-glow{animation:chip-edge-breathe 7s ease-in-out infinite}
+.chip-scene .chip-led{animation:chip-edge-breathe 4s ease-in-out infinite}
+@keyframes chip-signal-travel{0%{stroke-dashoffset:100;opacity:0}8%,80%{opacity:.85}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes chip-aura-breathe{50%{opacity:.5}}
+@keyframes chip-edge-breathe{50%{opacity:.4}}
+@media(max-width:800px){.core-scene.chip-scene{margin-top:20px;max-width:520px;justify-self:center}.chip-scene svg{min-height:0}.core-scene.chip-scene:after{box-shadow:inset 0 0 30px 6px #0b0e10}}
+@media(prefers-reduced-motion:reduce){.chip-scene .signal{display:none}.chip-scene *{animation:none!important}}
+
+/* Continuous signal packets: a soft trail follows a compact bright head. */
+.chip-scene .signal{stroke-dasharray:var(--dash) var(--gap);stroke-dashoffset:var(--from);animation:chip-packet var(--duration) linear var(--delay) infinite;stroke-linecap:round;stroke-linejoin:round;animation-play-state:var(--chip-play,running)}
+.chip-scene .signal.halo{stroke:#42cffa;stroke-width:6;filter:url(#javac-chip-light)}
+.chip-scene .signal.tail{stroke:#239dc4;stroke-width:2.3}
+.chip-scene .signal.body{stroke:#6bdff2;stroke-width:1.9}
+.chip-scene .signal.head{stroke:#e3fcff;stroke-width:2.2}
+.chip-scene .aura,.chip-scene .chip-glow,.chip-scene .chip-led{animation-play-state:var(--chip-play,running)}
+@keyframes chip-packet{0%{stroke-dashoffset:var(--from);opacity:0}9%,86%{opacity:var(--alpha)}100%{stroke-dashoffset:var(--to);opacity:0}}
+@media(max-width:800px){.chip-scene .signal.halo{stroke-width:7}.chip-scene .signal.head{stroke-width:2.8}.core-scene.chip-scene{aspect-ratio:1.05}}
+.paused .chip-scene *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.chip-scene .signal{display:none}.chip-scene *{animation:none!important}}
+/* Keep the app illustration's bottom navigation inside its device frame. */
+.app-art .concept-phone{height:378px;display:flex;flex-direction:column;padding:38px 20px 16px;overflow:hidden}
+.app-art .concept-phone>span{flex:none;line-height:12px}
+.app-art .concept-phone>strong{flex:none;margin-top:12px;font-size:22px;line-height:1.15}
+.app-art .concept-phone .progress-orbit{flex:none;width:100px;height:100px;margin:16px auto}
+.app-art .phone-task{flex:none;min-height:30px;padding:8px 0;line-height:14px}
+.app-art .phone-tabs{flex:none;min-height:32px;align-items:center;margin-top:auto;padding-top:6px;border-top:1px solid #354f5f;line-height:20px}
+@media(max-width:800px){.app-art .concept-phone{height:378px;scale:.9;top:55px}}
+/* One deliberate scan on first entry, then a quiet completed illustration. */
+.security-art .security-field{--scan-distance:270px}
+.security-art .scan-line{animation:none;top:15px;left:18px;right:18px;opacity:0;height:1px;background:linear-gradient(90deg,transparent,#a9e5f3 18%,#e5fbff 50%,#a9e5f3 82%,transparent);box-shadow:0 0 9px #7cdaf366;transform:translateY(0)}
+.security-art .scan-line:before{content:'';position:absolute;inset:-32px 0 1px;background:linear-gradient(0deg,#7ed9ed20,transparent)}
+.security-art .shield{filter:drop-shadow(0 0 10px #89d4f322)}
+.security-art .shield path+path{animation:none;stroke-dasharray:100;stroke-dashoffset:0}
+.security-art.scan-ready .shield path+path{stroke-dashoffset:100}
+.security-art.scan-running .scan-line{animation:security-sweep-once 2.2s cubic-bezier(.4,0,.2,1) .15s 1 both}
+.security-art.scan-running .shield path+path{animation:security-check-once .55s cubic-bezier(.16,1,.3,1) 2.15s 1 both}
+.security-art.scan-running .shield{animation:security-settle-once 2.7s ease-out 1 both}
+.security-art.scan-complete .scan-line{opacity:0;animation:none}
+.security-art.scan-complete .shield path+path{stroke-dashoffset:0;animation:none}
+@keyframes security-sweep-once{0%{opacity:0;transform:translateY(0)}12%{opacity:.9}85%{opacity:.8}100%{opacity:0;transform:translateY(var(--scan-distance))}}
+@keyframes security-check-once{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes security-settle-once{0%,55%{filter:drop-shadow(0 0 10px #89d4f322)}80%{filter:drop-shadow(0 0 17px #89d4f35a)}100%{filter:drop-shadow(0 0 10px #89d4f322)}}
+@media(max-width:800px){.security-art .security-field{--scan-distance:230px}}
+@media(prefers-reduced-motion:reduce){.security-art .scan-line{display:none}.security-art.scan-ready .shield path+path{stroke-dashoffset:0}.security-art *{animation:none!important}}

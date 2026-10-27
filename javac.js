@@ -52,3 +52,58 @@
  }, {rootMargin:'80px'}) : null;
  document.querySelectorAll('.engineering-art').forEach(art=>artObserver?.observe(art));
 })();
+
+// Hero processor illustration. Uses the existing motion control.
+(() => {
+ if (!document.getElementById('javac-chip-board')) return;
+ const ns='http://www.w3.org/2000/svg';
+ const make=(tag,attrs,parent)=>{const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));parent.append(el);return el};
+ const traces=document.getElementById('javac-chip-traces'),signals=document.getElementById('javac-chip-signals'),pins=document.getElementById('javac-chip-pins'),components=document.getElementById('javac-chip-components');
+ // Original four-way routing: each track starts at a processor contact.
+ const point=(x,y,side)=>{let dx=x-600,dy=y-380;return [[x,y],[600-dy,380+dx],[600-dx,380-dy],[600+dy,380-dx]][side]};
+ for(let side=0;side<4;side++)for(let i=0;i<18;i++){
+  const y=303+i*9,offset=y-380,run=720+(i%4)*17,bend=34+(i%5)*10,endY=y+offset*1.8;
+  const coords=[[696,y],[run,y],[run+bend,y+(offset<0?-bend:bend)],[950+(i%3)*30,endY],[1110+(i%4)*25,endY],[1195,endY+(i%2?30:-30)]];
+  const d=coords.map(([x,y],j)=>`${j?'L':'M'}${point(x,y,side).join(' ')}`).join(' ');
+  make('path',{d,class:'trace'+(i%4===0?' highlight':'')},traces);
+  const pin=point(693,y,side),tip=point(706,y,side);
+  make('path',{d:`M${pin.join(' ')}L${tip.join(' ')}`,stroke:'#77c1d2','stroke-width':3},pins);
+  const terminal=point(coords[4][0],endY,side);
+  make('circle',{cx:terminal[0],cy:terminal[1],r:1.8,fill:'#3b7d94'},components);
+  if(i%3===0){
+   // Measured path lengths keep signal speed consistent along every route.
+   const inbound=(side+i)%3===0;
+   const route=inbound ? [...coords].reverse().map(([x,y],j)=>`${j?'L':'M'}${point(x,y,side).join(' ')}`).join(' ') : d;
+   const probe=make('path',{d:route,fill:'none',stroke:'none'},signals);
+   const length=probe.getTotalLength();probe.remove();
+   const duration=(length+48)/(100+(i%4)*8);
+   const delay=-(side*1.83+i*.71);
+   const layers=[['halo',28,0,.24],['tail',25,0,.25],['body',13,12,.6],['head',3.5,21.5,.95]];
+   for(const [part,dash,advance,alpha] of layers){
+    make('path',{d:route,class:`signal ${part}`,style:`--dash:${dash};--gap:${length+60};--from:${36-advance};--to:${-length-advance};--alpha:${alpha};--duration:${duration}s;--delay:${delay}s`},signals);
+   }
+  }
+ }
+ const scene=document.querySelector('.chip-scene');
+ if ('IntersectionObserver' in window) new IntersectionObserver(entries=>{scene.style.setProperty('--chip-play',entries[0].isIntersecting?'running':'paused')},{rootMargin:'60px'}).observe(scene);
+ for(const [x,y] of [[280,190],[830,120],[210,550],[865,580]])for(let r=0;r<3;r++)for(let c=0;c<5;c++)make('rect',{x:x+c*8,y:y+r*8,width:3,height:3,rx:1,fill:'#246078'},components);
+})();
+
+// Scan once per page visit; scrolling back never restarts the sequence.
+(() => {
+ const art=document.querySelector('.security-art');
+ if(!art) return;
+ const check=art.querySelector('.shield path+path');
+ check.setAttribute('pathLength','100');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const complete=()=>{art.classList.remove('scan-ready','scan-running');art.classList.add('scan-complete')};
+ if(reduced.matches||!('IntersectionObserver' in window)){complete();return;}
+ art.classList.add('scan-ready');
+ const observer=new IntersectionObserver(entries=>{
+  if(!entries.some(entry=>entry.isIntersecting))return;
+  art.classList.add('scan-running');observer.disconnect();
+ },{threshold:.45});
+ observer.observe(art);
+ check.addEventListener('animationend',event=>{if(event.animationName==='security-check-once')complete()});
+ reduced.addEventListener('change',event=>{if(event.matches){observer.disconnect();complete()}});
+})();
