@@ -102,3 +102,7 @@ html:has(.motion-paused){scroll-behavior:auto}.dept article[hidden]{display:none
   .btn, .btn--seed                      { min-height: 44px; }
   .app-strip small                      { font-size: 11px; }
 }
+
+/* JAVAC navigation and a stable canvas for the page fade. */
+html{background:#f5f2e9}
+.nav-links{flex-wrap:wrap}
