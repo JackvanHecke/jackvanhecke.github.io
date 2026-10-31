@@ -5,7 +5,7 @@
   event.preventDefault();
   const panel=document.createElement('div');
   const entering=link.getAttribute('href').includes('javac.html');
-  Object.assign(panel.style,{position:'fixed',inset:'0',zIndex:'9999',background:entering?'#0b0e10':'#f5f2e9',pointerEvents:'none',opacity:'0'});
+  Object.assign(panel.style,{position:'fixed',inset:'0',zIndex:'9999',background:entering?'#ffffff':'#f5f2e9',pointerEvents:'none',opacity:'0'});
   document.body.append(panel);
   panel.animate([{opacity:0},{opacity:1}],{duration:380,easing:'ease-in-out',fill:'forwards'}).finished.then(()=>{
    try{sessionStorage.setItem('javac-transition','1')}catch(_){}
