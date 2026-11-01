@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- Bron van /og-image.png (deelafbeelding). Opnieuw maken: Chrome headless --window-size=1200,630 --screenshot op dit bestand. -->
+<html lang="en"><head><meta charset="utf-8"><title>OG — javacsoftware.be</title>
+<style>
+@font-face{font-family:Anton;src:url(../../display.woff2) format('woff2')}
+@font-face{font-family:DM;src:url(../../body.woff2) format('woff2');font-weight:400 700}
+@font-face{font-family:Mono;src:url(../../fonts/jetbrains-mono.woff2) format('woff2');font-weight:400 500}
+:root{--paper:#f5f2e9;--ink:#20211e;--muted:#595b54;--accent:#ed4b23;--blue:#244cca;--black:#0b0e10}
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;overflow:hidden;background:var(--paper)}
+body{position:relative;font-family:DM,sans-serif;color:var(--ink)}
+/* index-raster: haarlijnen als in een kaartenbak */
+.grid{position:absolute;inset:0;background:
+  repeating-linear-gradient(90deg,transparent 0 99px,#20211e14 99px 100px),
+  linear-gradient(#20211e14 1px,transparent 1px) 0 62px/100% 100% no-repeat}
+.mono{font-family:Mono,monospace;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+.top{position:absolute;top:22px;left:40px;right:40px;display:flex;justify-content:space-between;color:var(--muted)}
+.top b{color:var(--accent);font-weight:500}
+/* kaarten achter de hoofdkaart */
+.card{position:absolute;border-radius:6px}
+.c-blue{width:560px;height:380px;left:268px;top:148px;background:var(--blue);transform:rotate(-9deg)}
+.c-orange{width:560px;height:380px;left:378px;top:112px;background:var(--accent);transform:rotate(7deg)}
+.c-black{width:560px;height:380px;left:300px;top:120px;background:var(--black);transform:rotate(-3.5deg)}
+.tab{position:absolute;color:var(--paper);font-size:14px}
+.c-blue .tab{left:22px;bottom:18px}
+.c-orange .tab{right:14px;top:150px;writing-mode:vertical-rl}
+.c-black .tab{right:24px;bottom:20px;color:#b6ecf4}
+/* hoofdkaart */
+.main{position:absolute;width:600px;height:384px;left:300px;top:116px;background:var(--paper);border:2px solid var(--ink);border-radius:6px;transform:rotate(1.5deg);padding:30px 38px;box-shadow:10px 12px 0 #20211e22}
+.main .eyebrow{color:var(--accent);display:flex;align-items:center;gap:12px}
+.main .eyebrow:before{content:'';width:34px;height:2px;background:var(--accent)}
+.name{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:-.035em;margin-top:14px}
+.name .l1{display:block;font-size:140px}
+.name .l2{display:block;font-size:106px}
+.name i{font-style:normal;color:var(--accent);margin-left:.09em}
+.rule{height:1px;background:var(--ink);opacity:.25;margin:18px 0 12px}
+.motto{display:flex;justify-content:space-between;color:var(--ink);font-size:14px}
+/* stempel */
+.stamp{position:absolute;left:820px;top:78px;width:150px;height:150px;transform:rotate(14deg)}
+/* voet */
+.url{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-family:Mono,monospace;font-size:26px;letter-spacing:.04em;color:var(--ink)}
+.url span{color:var(--accent)}
+.side{position:absolute;bottom:34px;color:var(--muted);font-size:13px}
+.side.l{left:40px}.side.r{right:40px}
+</style></head>
+<body>
+<div class="grid"></div>
+<div class="top mono"><span>Index <b>№ 01</b> — portfolio &amp; studio</span><span>Antwerp region, BE</span></div>
+
+<div class="card c-blue"><span class="tab mono">Apps</span></div>
+<div class="card c-orange"><span class="tab mono">Websites</span></div>
+<div class="card c-black"></div>
+
+<div class="main">
+  <p class="eyebrow mono">Full-stack developer</p>
+  <h1 class="name"><span class="l1">Jack</span><span class="l2">Van Hecke<i>.</i></span></h1>
+  <div class="rule"></div>
+  <div class="motto mono"><span>Serious code.</span><span>Playful mind.</span></div>
+</div>
+
+<svg class="stamp" viewBox="0 0 150 150" aria-hidden="true">
+  <defs><path id="ring" d="M75 75 m-56 0 a56 56 0 1 1 112 0 a56 56 0 1 1 -112 0"/></defs>
+  <circle cx="75" cy="75" r="72" fill="var(--paper)" stroke="var(--accent)" stroke-width="3"/>
+  <circle cx="75" cy="75" r="44" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+  <text fill="var(--accent)" font-family="Mono" font-size="12.5" letter-spacing="1.6"><textPath href="#ring">JAVAC · WEB · APPS · SECURITY · AI · </textPath></text>
+  <text x="75" y="96" text-anchor="middle" fill="var(--accent)" font-family="Anton" font-size="62">J</text>
+</svg>
+
+<p class="url">javacsoftware<span>.</span>be</p>
+<span class="side l mono">Ideas → systems</span>
+<span class="side r mono">Est. 2026</span>
+</body></html>
