@@ -4,7 +4,11 @@
    en technologisch (mono-labels, rasters, haarlijnen).
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+/* Lokaal gehost (OFL), geen verzoek naar Google — zie fonts/LICENSE.txt */
+@font-face{font-family:'Instrument Serif';src:url('/fonts/instrument-serif.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url('/fonts/instrument-serif-italic.woff2') format('woff2');font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url('/fonts/inter.woff2') format('woff2');font-weight:300 600;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('/fonts/jetbrains-mono.woff2') format('woff2');font-weight:400 500;font-display:swap}
 
 :root {
   /* Substraat */

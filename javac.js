@@ -4,15 +4,13 @@
   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||reduced.matches||document.body.classList.contains('paused')||document.body.classList.contains('motion-paused')) return;
   event.preventDefault();
   const panel=document.createElement('div');
-  const entering=link.getAttribute('href').includes('javac.html');
+  const entering=link.getAttribute('href').includes('/javac/');
   Object.assign(panel.style,{position:'fixed',inset:'0',zIndex:'9999',background:entering?'#ffffff':'#f5f2e9',pointerEvents:'none',opacity:'0'});
   document.body.append(panel);
   panel.animate([{opacity:0},{opacity:1}],{duration:380,easing:'ease-in-out',fill:'forwards'}).finished.then(()=>{
-   try{sessionStorage.setItem('javac-transition','1')}catch(_){}
    location.href=link.href;
   });
  }));
- try{if(sessionStorage.getItem('javac-transition')){sessionStorage.removeItem('javac-transition');if(!reduced.matches)document.body.animate([{opacity:0},{opacity:1}],{duration:600,easing:'ease-out'});}}catch(_){}
  const content={
  web:['WEB / ENGINEERED FOR THE EVERYDAY','More than a good first impression.','A custom website or web app, designed for your customers and built to work on every screen.',['Custom websites','Web applications','Responsive design'],'Hello,<br>possibility.'],
  app:['APP / BUILT AROUND PEOPLE','An idea worth opening every day.','A mobile app with intuitive screens, connected data and a clear path from prototype to release.',['Mobile apps','Prototypes','Backend integration'],'Make it<br>happen.'],
