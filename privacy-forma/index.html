@@ -8,54 +8,15 @@
 <meta name="description" content="What Forma stores, and what it does not.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script>
-/* Vroeg zetten, anders flitst het verkeerde thema even door. */
-(() => {
-  try {
-    const saved = localStorage.getItem('theme');
-    document.documentElement.dataset.theme =
-      saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-  } catch (e) { document.documentElement.dataset.theme = 'dark'; }
-})();
-</script>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/playful-base.css"><link rel="stylesheet" href="/playful.css">
+<script src="/javac.js?v=white-1" defer></script>
 <meta property="og:type" content="website"><meta property="og:site_name" content="Jack Van Hecke · JAVAC"><meta property="og:title" content="Privacy — Forma"><meta property="og:description" content="What Forma stores, and what it does not."><meta property="og:url" content="https://javacsoftware.be/privacy-forma/"><meta property="og:image" content="https://javacsoftware.be/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Index card reading Jack Van Hecke, full-stack developer, with a JAVAC stamp and javacsoftware.be"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://javacsoftware.be/privacy-forma/"></head>
-<body>
+<body><a class="skip" href="#main-content">Skip to content</a>
 
-<div class="substrate"></div>
 
-<header class="nav">
-  <div class="wrap nav-inner">
-    <a class="mark" href="/">
-      <span class="seed"></span>
-      <span class="full">Jack Van Hecke</span>
-      <span class="short">JVH</span>
-    </a>
-    <nav class="nav-links">
-      <a href="/#work">Work</a>
-      <a class="secondary" href="/#platform">Platform</a>
-      <a class="secondary" href="/#side">My apps</a>
-      <a href="/cv/">CV</a>
-      <a href="/#contact">Contact</a>
-    </nav>
-      <button class="theme-toggle" type="button" role="switch" aria-checked="true"
-              aria-label="Switch between dark and light">
-        <span class="track">
-          <svg class="ico sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4.2"/>
-            <path d="M12 1.6v2.6M12 19.8v2.6M4.2 4.2l1.9 1.9M17.9 17.9l1.9 1.9M1.6 12h2.6M19.8 12h2.6M4.2 19.8l1.9-1.9M17.9 6.1l1.9-1.9"/>
-          </svg>
-          <svg class="ico moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M20.7 14.6A9 9 0 1 1 9.4 3.3a7.2 7.2 0 0 0 11.3 11.3z"/>
-          </svg>
-          <span class="knob"></span>
-        </span>
-      </button>
-  </div>
-</header>
+<header class="nav"><div class="wrap nav-inner"><a class="wordmark" href="/" aria-label="Jack Van Hecke home">JVH</a><nav class="nav-links" aria-label="Main navigation"><a href="/#work">Work</a><a href="/#side">My apps</a><a href="/#about">About</a><a href="/cv/">CV</a><a href="/javac/" data-transition>JAVAC ↗</a><a href="/#contact">Contact ↗</a></nav><button class="motion-toggle" aria-pressed="false">Pause motion</button></div></header>
 
-<main>
+<main id="main-content">
 
 <section class="cv-head wrap">
   <p class="eyebrow">Privacy · Forma</p>
@@ -212,7 +173,7 @@
   <a href="/" style="color:inherit;text-decoration:none">Back to the projects ↗</a>
 <a href="/privacy/">Website privacy</a> <a href="/legal/">Legal &amp; terms</a></footer>
 
-<script src="/theme.js"></script>
+<script src="/interactions.js"></script>
 
 
 </body>
