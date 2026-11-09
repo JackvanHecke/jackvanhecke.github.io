@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="15" fill="#173f38"/><path d="M10 28c5-14 9-14 14 0s9 14 14-8M10 19c5-14 9-14 14 0s9 14 14-8" stroke="#d9f485" stroke-width="4" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Tapwave — Oversteek" >
+<title>Tapwave — Oversteek</title>
+<defs><linearGradient id="tegel-oversteek" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#2B5A4C"/><stop offset="1" stop-color="#173F38"/></linearGradient></defs>
+<rect width="48" height="48" rx="10.8" fill="url(#tegel-oversteek)"/>
+<g fill="#D9F485"><path d="M6 26C6 16.059 14.059 8 24 8C33.941 8 42 16.059 42 26V40H34V26C34 20.477 29.523 16 24 16C18.477 16 14 20.477 14 26Z"/><circle cx="10" cy="34" r="4"/></g>
+</svg>
