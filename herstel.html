@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://lpcyhwsxqrcxvttjscrd.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Nieuw wachtwoord</title>
+<link rel="stylesheet" href="/herstel.css?v=4">
+<script src="/herstel-apps.js?v=4" defer></script>
+<script src="/herstel.js?v=4" defer></script>
+<link rel="canonical" href="https://javacsoftware.be/herstel/"></head>
+<body>
+<main id="page" hidden>
+  <div class="card">
+    <header class="app">
+      <span class="mark" id="mark" aria-hidden="true">J</span>
+      <span class="appname" id="brand">JAVAC</span>
+    </header>
+
+    <h1 id="title"></h1>
+    <p class="intro" id="intro"></p>
+
+    <div id="banner" class="banner" role="status" aria-live="polite" hidden>
+      <span class="banner-icon" id="bannerIcon" aria-hidden="true"></span>
+      <span id="status"></span>
+    </div>
+
+    <form id="request" hidden novalidate>
+      <label for="email" id="emailLabel"></label>
+      <input id="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" required>
+      <button type="submit" id="send" class="primary"></button>
+    </form>
+
+    <form id="reset" hidden novalidate>
+      <label for="password" id="passwordLabel"></label>
+      <div class="field">
+        <input id="password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required aria-describedby="rules">
+        <button type="button" class="eye" id="eye" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><line id="eyeSlash" x1="4" y1="20" x2="20" y2="4" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      </div>
+      <label for="confirm" id="confirmLabel"></label>
+      <div class="field">
+        <input id="confirm" type="password" autocomplete="new-password" minlength="12" maxlength="72" required aria-describedby="rules">
+      </div>
+      <ul class="rules" id="rules">
+        <li id="ruleLength"></li>
+        <li id="ruleMatch"></li>
+      </ul>
+      <label class="check"><input id="everywhere" type="checkbox" checked> <span id="everywhereLabel"></span></label>
+      <button type="submit" id="save" class="primary"></button>
+    </form>
+
+    <div id="doneBox" hidden>
+      <a id="openApp" class="primary" hidden></a>
+    </div>
+
+    <a id="again" class="quiet" href="" hidden></a>
+  </div>
+
+  <footer>
+    <span id="footer"></span>
+    <a href="https://javacsoftware.be/privacy/" rel="noreferrer" id="privacy"></a>
+  </footer>
+</main>
+<noscript><p>Zet JavaScript aan om een nieuw wachtwoord te kiezen. · Turn on JavaScript to choose a new password.</p></noscript>
+</body>
+</html>
