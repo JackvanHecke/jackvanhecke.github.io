@@ -8,7 +8,7 @@
 <meta name="author" content="Jack Van Hecke">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<link rel="stylesheet" href="/playful-base.css"><link rel="stylesheet" href="/playful.css?v=4">
+<link rel="stylesheet" href="/playful-base.css?v=7"><link rel="stylesheet" href="/playful.css?v=4">
 <script src="/javac.js?v=white-1" defer></script><meta property="og:type" content="website"><meta property="og:site_name" content="Jack Van Hecke · JAVAC"><meta property="og:title" content="Jack Van Hecke — Software Developer"><meta property="og:description" content="Portfolio of Jack Van Hecke: full-stack developer from Belgium. Team engineering projects in Java, Spring Boot and TypeScript, plus mobile apps built after hours."><meta property="og:url" content="https://javacsoftware.be/"><meta property="og:image" content="https://javacsoftware.be/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Index card reading Jack Van Hecke, full-stack developer, with a JAVAC stamp and javacsoftware.be"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://javacsoftware.be/"></head>
 <body><a class="skip" href="#main-content">Skip to content</a>
 
@@ -811,55 +811,46 @@
           <div class="notch"></div>
           <div class="screen m-dispatch">
             <div class="ui">
-              <div class="push">
-                <span class="ui-sq"></span>
-                <span>
-                  <b>Time to shine ✨</b>
-                  <em>You have 2 minutes</em>
-                </span>
+              <div class="d-head">
+                <span class="d-title">Social</span>
+                <span class="d-pill">People <b>1</b></span>
               </div>
 
-              <div class="ui-top">
-                <span class="ui-h">Lisbon</span>
-                <span class="ui-k">day 4</span>
+              <div class="d-rings">
+                <span><img src="/assets/dispatch/ring-amira.jpg" alt="">Amira<small>Chamonix</small></span>
+                <span><img src="/assets/dispatch/ring-lotte.jpg" alt="">Lotte<small>Burgos</small></span>
+                <span><img src="/assets/dispatch/ring-noor.jpg" alt="">Noor<small>San Sebastián</small></span>
               </div>
 
-              <div class="faces">
-                <i style="background:linear-gradient(140deg,#f5b14c,#ec6a5e)"></i>
-                <i style="background:linear-gradient(140deg,#56cfe1,#3b82f6)"></i>
-                <i style="background:linear-gradient(140deg,#7ee7a7,#22a06b)"></i>
-                <i style="background:linear-gradient(140deg,#a78bfa,#6d5ae0)"></i>
+              <div class="d-post">
+                <img src="/assets/dispatch/avatar-amira.jpg" alt="">
+                <span><b>Amira El Idrissi <small>1 h ago</small></b><em>The GR5 to Nice</em></span>
               </div>
 
-              <div class="album">
-                <i style="background:linear-gradient(150deg,#f7c17a,#d97757)"></i>
-                <i style="background:linear-gradient(150deg,#9fd8e8,#4a90b8)"></i>
-                <i style="background:linear-gradient(150deg,#c9e5c1,#5e9c6a)"></i>
-                <i style="background:linear-gradient(150deg,#d8c7ee,#8567c4)"></i>
-                <i style="background:linear-gradient(150deg,#f2d0c9,#c47f6f)"></i>
-                <i style="background:linear-gradient(150deg,#cfd8e3,#6c7f96)"></i>
-                <i style="background:linear-gradient(150deg,#f7e2a1,#c9a03f)"></i>
-                <i style="background:linear-gradient(150deg,#bfe3d6,#4f9c85)"></i>
-                <i style="background:linear-gradient(150deg,#e8c8d8,#b3688f)"></i>
+              <div class="d-photo">
+                <img src="/assets/dispatch/lake.jpg" alt="A mountain lake below snowy peaks near Chamonix, with a small selfie of the traveller in the corner" loading="lazy">
+                <img class="d-selfie" src="/assets/dispatch/selfie.jpg" alt="" loading="lazy">
+                <span class="d-place">● Chamonix</span>
               </div>
-
-              <div class="ui-tabs"><i></i><i></i><i></i></div>
             </div>
+            <div class="d-tabs"><i></i><i></i><span class="d-plus">+</span><i class="on"></i><i></i></div>
           </div>
         </div>
 
         <div class="project-body">
         <div class="project-head">
           <h3>Dispatch</h3>
-          <span class="role">Family &amp; travel</span>
+          <span class="role">Travel &amp; social</span>
         </div>
         <p>
-          BeReal, but for your family on a trip. At a random moment each day everyone gets a
-          "Time to shine" push, takes a photo, and it lands in a shared live album — with an
-          Android home-screen widget showing the latest one.
+          A travel journal that doubles as a social feed. Post from the road with the big +
+          button — optionally a BeReal-style double shot with your selfie in the corner — and
+          pick per post who sees it: followers, close friends or only you. Friends follow by
+          request, like and comment, while your route and the towns you pass fill the log by
+          themselves.
         </p>
         <div class="stack">
-          <span>Expo</span><span>Supabase Storage</span><span>Push</span>
+          <span>Expo</span><span>Supabase RLS</span><span>expo-camera</span><span>Background location</span>
         </div>
         <div class="links"><span>Private repo</span></div>
         </div>

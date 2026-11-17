@@ -684,25 +684,39 @@ a { color: var(--spore); }
 .m-agora .ui-tabs i { background: #0a0a0a; border-radius: 0.4em; }
 
 /* — Dispatch ------------------------------------------------------------- */
-.m-dispatch { background: #fbfaf7; color: #14110d; }
-.m-dispatch .push {
-  background: rgba(20,17,13,0.92); color: #fff;
-  border-radius: 1.4em; padding: 0.9em 1.1em;
-  display: flex; gap: 0.8em; align-items: center;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+/* De Social-feed: reizigers onderweg, een bericht met grote foto en selfie. */
+.device .screen.m-dispatch { background: #f7f5f0; color: #203c34; font-size: 2.6cqw; }
+.m-dispatch .ui { gap: 0.7em; padding: 2.2em 1.2em 0; position: relative; }
+.m-dispatch .d-head { display: flex; justify-content: space-between; align-items: center; }
+.m-dispatch .d-title { font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; font-size: 2.2em; font-weight: 500; letter-spacing: -0.02em; line-height: 1; }
+.m-dispatch .d-pill {
+  display: flex; align-items: center; gap: 0.45em;
+  background: #fff; border: 1px solid #dfe3d9; border-radius: 999px;
+  padding: 0.35em 0.45em 0.35em 0.8em; font-size: 0.95em; font-weight: 600;
 }
-.m-dispatch .push .ui-sq { width: 3em; height: 3em; background: linear-gradient(140deg,#f5b14c,#ec6a5e); }
-.m-dispatch .push b { font-size: 1.15em; font-weight: 600; display: block; }
-.m-dispatch .push em { font-style: normal; font-size: 0.95em; opacity: 0.65; }
-.m-dispatch .album { display: grid; grid-template-columns: repeat(3,1fr); gap: 0.42em; }
-.m-dispatch .album i { aspect-ratio: 1; border-radius: 0.5em; }
-.m-dispatch .faces { display: flex; }
-.m-dispatch .faces i {
-  width: 2.8em; height: 2.8em; border-radius: 50%;
-  margin-left: -0.7em; border: 0.28em solid #fbfaf7;
+.m-dispatch .d-pill b { display: grid; place-items: center; width: 1.45em; height: 1.45em; border-radius: 50%; background: #ad492f; color: #fff; font-size: 0.85em; }
+.m-dispatch .d-label { font-size: 0.75em; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #5e695f; }
+.m-dispatch .d-rings { display: flex; gap: 0.9em; }
+.m-dispatch .d-rings span { display: flex; flex-direction: column; align-items: center; gap: 0.25em; font-size: 0.8em; font-weight: 600; }
+.m-dispatch .d-rings small { font-weight: 400; color: #5e695f; font-size: 0.9em; margin-top: -0.25em; }
+.m-dispatch .d-rings img { width: 3.6em; height: 3.6em; border-radius: 50%; object-fit: cover; padding: 0.18em; border: 0.17em solid #ad492f; background: #f7f5f0; }
+.m-dispatch .d-post { display: flex; align-items: center; gap: 0.65em; }
+.m-dispatch .d-post img { width: 2.5em; height: 2.5em; border-radius: 50%; object-fit: cover; border: 0.14em solid #ad492f; padding: 0.1em; }
+.m-dispatch .d-post b { display: block; font-size: 0.95em; }
+.m-dispatch .d-post em { display: block; font-family: 'Iowan Old Style', Georgia, serif; font-style: italic; color: #ad492f; font-size: 0.9em; line-height: 1.2; }
+.m-dispatch .d-post small { font-weight: 400; color: #5e695f; margin-left: 0.3em; }
+.m-dispatch .d-photo { position: relative; margin: 0 -0.2em; border-radius: 1.3em 1.3em 0 0; overflow: hidden; flex: 1 0 9em; }
+.m-dispatch .d-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 62%; display: block; }
+.m-dispatch .d-photo .d-selfie { position: absolute; top: 0.7em; left: 0.7em; height: 58%; width: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 0.8em; border: 0.18em solid #1c1a17; }
+.m-dispatch .d-place { position: absolute; right: 0.7em; top: 0.7em; background: rgba(28,26,23,0.55); color: #fff; border-radius: 999px; padding: 0.25em 0.7em; font-size: 0.8em; font-weight: 600; }
+.m-dispatch .d-tabs {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  display: flex; justify-content: space-around; align-items: center;
+  background: rgba(247,245,240,0.96); border-top: 1px solid #dfe3d9; padding: 0.7em 0 1.1em;
 }
-.m-dispatch .faces i:first-child { margin-left: 0; }
-.m-dispatch .ui-tabs i { background: #14110d; }
+.m-dispatch .d-tabs i { width: 1.6em; height: 1.6em; border-radius: 0.5em; border: 0.16em solid #8a948b; }
+.m-dispatch .d-tabs i.on { border-color: #203c34; background: #e5ebdf; }
+.m-dispatch .d-tabs .d-plus { width: 1.7em; height: 1.7em; margin-top: -0.8em; border-radius: 50%; border: 0.12em solid #f7f5f0; background: #ad492f; color: #fff; display: grid; place-items: center; font-size: 2.1em; font-weight: 300; line-height: 1; box-shadow: 0 0.3em 0.8em rgba(173,73,47,0.35); }
 
 /* — Lumina --------------------------------------------------------------- */
 .m-lumina { background: #fdf6f8; color: #2a1f23; }
