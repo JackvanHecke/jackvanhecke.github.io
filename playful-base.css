@@ -1788,3 +1788,372 @@ footer.foot {
   html { scroll-behavior: auto; }
   .grow { opacity: 1; transform: none; }
 }
+
+/* ==========================================================================
+   Acht apps erbij (17 nov): Atlas, Culina, Ravebud, forma, Halo, Cerebrum,
+   Lectio en Ludus. Kleuren, letters en schermen komen uit de code van elke
+   app (Theme.swift / theme.ts); de teksten zijn naar het Engels vertaald.
+   Alles is gescoped per app (.m-<app>) en beweegt pas met .in-view.
+   ========================================================================== */
+
+/* Gedeeld: een vaste tabbalk onderaan, zoals bij Dispatch. */
+.m-atlas .a-tabs, .m-culina .c-tabs, .m-forma .f-tabs, .m-halo .h-tabs {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  display: flex; justify-content: space-around; align-items: center;
+  padding: 0.7em 0 0.9em;
+}
+.m-atlas .a-tabs i, .m-culina .c-tabs i, .m-forma .f-tabs i, .m-halo .h-tabs i {
+  width: 1.6em; height: 1.6em; border-radius: 0.5em; border: 0.16em solid currentColor; opacity: 0.35;
+}
+.m-atlas .a-tabs i.on, .m-culina .c-tabs i.on, .m-forma .f-tabs i.on, .m-halo .h-tabs i.on { opacity: 1; }
+
+/* — Atlas (mobile/Simul): wit, inktgroen, terracotta in de kop ---------- */
+.device .screen.m-atlas { background: #fff; color: #202820; font-size: 2.6cqw; }
+.m-atlas .ui { gap: 0.6em; padding: 2.1em 1.3em 0; }
+.m-atlas .a-top { display: flex; align-items: center; gap: 0.6em; }
+.m-atlas .a-word { font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; font-weight: 900; font-size: 1.9em; letter-spacing: -0.03em; line-height: 1; margin-right: auto; }
+.m-atlas .a-city { font-size: 0.85em; font-weight: 600; background: #f5f6f3; border-radius: 999px; padding: 0.35em 0.8em; }
+.m-atlas .a-plus { width: 2em; height: 2em; border-radius: 50%; background: #1b211c; color: #fff; display: grid; place-items: center; font-size: 1.1em; line-height: 1; }
+.m-atlas .a-search { background: #f5f6f3; border-radius: 999px; padding: 0.55em 0.9em; font-size: 0.85em; color: #60665e; }
+.m-atlas .a-search span { margin-left: 0.3em; }
+.m-atlas .a-hero { font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; font-size: 2.2em; line-height: 1.05; letter-spacing: -0.02em; margin-top: 0.15em; }
+.m-atlas .a-hero em { color: #a54128; }
+.m-atlas .a-sub { display: block; margin: 0; font-size: 0.9em; color: #60665e; border-bottom: 1px solid #dde1d9; padding-bottom: 0.6em; }
+.m-atlas .a-rail { display: flex; gap: 0.8em; margin-right: -1.3em; }
+.m-atlas .a-poster { flex: none; width: 15em; border-radius: 1.3em; overflow: hidden; background: #f5f6f3; }
+.m-atlas .a-art { height: 6.4em; padding: 0.7em 0.8em; display: flex; flex-direction: column; justify-content: space-between; color: #202b23; }
+.m-atlas .a-art small { font-size: 0.6em; font-weight: 700; letter-spacing: 0.14em; opacity: 0.8; }
+.m-atlas .a-art b { font-family: 'Iowan Old Style', Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.55em; line-height: 1; }
+.m-atlas .a-info { padding: 0.6em 0.8em 0.8em; display: flex; flex-direction: column; gap: 0.15em; }
+.m-atlas .a-info span { font-size: 0.68em; color: #60665e; display: flex; justify-content: space-between; }
+.m-atlas .a-info span i { font-style: normal; }
+.m-atlas .a-info b { font-family: 'Iowan Old Style', Georgia, serif; font-size: 1em; }
+.m-atlas .a-info .a-groups { color: #365341; font-weight: 600; justify-content: flex-start; }
+.m-atlas .a-tabs { background: rgba(255,255,255,0.96); border-top: 1px solid #dde1d9; color: #365341; }
+
+/* — Culina: papier, Petrona/Archivo, olijf = "heb je in huis" ----------- */
+.device .screen.m-culina { background: #faf8f3; color: #29251f; font-size: 2.6cqw; }
+.m-culina .ui { gap: 0.65em; padding: 2.1em 1.3em 0; }
+.m-culina .c-top { display: flex; justify-content: space-between; align-items: center; }
+.m-culina .c-top > div { display: flex; flex-direction: column; }
+.m-culina .c-kicker { font-size: 0.66em; letter-spacing: 0.12em; text-transform: uppercase; color: #7b6a5c; font-weight: 600; }
+.m-culina .c-title { font-family: Georgia, 'Iowan Old Style', serif; font-size: 2.1em; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; }
+.m-culina .c-me { width: 2.5em; height: 2.5em; border-radius: 50%; background: #f3e6df; color: #934b38; display: grid; place-items: center; font-weight: 700; }
+.m-culina .c-search { display: flex; gap: 0.5em; }
+.m-culina .c-search span { flex: 1; background: #fff; border: 1px solid #e5e0d6; border-radius: 0.8em; padding: 0.5em 0.8em; font-size: 0.85em; color: #776e63; }
+.m-culina .c-search i { font-style: normal; width: 2.3em; display: grid; place-items: center; background: #fff; border: 1px solid #e5e0d6; border-radius: 0.8em; }
+.m-culina .c-pantry { display: flex; align-items: center; gap: 0.7em; background: #f0ede5; border-radius: 1em; padding: 0.65em 0.8em; color: #41502a; }
+.m-culina .c-basket { width: 2.2em; height: 2.2em; border-radius: 0.7em; background: #ecefe1; color: #5c6b3c; display: grid; place-items: center; flex: none; }
+.m-culina .c-pantry div { flex: 1; display: flex; flex-direction: column; }
+.m-culina .c-pantry b { font-size: 0.9em; }
+.m-culina .c-pantry small { font-size: 0.72em; color: #5c6b3c; }
+.m-culina .c-row { display: flex; align-items: center; gap: 0.75em; border-bottom: 1px solid #e5e0d6; padding-bottom: 0.6em; }
+.m-culina .c-photo { width: 3.2em; height: 3.2em; border-radius: 0.6em; flex: none; }
+.m-culina .c-row div { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.m-culina .c-row b { font-family: Georgia, 'Iowan Old Style', serif; font-weight: 500; font-size: 1.05em; line-height: 1.15; }
+.m-culina .c-row small { font-size: 0.62em; letter-spacing: 0.1em; color: #776e63; margin-top: 0.2em; }
+.m-culina .c-row em { flex: none; white-space: nowrap; font-style: normal; font-size: 0.68em; font-weight: 600; color: #41502a; background: #ecefe1; border-radius: 999px; padding: 0.25em 0.7em; }
+.m-culina .c-tabs { background: rgba(250,248,243,0.97); border-top: 1px solid #e5e0d6; color: #934b38; }
+.m-culina .c-write { width: 2.4em; height: 2.4em; border-radius: 50%; background: #934b38; color: #fff; display: grid; place-items: center; font-size: 1.05em; }
+
+/* — Ravebud: donkere kaart, flyers als pinnen, blauw schreefaccent ------ */
+.device .screen.m-ravebud { background: #07080b; color: #fff; font-size: 2.6cqw; }
+.m-ravebud .r-map {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(84,125,255,0.08), transparent 45%),
+    repeating-linear-gradient(28deg, transparent 0 2.6em, rgba(255,255,255,0.05) 2.6em 2.7em),
+    repeating-linear-gradient(118deg, transparent 0 3.4em, rgba(255,255,255,0.04) 3.4em 3.5em),
+    #0c0e13;
+}
+.m-ravebud .r-pin {
+  position: absolute; width: 3.6em; height: 3.6em; margin: -1.8em 0 0 -1.8em; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff9ad5, transparent 40%), linear-gradient(150deg, var(--f), #0d0d12);
+  border: 0.18em solid #fff; box-shadow: 0 0.4em 1em rgba(0,0,0,0.6);
+}
+.m-ravebud .r-pin--on { width: 4.4em; height: 4.4em; margin: -2.2em 0 0 -2.2em; border-color: #547dff; }
+.m-ravebud .r-pin i { position: absolute; right: -0.5em; top: -0.4em; font-style: normal; font-size: 0.7em; font-weight: 700; background: #547dff; border-radius: 999px; padding: 0.1em 0.5em; }
+.m-ravebud .r-me { position: absolute; width: 1.2em; height: 1.2em; margin: -0.6em 0 0 -0.6em; border-radius: 50%; background: #547dff; box-shadow: 0 0 0 0.9em rgba(84,125,255,0.25); }
+.m-ravebud .ui { position: relative; z-index: 1; gap: 0; padding: 1.9em 0.9em 0.9em; justify-content: space-between; }
+.m-ravebud .r-glass { background: rgba(20,22,30,0.72); border: 1px solid rgba(255,255,255,0.08); border-radius: 1.6em; padding: 0.8em; display: flex; flex-direction: column; gap: 0.6em; backdrop-filter: blur(6px); }
+.m-ravebud .r-search { display: flex; gap: 0.5em; }
+.m-ravebud .r-search span { flex: 1; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08); border-radius: 999px; padding: 0.55em 0.9em; font-size: 0.85em; color: rgba(255,255,255,0.62); }
+.m-ravebud .r-search i { font-style: normal; width: 2.5em; display: grid; place-items: center; border-radius: 50%; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08); }
+.m-ravebud .r-chips { display: flex; gap: 0.4em; overflow: hidden; }
+.m-ravebud .r-chips span { flex: none; font-size: 0.72em; font-weight: 600; padding: 0.35em 0.8em; border-radius: 999px; background: rgba(255,255,255,0.08); }
+.m-ravebud .r-chips span.on { background: #fff; color: #07080b; }
+.m-ravebud .r-sheet { background: rgba(19,20,26,0.94); border: 1px solid rgba(255,255,255,0.08); border-radius: 1.6em; padding: 0.9em; display: flex; flex-direction: column; gap: 0.6em; }
+.m-ravebud .r-head { display: flex; justify-content: space-between; align-items: baseline; }
+.m-ravebud .r-head span { font-family: 'Iowan Old Style', Georgia, serif; font-size: 1.35em; }
+.m-ravebud .r-head em { color: #547dff; }
+.m-ravebud .r-head small { font-family: var(--mono); font-size: 0.62em; letter-spacing: 0.1em; color: rgba(255,255,255,0.62); }
+.m-ravebud .r-card { display: flex; gap: 0.8em; align-items: center; }
+.m-ravebud .r-flyer { width: 4.2em; height: 5.2em; flex: none; border-radius: 0.7em; background: linear-gradient(160deg, #ff4fa3, #5c1d2f 55%, #12060a); position: relative; overflow: hidden; }
+.m-ravebud .r-flyer::after { content: 'NACHT\AWERK'; white-space: pre; position: absolute; left: 0.4em; bottom: 0.4em; font: 900 0.62em/1 var(--sans); letter-spacing: 0.08em; }
+.m-ravebud .r-card div { display: flex; flex-direction: column; gap: 0.1em; min-width: 0; }
+.m-ravebud .r-count { align-self: flex-start; font-family: var(--mono); font-size: 0.58em; letter-spacing: 0.1em; background: rgba(255,255,255,0.1); border-radius: 999px; padding: 0.2em 0.6em; }
+.m-ravebud .r-card b { font-family: 'Iowan Old Style', Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.6em; line-height: 1.05; }
+.m-ravebud .r-card small { font-size: 0.72em; color: rgba(255,255,255,0.62); }
+.m-ravebud .r-card .r-buds { color: #5ce699; font-weight: 600; }
+
+/* — forma: donker indigo, limoen alleen voor actie ---------------------- */
+.device .screen.m-forma { background: #0e0e16; color: #f3f3fb; font-size: 2.6cqw; }
+.m-forma .ui { gap: 0.45em; padding: 2.2em 1.3em 0; }
+.m-forma .f-eyebrow { font-size: 0.66em; font-weight: 800; letter-spacing: 0.12em; color: #6366f1; }
+.m-forma .f-feel { font-size: 1.85em; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+.m-forma .f-week { font-size: 0.85em; color: #9c9cb8; }
+.m-forma .f-pill { align-self: flex-start; display: flex; align-items: center; gap: 0.45em; font-size: 0.75em; color: #9c9cb8; background: #222234; border: 1px solid #2c2c42; border-radius: 999px; padding: 0.4em 0.85em; margin-top: 0.15em; }
+.m-forma .f-pill i { width: 0.65em; height: 0.65em; border-radius: 50%; background: #34d399; }
+.m-forma .f-pill b { color: #f3f3fb; font-weight: 800; }
+.m-forma .f-card { display: flex; gap: 0.9em; align-items: center; margin-top: 0.4em; padding: 0.9em; border-radius: 1.4em; border: 1px solid #2c2c42; background: linear-gradient(135deg, rgba(52,211,153,0.2), transparent 55%), #181826; }
+.m-forma .f-ring { --sweep: 82%; width: 4.4em; height: 4.4em; flex: none; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(#34d399 0 var(--sweep), #222234 var(--sweep)); position: relative; }
+.m-forma .f-ring::after { content: ''; position: absolute; inset: 0.45em; border-radius: 50%; background: #181826; }
+.m-forma .f-ring b { position: relative; z-index: 1; font-size: 1.5em; font-weight: 800; }
+.m-forma .f-today { display: flex; flex-direction: column; gap: 0.1em; min-width: 0; }
+.m-forma .f-today small { font-size: 0.62em; font-weight: 800; letter-spacing: 0.12em; color: #fbbf24; }
+.m-forma .f-today b { font-size: 0.98em; line-height: 1.2; }
+.m-forma .f-today span { font-size: 0.72em; color: #9c9cb8; }
+.m-forma .f-week7 { display: flex; justify-content: space-between; margin-top: 0.5em; }
+.m-forma .f-week7 span { display: flex; flex-direction: column; align-items: center; gap: 0.35em; font-size: 0.66em; font-weight: 700; color: #65657e; }
+.m-forma .f-week7 span.on { color: #c2f94e; }
+.m-forma .f-week7 i { width: 1.1em; height: 1.1em; border-radius: 50%; }
+.m-forma .f-week7 span.on i { box-shadow: 0 0 0 0.25em #0e0e16, 0 0 0 0.4em #c2f94e; }
+.m-forma .f-tabs { background: rgba(14,14,22,0.96); border-top: 1px solid #2c2c42; color: #9c9cb8; }
+.m-forma .f-tabs i.on { color: #c2f94e; }
+
+/* — Halo: Apple-licht, één bol die radargolven uitzendt ----------------- */
+.device .screen.m-halo { background: #f5f5f7; color: #1d1d1f; font-size: 2.6cqw; }
+.m-halo .ui { gap: 0.5em; padding: 2.2em 1.3em 0; align-items: stretch; }
+.m-halo .h-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.m-halo .h-top div { display: flex; flex-direction: column; }
+.m-halo .h-title { font-size: 2.2em; font-weight: 700; letter-spacing: 0.01em; line-height: 1.1; }
+.m-halo .h-sub { font-size: 0.85em; color: #6e6e73; }
+.m-halo .h-more { font-size: 1.4em; color: #6e6e73; line-height: 1; border: 0.1em solid #6e6e73; border-radius: 50%; width: 1.2em; height: 1.2em; display: grid; place-items: center; }
+.m-halo .h-field { position: relative; height: 9em; display: grid; place-items: center; margin-top: 0.2em; }
+.m-halo .h-orb { width: 6.2em; height: 6.2em; border-radius: 50%; background: #1d1d1f; display: grid; place-items: center; box-shadow: 0 0.8em 1.8em rgba(0,0,0,0.18); position: relative; z-index: 1; }
+.m-halo .h-orb svg { width: 2.6em; height: 2.6em; }
+.m-halo .h-wave { position: absolute; width: 11em; height: 11em; border-radius: 50%; border: 1px solid #1d1d1f; opacity: 0; transform: scale(0.56); }
+.m-halo .h-label { text-align: center; font-size: 1.05em; }
+.m-halo .h-hint { text-align: center; font-size: 0.78em; color: #6e6e73; margin-top: -0.3em; }
+.m-halo .h-guide { display: flex; align-items: center; gap: 0.7em; background: #fff; border-radius: 1.1em; padding: 0.7em 0.8em; margin-top: 0.4em; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+.m-halo .h-spark { width: 2.1em; height: 2.1em; border-radius: 0.6em; background: rgba(0,113,227,0.1); color: #0071e3; display: grid; place-items: center; flex: none; }
+.m-halo .h-guide div { flex: 1; display: flex; flex-direction: column; }
+.m-halo .h-guide b { font-size: 0.88em; }
+.m-halo .h-guide small { font-size: 0.72em; color: #6e6e73; }
+.m-halo .h-guide > span:last-child { color: #a1a1a6; }
+.m-halo .h-tabs { background: rgba(245,245,247,0.96); border-top: 1px solid rgba(0,0,0,0.07); color: #0071e3; }
+
+/* — Cerebrum: Dark Navy Blue, een bol met lobben en een gouden kern ------ */
+.device .screen.m-cerebrum { background: radial-gradient(circle at 50% 48%, #0a0f55, #00022e 62%); color: #fff; font-size: 2.6cqw; }
+.m-cerebrum .b-top { position: absolute; top: 1.9em; left: 1em; right: 1em; display: flex; justify-content: space-between; z-index: 2; }
+.m-cerebrum .b-glass { display: flex; align-items: center; gap: 0.55em; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 0.4em 0.9em 0.4em 0.6em; backdrop-filter: blur(6px); }
+.m-cerebrum .b-round { width: 2.6em; height: 2.6em; padding: 0; justify-content: center; }
+.m-cerebrum .b-icon { font-style: normal; font-size: 1.2em; color: #ffd98a; }
+.m-cerebrum .b-glass > span { display: flex; flex-direction: column; line-height: 1.15; }
+.m-cerebrum .b-glass b { font-size: 0.95em; }
+.m-cerebrum .b-glass small { font-size: 0.68em; color: rgba(255,255,255,0.6); display: flex; align-items: center; gap: 0.35em; }
+.m-cerebrum .b-dot { width: 0.55em; height: 0.55em; border-radius: 50%; background: #34c759; }
+.m-cerebrum .b-globe { position: absolute; inset: 0; display: grid; place-items: center; }
+.m-cerebrum .b-globe svg { height: 72%; max-width: 92%; overflow: visible; margin-top: -1.2em; }
+.m-cerebrum .b-plus { font: 700 9px var(--sans); fill: #6bffb8; opacity: 0; }
+.m-cerebrum .b-fire { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.m-cerebrum .b-spark { opacity: 0; stroke-dashoffset: 0.18; }
+@keyframes b-spark { from { stroke-dashoffset: 0.18; opacity: 1; } 60% { opacity: 1; } to { stroke-dashoffset: -0.9; opacity: 0; } }
+.m-cerebrum .b-stats { position: absolute; bottom: 1em; left: 50%; transform: translateX(-50%); display: flex; gap: 1.1em; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 0.45em 1.1em; white-space: nowrap; z-index: 2; }
+.m-cerebrum .b-stats span { display: flex; flex-direction: column; align-items: center; font-size: 0.62em; color: rgba(255,255,255,0.6); }
+.m-cerebrum .b-stats b { font-size: 1.5em; color: #fff; font-variant-numeric: tabular-nums; }
+
+/* — Lectio: Mac-venster in Meta Store-stijl, donker productmoment ------- */
+.device .screen.m-lectio { background: #fff; color: #1c2b33; font-size: 2.15cqw; }
+.m-lectio .l-bar { display: flex; gap: 0.45em; padding: 0.7em 0.9em; background: #f1f4f7; border-bottom: 1px solid #dee3e9; }
+.m-lectio .l-bar i { width: 0.8em; height: 0.8em; border-radius: 50%; background: #ff5f57; }
+.m-lectio .l-bar i:nth-child(2) { background: #febc2e; }
+.m-lectio .l-bar i:nth-child(3) { background: #28c840; }
+.m-lectio .l-body { flex: 1; display: flex; min-height: 0; }
+.m-lectio .l-side { width: 27%; flex: none; background: #f7f8fa; border-right: 1px solid #dee3e9; padding: 0.9em 0.6em; display: flex; flex-direction: column; gap: 0.25em; }
+.m-lectio .l-side span { font-size: 0.85em; padding: 0.3em 0.6em; border-radius: 0.6em; display: flex; align-items: center; gap: 0.45em; color: #5d6c7b; white-space: nowrap; overflow: hidden; }
+.m-lectio .l-side span.on { background: #e8f3ff; color: #0064e0; font-weight: 600; }
+.m-lectio .l-side small { font-size: 0.62em; letter-spacing: 0.12em; color: #8595a4; margin: 0.7em 0 0.1em 0.9em; }
+.m-lectio .l-side i { width: 0.6em; height: 0.6em; border-radius: 50%; flex: none; }
+.m-lectio .l-main { flex: 1; min-width: 0; padding: 1em 1.3em; display: flex; flex-direction: column; gap: 0.45em; overflow: hidden; }
+.m-lectio .l-h { font-family: Montserrat, var(--sans); font-size: 1.9em; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.m-lectio .l-sub { font-size: 0.85em; color: #5d6c7b; }
+.m-lectio .l-hero { background: radial-gradient(circle at 100% 0, rgba(71,165,250,0.4), transparent 60%), #1c1e21; color: #fff; border-radius: 1.2em; padding: 1em 1.2em; display: flex; flex-direction: column; gap: 0.4em; margin-top: 0.2em; }
+.m-lectio .l-hero small { font-size: 0.65em; letter-spacing: 0.12em; color: #b0b3b8; display: flex; align-items: center; gap: 0.5em; }
+.m-lectio .l-hero small i { width: 0.65em; height: 0.65em; border-radius: 50%; background: #47a5fa; }
+.m-lectio .l-hero b { font-size: 1.7em; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.m-lectio .l-pills { display: flex; gap: 0.4em; flex-wrap: wrap; }
+.m-lectio .l-pills > * { font-size: 0.72em; font-style: normal; border-radius: 999px; padding: 0.4em 0.9em; border: 1px solid rgba(255,255,255,0.25); }
+.m-lectio .l-pills em { background: #0064e0; border-color: #0064e0; font-weight: 600; }
+.m-lectio .l-month { font-size: 1.15em; font-weight: 700; margin-top: 0.3em; }
+.m-lectio .l-month small { font-size: 0.6em; font-weight: 400; color: #8595a4; }
+.m-lectio .l-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6em; }
+.m-lectio .l-cards span { height: 4.6em; border-radius: 0.9em; background: linear-gradient(160deg, var(--c), transparent 70%), #f1f4f7; border: 1px solid #dee3e9; }
+
+/* — Ludus: warm papier, één violet accent, lesson path ------------------ */
+.device .screen.m-ludus { background: #f7f6f2; color: #1f1b3a; font-size: 2.6cqw; }
+.m-ludus .ui { gap: 0.7em; padding: 2.1em 1.3em 0; }
+.m-ludus .u-top { display: flex; justify-content: space-between; align-items: center; }
+.m-ludus .u-course { display: flex; align-items: center; gap: 0.6em; }
+.m-ludus .u-course > i { width: 2.4em; height: 2.4em; border-radius: 0.7em; background: #3572a5; color: #fff; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 0.95em; }
+.m-ludus .u-course span { display: flex; flex-direction: column; line-height: 1.2; }
+.m-ludus .u-course b { font-weight: 800; }
+.m-ludus .u-course small { font-size: 0.72em; color: #5c5873; }
+.m-ludus .u-streak { font-weight: 800; color: #f59e0b; font-size: 1.05em; }
+.m-ludus .u-card { background: #fff; border: 1px solid rgba(31,27,58,0.08); border-radius: 1.4em; padding: 1em; display: flex; flex-direction: column; gap: 0.35em; }
+.m-ludus .u-row { display: flex; justify-content: space-between; align-items: baseline; }
+.m-ludus .u-row b { font-size: 1.35em; font-weight: 800; }
+.m-ludus .u-row span { font-weight: 700; color: #5c5873; }
+.m-ludus .u-bar { height: 0.7em; border-radius: 999px; background: #ece9fe; overflow: hidden; margin: 0.2em 0 0.5em; }
+.m-ludus .u-bar i { display: block; height: 100%; width: 50%; border-radius: 999px; background: #5b4bf5; }
+.m-ludus .u-card small { font-size: 0.62em; letter-spacing: 0.12em; font-weight: 700; color: #9a97a8; }
+.m-ludus .u-next { font-size: 1.15em; font-weight: 800; }
+.m-ludus .u-btn { margin-top: 0.4em; text-align: center; background: #5b4bf5; color: #fff; border-radius: 999px; padding: 0.6em; font-weight: 700; font-size: 0.85em; }
+.m-ludus .u-path { display: flex; flex-direction: column; gap: 0.45em; }
+.m-ludus .u-step { display: flex; align-items: center; gap: 0.7em; }
+.m-ludus .u-step i { width: 2em; height: 2em; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 0.8em; background: #efede6; color: #9a97a8; flex: none; }
+.m-ludus .u-step span { flex: 1; font-weight: 600; font-size: 0.9em; padding: 0.5em 0.8em; border-radius: 0.9em; border: 1px solid rgba(31,27,58,0.08); background: #fff; }
+.m-ludus .u-step.done i { background: #0e9f7a; color: #fff; }
+.m-ludus .u-step.now i { background: #5b4bf5; color: #fff; }
+.m-ludus .u-step.now span { border-color: #5b4bf5; background: #ece9fe; }
+.m-ludus .u-step:not(.done):not(.now) span { color: #9a97a8; }
+
+/* Op een telefoon is het scherm in verhouding hoger: de UI wat groter zetten
+   zodat de nieuwe schermen gevuld blijven in plaats van onderaan leeg. */
+@media (max-width: 480px) {
+  .device .screen.m-forma, .device .screen.m-halo, .device .screen.m-ludus { font-size: 3.25cqw; }
+  .device .screen.m-culina { font-size: 2.85cqw; }
+  .device .screen.m-lectio { font-size: 2.7cqw; }
+}
+
+/* ---- Beweging: alleen waar het het idee van de app is ------------------ */
+@keyframes halo-wave {
+  0%   { opacity: 0.35; transform: scale(0.56); }
+  100% { opacity: 0;    transform: scale(1); }
+}
+@keyframes b-fire {
+  0%       { opacity: 0.9; transform: scale(1); }
+  100%     { opacity: 0;   transform: scale(2.6); }
+}
+@keyframes b-float {
+  0%   { opacity: 0; transform: translateY(4px); }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes b-turn { to { transform: rotate(360deg); } }
+@keyframes r-pulse {
+  0%, 100% { box-shadow: 0 0 0 0.6em rgba(84,125,255,0.28); }
+  50%      { box-shadow: 0 0 0 1.3em rgba(84,125,255,0.08); }
+}
+
+/* Atlas: de kop schuift op, de affiches komen na elkaar binnen. */
+.in-view .m-atlas .a-hero { animation: d-lift 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) backwards; }
+.in-view .m-atlas .a-poster { animation: d-lift 0.6s cubic-bezier(0.2, 0.9, 0.2, 1) backwards; }
+.in-view .m-atlas .a-poster:nth-child(1) { animation-delay: 0.3s; }
+.in-view .m-atlas .a-poster:nth-child(2) { animation-delay: 0.45s; }
+
+/* Culina: de bladzijden vallen in het boek, "Ready" verschijnt. */
+.in-view .m-culina .c-row { animation: d-lift 0.55s cubic-bezier(0.2, 0.9, 0.2, 1) backwards; }
+.in-view .m-culina .c-row:nth-of-type(1) { animation-delay: 0.2s; }
+.in-view .m-culina .c-row:nth-of-type(2) { animation-delay: 0.32s; }
+.in-view .m-culina .c-row:nth-of-type(3) { animation-delay: 0.44s; }
+.in-view .m-culina .c-row em { animation: pop-in 0.4s cubic-bezier(0.2, 1.5, 0.4, 1) 0.8s backwards; }
+
+/* Ravebud: de flyers springen op de kaart, de eigen plek ademt. */
+.in-view .m-ravebud .r-pin { animation: pop-in 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) backwards; }
+.in-view .m-ravebud .r-pin:nth-child(1) { animation-delay: 0.2s; }
+.in-view .m-ravebud .r-pin:nth-child(2) { animation-delay: 0.35s; }
+.in-view .m-ravebud .r-pin:nth-child(3) { animation-delay: 0.5s; }
+.in-view .m-ravebud .r-me { animation: r-pulse 2.4s ease-in-out 0.8s infinite; }
+.in-view .m-ravebud .r-sheet { animation: d-lift 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) 0.3s backwards; }
+
+/* forma: de herstelring loopt vol, de week tikt aan. */
+.in-view .m-forma .f-ring { animation: sweep 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.in-view .m-forma .f-week7 i { animation: pop-in 0.4s cubic-bezier(0.2, 1.5, 0.4, 1) backwards; }
+.in-view .m-forma .f-week7 span:nth-child(1) i { animation-delay: 0.5s; }
+.in-view .m-forma .f-week7 span:nth-child(2) i { animation-delay: 0.58s; }
+.in-view .m-forma .f-week7 span:nth-child(3) i { animation-delay: 0.66s; }
+.in-view .m-forma .f-week7 span:nth-child(4) i { animation-delay: 0.74s; }
+.in-view .m-forma .f-week7 span:nth-child(5) i { animation-delay: 0.82s; }
+.in-view .m-forma .f-week7 span:nth-child(6) i { animation-delay: 0.90s; }
+.in-view .m-forma .f-week7 span:nth-child(7) i { animation-delay: 0.98s; }
+
+/* Halo: radargolven, net als ScanOrb tijdens het scannen. */
+.in-view .m-halo .h-wave { animation: halo-wave 1.8s ease-out infinite; }
+.in-view .m-halo .h-wave:nth-child(2) { animation-delay: 0.6s; }
+.in-view .m-halo .h-wave:nth-child(3) { animation-delay: 1.2s; }
+.in-view .m-halo .h-orb { animation: breathe 2.4s ease-in-out infinite; }
+
+/* Cerebrum: het rooster draait traag, een neuron vuurt en er zweeft +3. */
+.m-cerebrum .b-grid { transform-origin: 100px 100px; }
+.in-view .m-cerebrum .b-grid { animation: b-turn 40s linear infinite; }
+.in-view .m-cerebrum .b-lobe { animation: pop-in 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) backwards; transform-box: fill-box; transform-origin: center; }
+.in-view .m-cerebrum .b-lobe:nth-of-type(2) { animation-delay: 0.1s; }
+.in-view .m-cerebrum .b-lobe:nth-of-type(3) { animation-delay: 0.2s; }
+.in-view .m-cerebrum .b-lobe:nth-of-type(4) { animation-delay: 0.3s; }
+.in-view .m-cerebrum .b-lobe:nth-of-type(5) { animation-delay: 0.4s; }
+.in-view .m-cerebrum .b-fire { animation: b-fire 2.8s ease-out 1s infinite; }
+.in-view .m-cerebrum .b-plus { animation: b-float 2.8s ease-out 1s infinite; }
+.in-view .m-cerebrum .b-spark { animation: b-spark 2.8s ease-in 1s infinite; }
+
+/* Lectio: het productmoment schuift binnen, de kaarten volgen. */
+.in-view .m-lectio .l-hero { animation: d-lift 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) 0.15s backwards; }
+.in-view .m-lectio .l-cards span { animation: pop-in 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) backwards; }
+.in-view .m-lectio .l-cards span:nth-child(1) { animation-delay: 0.55s; }
+.in-view .m-lectio .l-cards span:nth-child(2) { animation-delay: 0.65s; }
+.in-view .m-lectio .l-cards span:nth-child(3) { animation-delay: 0.75s; }
+
+/* Ludus: de dagbalk vult, de huidige les licht op. */
+.in-view .m-ludus .u-bar i { animation: grow-w 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both; }
+.in-view .m-ludus .u-step.done i { animation: pop-in 0.4s cubic-bezier(0.2, 1.5, 0.4, 1) 0.6s backwards; }
+.in-view .m-ludus .u-step.now i { animation: breathe 2.4s ease-in-out 1s infinite; }
+
+/* — cursa (vroeger anima): het Vandaag-scherm uit mobile/cursa ---------- */
+.device .screen.m-cursa { background: #0b0f1a; color: #f2f5fa; font-size: 2.6cqw; }
+.m-cursa .ui { gap: 0.7em; padding: 2.1em 1.2em 0; }
+.m-cursa .k-top { display: flex; justify-content: space-between; align-items: center; }
+.m-cursa .k-top div { display: flex; flex-direction: column; }
+.m-cursa .k-h { font-size: 1.9em; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.m-cursa .k-date { font-size: 0.8em; color: #9aa7bd; }
+.m-cursa .k-me { width: 2.4em; height: 2.4em; border-radius: 50%; background: #161e2e; border: 1px solid #1f2a3d; display: grid; place-items: center; color: #9aa7bd; }
+.m-cursa .k-hero { background: #161e2e; border: 1px solid rgba(55,226,176,0.27); border-radius: 1.4em; padding: 0.8em 0.9em; display: flex; flex-direction: column; gap: 0.6em; }
+.m-cursa .k-main { display: flex; align-items: center; gap: 0.9em; }
+.m-cursa .k-ring { --sweep: 82%; width: 4.8em; height: 4.8em; flex: none; border-radius: 50%; position: relative; display: grid; place-items: center; background: conic-gradient(#37e2b0 0 var(--sweep), #1f2a3d var(--sweep)); }
+.m-cursa .k-ring::after { content: ''; position: absolute; inset: 0.5em; border-radius: 50%; background: #161e2e; }
+.m-cursa .k-ring b { position: relative; z-index: 1; color: #37e2b0; font-size: 1.7em; font-weight: 800; line-height: 1; text-align: center; }
+.m-cursa .k-ring small { display: block; font-size: 0.32em; font-weight: 500; color: #5c6b85; margin-top: 0.1em; }
+.m-cursa .k-focus { display: flex; flex-direction: column; gap: 0.35em; min-width: 0; }
+.m-cursa .k-focus b { font-size: 1.05em; line-height: 1.25; }
+.m-cursa .k-focus span { font-size: 0.72em; color: #9aa7bd; line-height: 1.35; }
+.m-cursa .k-minis { display: flex; border-top: 1px solid #1f2a3d; padding-top: 0.6em; }
+.m-cursa .k-minis span { flex: 1; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 0.6em; align-items: center; font-size: 0.66em; color: #5c6b85; line-height: 1.15; }
+.m-cursa .k-minis i { grid-row: 1 / 3; width: 3em; height: 3em; border-radius: 50%; background: conic-gradient(var(--c) 0 var(--p), #1f2a3d var(--p)); -webkit-mask: radial-gradient(circle, transparent 54%, #000 56%); mask: radial-gradient(circle, transparent 54%, #000 56%); }
+.m-cursa .k-minis b { font-size: 1.35em; color: #f2f5fa; font-weight: 800; align-self: end; }
+.m-cursa .k-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45em; }
+.m-cursa .k-tiles span { background: #161e2e; border: 1px solid #1f2a3d; border-radius: 0.9em; padding: 0.55em 0.6em; display: flex; flex-direction: column; min-width: 0; }
+.m-cursa .k-tiles small { font-size: 0.6em; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c); font-weight: 700; }
+.m-cursa .k-tiles b { font-size: 1.15em; font-weight: 800; white-space: nowrap; }
+.m-cursa .k-tiles em { font-style: normal; font-size: 0.6em; font-weight: 500; color: #5c6b85; margin-left: 0.15em; }
+.m-cursa .k-tabs {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  display: flex; justify-content: space-around; align-items: center;
+  padding: 0.7em 0 0.9em; background: rgba(11,15,26,0.96); border-top: 1px solid #1f2a3d; color: #9aa7bd;
+}
+.m-cursa .k-tabs i { width: 1.5em; height: 1.5em; border-radius: 0.5em; border: 0.16em solid currentColor; opacity: 0.35; }
+.m-cursa .k-tabs i.on { opacity: 1; color: #37e2b0; }
+@media (max-width: 480px) {
+  .device .screen.m-cursa { font-size: 2.85cqw; }
+}
+
+/* cursa: de readiness-ring loopt vol, de kleine ringen en tegels volgen. */
+.in-view .m-cursa .k-ring { animation: sweep 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.in-view .m-cursa .k-minis i { animation: pop-in 0.5s cubic-bezier(0.2, 0.9, 0.2, 1) backwards; }
+.in-view .m-cursa .k-minis span:nth-child(1) i { animation-delay: 0.5s; }
+.in-view .m-cursa .k-minis span:nth-child(2) i { animation-delay: 0.6s; }
+.in-view .m-cursa .k-minis span:nth-child(3) i { animation-delay: 0.7s; }
+.in-view .m-cursa .k-tiles span { animation: d-lift 0.5s ease-out backwards; }
+.in-view .m-cursa .k-tiles span:nth-child(1) { animation-delay: 0.8s; }
+.in-view .m-cursa .k-tiles span:nth-child(2) { animation-delay: 0.88s; }
+.in-view .m-cursa .k-tiles span:nth-child(3) { animation-delay: 0.96s; }
+.in-view .m-cursa .k-tiles span:nth-child(4) { animation-delay: 1.04s; }
