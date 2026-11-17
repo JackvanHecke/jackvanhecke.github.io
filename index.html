@@ -8,7 +8,7 @@
 <meta name="author" content="Jack Van Hecke">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<link rel="stylesheet" href="/playful-base.css?v=8"><link rel="stylesheet" href="/playful.css?v=4">
+<link rel="stylesheet" href="/playful-base.css?v=10"><link rel="stylesheet" href="/playful.css?v=4">
 <script src="/javac.js?v=white-1" defer></script><meta property="og:type" content="website"><meta property="og:site_name" content="Jack Van Hecke · JAVAC"><meta property="og:title" content="Jack Van Hecke — Software Developer"><meta property="og:description" content="Portfolio of Jack Van Hecke: full-stack developer from Belgium. Team engineering projects in Java, Spring Boot and TypeScript, plus mobile apps built after hours."><meta property="og:url" content="https://javacsoftware.be/"><meta property="og:image" content="https://javacsoftware.be/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Index card reading Jack Van Hecke, full-stack developer, with a JAVAC stamp and javacsoftware.be"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://javacsoftware.be/"></head>
 <body><a class="skip" href="#main-content">Skip to content</a>
 
@@ -821,21 +821,24 @@
                 <span class="d-today">Today in</span>
                 <span class="d-city">Bilbao<small>Spain</small></span>
                 <svg class="d-route" viewBox="0 0 300 62" role="img" aria-label="Route so far: Ghent, Paris, Bordeaux, San Sebastián, Bilbao">
-                  <path d="M10 22 C 40 14, 60 4, 80 8 S 120 28, 145 26 S 190 6, 220 8 S 270 22, 288 22" fill="none" stroke="#b9cdb4" stroke-width="1.6" stroke-dasharray="5 4"/>
-                  <circle cx="10" cy="22" r="3.2" fill="#f9f7ef"/>
-                  <circle cx="80" cy="8" r="3.2" fill="#f9f7ef"/>
-                  <circle cx="145" cy="26" r="3.2" fill="#f9f7ef"/>
-                  <circle cx="220" cy="8" r="3.2" fill="#f9f7ef"/>
-                  <circle cx="288" cy="22" r="7" fill="none" stroke="#ad492f" stroke-opacity=".5" stroke-width="1.4"/>
-                  <circle cx="288" cy="22" r="4.2" fill="#ad492f"/>
-                  <text x="2" y="42">Ghent</text>
-                  <text x="66" y="28">Paris</text>
-                  <text x="126" y="46">Bordeaux</text>
-                  <text x="190" y="28">San Sebastián</text>
-                  <text x="268" y="42">Bilbao</text>
+                  <defs>
+                    <mask id="d-route-draw" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="62">
+                      <path class="d-draw" d="M10 22 C 40 14, 60 4, 80 8 S 120 28, 145 26 S 190 6, 220 8 S 270 22, 288 22" fill="none" stroke="#fff" stroke-width="5" pathLength="1"/>
+                    </mask>
+                  </defs>
+                  <path d="M10 22 C 40 14, 60 4, 80 8 S 120 28, 145 26 S 190 6, 220 8 S 270 22, 288 22" fill="none" stroke="#b9cdb4" stroke-width="1.6" stroke-dasharray="5 4" mask="url(#d-route-draw)"/>
+                  <g class="d-stop" style="--d:.45s"><circle cx="10" cy="22" r="3.2" fill="#f9f7ef"/><text x="2" y="42">Ghent</text></g>
+                  <g class="d-stop" style="--d:.8s"><circle cx="80" cy="8" r="3.2" fill="#f9f7ef"/><text x="66" y="28">Paris</text></g>
+                  <g class="d-stop" style="--d:1.15s"><circle cx="145" cy="26" r="3.2" fill="#f9f7ef"/><text x="126" y="46">Bordeaux</text></g>
+                  <g class="d-stop" style="--d:1.5s"><circle cx="220" cy="8" r="3.2" fill="#f9f7ef"/><text x="190" y="28">San Sebastián</text></g>
+                  <g class="d-stop d-here" style="--d:1.85s">
+                    <circle class="d-ping" cx="288" cy="22" r="7" fill="none" stroke="#ad492f" stroke-width="1.4"/>
+                    <circle cx="288" cy="22" r="4.2" fill="#ad492f"/>
+                    <text x="268" y="42">Bilbao</text>
+                  </g>
                 </svg>
                 <div class="d-stats">
-                  <span><b>1,088</b>KM</span>
+                  <span><b class="d-km" role="img" aria-label="1088"></b>KM</span>
                   <span><b>4</b>DAYS</span>
                   <span><b>3</b>COUNTRIES</span>
                 </div>

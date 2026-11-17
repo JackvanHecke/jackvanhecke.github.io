@@ -701,7 +701,7 @@ a { color: var(--spore); }
 .m-dispatch .d-route { width: 100%; height: auto; margin: 0.5em 0 0.4em; overflow: visible; }
 .m-dispatch .d-route text { font-family: 'Iowan Old Style', Georgia, serif; font-style: italic; font-size: 9px; fill: #f9f7ef; }
 .m-dispatch .d-stats { display: flex; gap: 2.2em; border-top: 1px solid rgba(249,247,239,0.18); padding-top: 0.7em; }
-.m-dispatch .d-stats b { display: block; font-size: 1.6em; line-height: 1.1; font-weight: 700; }
+.m-dispatch .d-stats b { display: block; font-size: 1.6em; line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums; }
 .m-dispatch .d-stats span { font-size: 0.68em; letter-spacing: 0.14em; font-weight: 700; }
 .m-dispatch .d-tabs {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
@@ -1177,6 +1177,35 @@ a { color: var(--spore); }
 .in-view .m-anima .ui-spark i:nth-child(5) { animation-delay: 1.04s; }
 .in-view .m-anima .ui-spark i:nth-child(6) { animation-delay: 1.10s; }
 .in-view .m-anima .ui-spark i:nth-child(7) { animation-delay: 1.16s; }
+
+/* — Dispatch: de route tekent zich, steden verschijnen, Bilbao pulseert -- */
+@property --km {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 1088;
+}
+.m-dispatch .d-km { counter-reset: km var(--km); }
+.m-dispatch .d-km::after { content: counter(km); }
+.m-dispatch .d-stop { transform-box: fill-box; transform-origin: center; }
+.m-dispatch .d-ping { transform-box: fill-box; transform-origin: center; stroke-opacity: 0.5; }
+.in-view .m-dispatch .d-card { animation: d-lift 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) backwards; }
+.in-view .m-dispatch .d-city { animation: d-lift 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) 0.15s backwards; }
+.in-view .m-dispatch .d-draw { animation: d-draw 1.6s cubic-bezier(0.45, 0, 0.3, 1) 0.4s backwards; }
+.in-view .m-dispatch .d-stop { animation: pop-in 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) var(--d) backwards; }
+.in-view .m-dispatch .d-ping { animation: d-ping 1.8s ease-out 2.2s infinite; }
+.in-view .m-dispatch .d-km { animation: d-count 1.6s cubic-bezier(0.45, 0, 0.3, 1) 0.4s both; }
+.in-view .m-dispatch .d-stats span { animation: d-lift 0.5s ease-out backwards; }
+.in-view .m-dispatch .d-stats span:nth-child(2) { animation-delay: 0.15s; }
+.in-view .m-dispatch .d-stats span:nth-child(3) { animation-delay: 0.3s; }
+.in-view .m-dispatch .d-plus { animation: breathe 2.4s ease-in-out 2s infinite; }
+.m-dispatch .d-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+@keyframes d-draw  { from { stroke-dashoffset: 1; } }
+@keyframes d-count { from { --km: 0; } }
+@keyframes d-lift  { from { opacity: 0; transform: translateY(0.8em); } }
+@keyframes d-ping  {
+  0%   { transform: scale(0.6); stroke-opacity: 0.9; }
+  100% { transform: scale(2.2); stroke-opacity: 0; }
+}
 
 /* — vana: dagdoel loopt vol, daarna verschijnt de heatmap --------------- */
 .in-view .m-snus .hero-card .ui-bar i { animation: grow-w 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
