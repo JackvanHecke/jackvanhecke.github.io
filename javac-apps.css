@@ -1,0 +1,99 @@
+/* App-carrousel op /javac/: alle apps uit app-distribution in een iPhone 15-frame.
+   Koppen gebruiken .label en h2 van javac.css; alles hier hangt onder .app-wall. */
+.app-wall{--aw-ink:#142335;--aw-slate:#41658b;--aw-muted:#5d7088;--aw-blue:#245edb;--aw-line:#dfe6ee;--aw-soft:#f4f7fa;padding:100px 0 110px;border-bottom:1px solid var(--aw-line);color:var(--aw-ink)}
+.aw-head{margin:0 5%;display:grid;grid-template-columns:1.25fr 1fr;gap:0 56px;align-items:end}
+.aw-head .label{grid-column:1/-1;margin:0}
+.aw-head h2{margin-bottom:0}
+.aw-head .aw-lede{font-size:16px;line-height:1.75;color:var(--aw-muted);margin:0 0 8px}
+.aw-controls{margin:40px 5% 0;display:flex;align-items:center;gap:14px}
+.aw-hint{font-size:11px;letter-spacing:.14em;font-weight:600;color:var(--aw-muted);margin-right:auto}
+.aw-arrow{width:46px;height:46px;border-radius:50%;border:1px solid var(--aw-line);background:#fff;cursor:pointer;font-size:18px;display:grid;place-items:center;transition:border-color .2s,background .2s}
+.aw-arrow:hover{border-color:var(--aw-blue);background:var(--aw-soft)}
+.app-wall :focus-visible,.aw-dialog :focus-visible{outline:2px solid var(--aw-blue);outline-offset:4px}
+
+.aw-viewport{margin-top:30px;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;padding:14px 0 10px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.aw-viewport.dragging{cursor:grabbing}
+.aw-track{display:flex;gap:44px;width:max-content;padding:0 22px;will-change:transform}
+.aw-card{all:unset;box-sizing:border-box;width:236px;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;border-radius:22px;padding:8px 6px 4px}
+.aw-card .aw-phone{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.aw-card:hover .aw-phone{transform:translateY(-8px)}}
+.aw-card h3{font-size:19px;font-weight:600;letter-spacing:-.02em;margin:22px 0 2px;color:var(--aw-ink)}
+.aw-kind{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--aw-blue);font-weight:600}
+.aw-card p{font-size:13.5px;line-height:1.6;color:var(--aw-muted);margin:8px 0 0;max-width:220px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* iPhone 15-frame: aluminium rand (grijze ringen), zwarte bezel, Dynamic Island, zijknoppen */
+.aw-phone{--w:200px;position:relative;width:var(--w);aspect-ratio:71.6/147.6;border-radius:calc(var(--w)*.185);padding:calc(var(--w)*.045);background:#0b0c0e;
+  box-shadow:0 0 0 calc(var(--w)*.012) #c9ced6,0 0 0 calc(var(--w)*.02) #9aa1ab,0 22px 40px -18px #14233566,0 40px 70px -40px #14233555}
+.aw-phone::before,.aw-phone::after{content:'';position:absolute;width:calc(var(--w)*.016);border-radius:3px;background:#a9b0b9}
+.aw-phone::before{left:calc(var(--w)*-.03);top:22%;height:7%;box-shadow:0 calc(var(--w)*.14) 0 #a9b0b9,0 calc(var(--w)*.27) 0 #a9b0b9}
+.aw-phone::after{right:calc(var(--w)*-.03);top:30%;height:13%}
+.aw-screen{position:relative;width:100%;height:100%;border-radius:calc(var(--w)*.14);overflow:hidden;background:#111;container-type:inline-size}
+.aw-screen>img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.aw-island{position:absolute;left:50%;top:2.1%;width:30%;height:4.4%;transform:translateX(-50%);background:#000;border-radius:99px;z-index:2}
+
+/* Eigen schermontwerp voor apps zonder schermafbeelding, in de stijl van /javac/:
+   wit, inkt #142335, labels #47648d, accent #245edb, fijne lijnen. Alleen het icoon en een
+   stip in de kleur van de app (--c) maken het herkenbaar. Alles in cqw: schaalt mee met het frame. */
+.aw-ui{position:absolute;inset:0;display:flex;flex-direction:column;gap:3.4cqw;padding:15cqw 5.5cqw 0;background:#fff;color:#142335;font-size:4cqw;line-height:1.3;text-align:left}
+.aw-sb{position:absolute;left:8cqw;right:8cqw;top:4.6cqw;display:flex;justify-content:space-between;font-size:3.6cqw;font-weight:600}
+.aw-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:2.6cqw;border-bottom:.3cqw solid #dfe6ee}
+.aw-top img{width:9cqw;height:9cqw;border-radius:2.4cqw}
+.aw-title{font-size:8.2cqw;font-weight:500;letter-spacing:-.05em;line-height:1.05}
+.aw-hero{background:#142335;color:#fff;border-radius:3.5cqw;padding:5cqw;display:grid;gap:1.2cqw}
+.aw-hero small{font-size:3cqw;font-weight:600;letter-spacing:.14em;color:#a9bfd6;display:flex;align-items:center;gap:1.8cqw}
+.aw-hero small::before{content:'';width:1.8cqw;height:1.8cqw;border-radius:50%;background:var(--c);box-shadow:0 0 0 .5cqw #ffffff30}
+.aw-hero b{font-size:10cqw;font-weight:500;letter-spacing:-.05em;line-height:1}
+.aw-hero span{font-size:3.4cqw;color:#c7d3e0}
+.aw-chips{display:flex;flex-wrap:wrap;gap:1.6cqw}
+.aw-chips i{font-style:normal;font-size:3.1cqw;font-weight:600;padding:1.3cqw 2.8cqw;border-radius:99px;border:.3cqw solid #dfe6ee;color:#41658b}
+.aw-chips i::before{content:'+ ';color:#245edb}
+.aw-list{display:grid;border:.3cqw solid #dfe6ee;border-radius:3.5cqw;padding:.5cqw 4cqw}
+.aw-row{display:flex;align-items:center;gap:3cqw;padding:3cqw 0;border-bottom:.3cqw solid #edf1f5}
+.aw-row:last-child{border:0}
+.aw-row::before{content:'';flex:none;width:2.4cqw;height:2.4cqw;border-radius:50%;background:var(--c)}
+.aw-row b{display:block;font-size:3.8cqw;font-weight:600}
+.aw-row span{display:block;font-size:3.1cqw;color:#5d7088}
+.aw-tabs{margin-top:auto;display:flex;justify-content:space-around;padding:3.5cqw 6cqw 7cqw;border-top:.3cqw solid #dfe6ee}
+.aw-tabs i{width:5.5cqw;height:1cqw;border-radius:99px;background:#c9d4e0}
+.aw-tabs i:first-child{background:#245edb}
+
+/* pop-up */
+.aw-dialog{border:0;padding:0;border-radius:28px;max-width:min(1060px,94vw);width:100%;max-height:92vh;color:#142335;background:#fff;box-shadow:0 40px 120px -30px #14233580;font-family:inherit}
+.aw-dialog::backdrop{background:#14233566;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.aw-dialog[open]{animation:aw-pop .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes aw-pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.aw-sheet{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:48px;padding:44px 48px 40px;overflow:auto;max-height:92vh}
+.aw-stage{display:flex;flex-direction:column;align-items:center;gap:18px;background:#f4f7fa;border-radius:22px;padding:34px 20px 22px}
+.aw-stage .aw-phone{--w:250px}
+.aw-pager{display:flex;align-items:center;gap:14px;font-size:12px;color:#5d7088}
+.aw-pager button{width:36px;height:36px;border-radius:50%;border:1px solid #dfe6ee;background:#fff;cursor:pointer}
+.aw-info-top{display:flex;align-items:center;gap:16px}
+.aw-info-top img{width:64px;height:64px;border-radius:16px}
+.aw-dialog h3{font-size:34px;letter-spacing:-.045em;font-weight:500;margin:0}
+.aw-desc{font-size:16px;line-height:1.75;color:#5d7088;margin:22px 0 0}
+.aw-tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.aw-tags li{font-size:11px;border:1px solid #dfe6ee;padding:7px 10px;border-radius:99px;color:#41658b}
+.aw-flow-title{font-size:11px;letter-spacing:.16em;color:#47648d;font-weight:600;margin:34px 0 14px}
+.aw-flow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.aw-step{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;border:1px solid #dfe6ee;border-radius:16px;padding:10px;cursor:pointer;transition:border-color .2s,background .2s}
+.aw-thumb{flex:none;width:40px;height:83px;overflow:hidden}
+.aw-thumb .aw-phone{--w:200px;transform:scale(.2);transform-origin:0 0;box-shadow:0 0 0 calc(var(--w)*.012) #c9ced6}
+.aw-thumb .aw-phone::before,.aw-thumb .aw-phone::after{display:none}
+.aw-step b{display:block;font-size:13px;font-weight:600}
+.aw-step span{display:block;font-size:12px;color:#5d7088;line-height:1.4;margin-top:2px}
+.aw-step[aria-current="true"]{border-color:#245edb;background:#f3f7ff}
+.aw-close{position:absolute;right:18px;top:18px;width:42px;height:42px;border-radius:50%;border:1px solid #dfe6ee;background:#fff;cursor:pointer;font-size:20px;z-index:3}
+.aw-cta{display:inline-flex;align-items:center;gap:22px;margin-top:30px;background:#245edb;color:#fff!important;padding:15px 20px;border-radius:10px;font-size:14px;font-weight:600}
+.aw-cta:hover{background:#1d4fc0}
+.aw-note{margin-top:14px;font-size:12px;color:#5d7088}
+
+@media(max-width:860px){
+  .aw-head{grid-template-columns:1fr}.aw-head .aw-lede{margin-top:18px}
+  .aw-sheet{grid-template-columns:1fr;padding:56px 20px 26px;gap:26px}
+  .aw-stage .aw-phone{--w:210px}
+  .aw-dialog h3{font-size:28px}
+}
+@media(max-width:480px){.aw-card{width:200px}.aw-card .aw-phone{--w:170px}.aw-track{gap:24px}.app-wall{padding:64px 0 80px}}
+@media(prefers-reduced-motion:reduce){.aw-dialog[open]{animation:none}.aw-card .aw-phone{transition:none}}
+.aw-head h2 .aw-count{font-style:normal;color:inherit}
