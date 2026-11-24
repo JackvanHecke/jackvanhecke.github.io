@@ -120,13 +120,17 @@
   requestAnimationFrame(frame);
 
   viewport.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
     dragging = true; moved = 0; lastX = e.clientX; lastT = performance.now(); v = 0;
-    viewport.setPointerCapture(e.pointerId); viewport.classList.add('dragging');
   });
   viewport.addEventListener('pointermove', e => {
     if (!dragging) return;
     const now = performance.now(), dx = e.clientX - lastX;
     x += dx; moved += Math.abs(dx); v = dx / Math.max(1, now - lastT) * 16; lastX = e.clientX; lastT = now;
+    // Pas vangen zodra er echt gesleept wordt: zo komt een gewone klik nog bij de kaart aan.
+    if (moved > 6 && !viewport.hasPointerCapture(e.pointerId)) {
+      viewport.setPointerCapture(e.pointerId); viewport.classList.add('dragging');
+    }
   });
   function release() {
     if (!dragging) return;
