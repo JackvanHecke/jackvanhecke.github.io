@@ -45,6 +45,12 @@
      flow:[{t:'Goals',s:'What you save for',shot:S+'simplesave-1-doelen.jpg'},
            {t:'Add money',s:'Put something aside',shot:S+'simplesave-2-inleggen.jpg'},
            {t:'Progress',s:'How far you are',shot:S+'simplesave-3-doel.jpg'}]},
+    {id:'halo', name:'Halo', kind:'NFC tool', c:'#1D1D1F', tags:['Expo SDK 54','react-native-nfc-manager','NDEF'],
+     desc:'Reads, writes, copies, erases and locks NFC tags, including the ring on your finger, with haptic feedback on every action.',
+     mock:true,
+     flow:[{t:'Scan',s:'What is on the tag',shot:S+'halo-1-scan.jpg'},
+           {t:'Write',s:'A link, text or contact',shot:S+'halo-2-write.jpg'},
+           {t:'History',s:'Everything you read and wrote',shot:S+'halo-3-history.jpg'}]},
     {id:'ludus', name:'Ludus', kind:'Learn to code', c:'#4830d8', tags:['Expo SDK 54','TypeScript','Offline'],
      desc:'Short daily coding lessons in ten languages plus interview prep, each in three levels, ending in a test and a shareable certificate.',
      flow:[{t:'Today',s:'Your next lesson',shot:S+'ludus-1-today.jpg'},
@@ -163,7 +169,7 @@
     $('aw-d-desc').textContent = app.desc;
     $('aw-d-tags').innerHTML = app.tags.map(t => `<li>${esc(t)}</li>`).join('');
     $('aw-d-flow').innerHTML = app.flow.map((s, i) => `<li><button class="aw-step" type="button" data-n="${i}"><span class="aw-thumb">${phone(app, s)}</span><div><b>${i + 1}. ${esc(s.t)}</b><span>${esc(s.s)}</span></div></button></li>`).join('');
-    $('aw-d-note').textContent = app.flow.some(s => !s.shot) ? 'Screens from the app.' : 'Screens from the app, with sample data.';
+    $('aw-d-note').textContent = app.mock ? 'Mock-up: NFC needs a paid Apple account, so these screens show how the app works on a signed build.' : 'Screens from the app, with sample data.';
     $('aw-d-cta').href = `mailto:jackvanhecke1@gmail.com?subject=${encodeURIComponent('An app like ' + app.name)}`;
     show(0);
     dialog.showModal();
