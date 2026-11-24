@@ -3,6 +3,7 @@
 .app-wall{--aw-ink:#142335;--aw-slate:#41658b;--aw-muted:#5d7088;--aw-blue:#245edb;--aw-line:#dfe6ee;--aw-soft:#f4f7fa;padding:100px 0 110px;border-bottom:1px solid var(--aw-line);color:var(--aw-ink)}
 .aw-head{margin:0 5%;display:grid;grid-template-columns:1.25fr 1fr;gap:0 56px;align-items:end}
 .aw-head .label{grid-column:1/-1;margin:0}
+.app-wall{padding-top:20px}
 .aw-head h2{margin-bottom:0}
 .aw-head .aw-lede{font-size:16px;line-height:1.75;color:var(--aw-muted);margin:0 0 8px}
 .aw-controls{margin:40px 5% 0;display:flex;align-items:center;gap:14px}
@@ -97,3 +98,4 @@
 @media(max-width:480px){.aw-card{width:200px}.aw-card .aw-phone{--w:170px}.aw-track{gap:24px}.app-wall{padding:64px 0 80px}}
 @media(prefers-reduced-motion:reduce){.aw-dialog[open]{animation:none}.aw-card .aw-phone{transition:none}}
 .aw-head h2 .aw-count{font-style:normal;color:inherit}
+#app-development{border-bottom:0;padding-bottom:40px}

@@ -14,7 +14,6 @@
  const content={
  web:['WEB / ENGINEERED FOR THE EVERYDAY','More than a good first impression.','A custom website or web app, designed for your customers and built to work on every screen.',['Custom websites','Web applications','Responsive design'],'Hello,<br>possibility.'],
  app:['APP / BUILT AROUND PEOPLE','An idea worth opening every day.','A mobile app with intuitive screens, connected data and a clear path from prototype to release.',['Mobile apps','Prototypes','Backend integration'],'Make it<br>happen.'],
- security:['SECURITY / CONSIDERED FROM THE START','Build trust into the foundations.','A scoped application review with clear findings and a prioritised plan for improvements.',['Application reviews','Access controls','Secure configuration'],'Trust,<br>by design.'],
  mac:['MAC / NATIVE TO YOUR WORKFLOW','Feels right at home on your Mac.','Native macOS software built with SwiftUI, with familiar controls and thoughtful shortcuts for your everyday work.',['SwiftUI','Native macOS','Custom workflows'],'Find your<br>flow.'],
  hosting:['HOSTING / CARE BEYOND LAUNCH','A home for what comes next.','A home on my own server in the EU, with software updates and follow-up after your project launches.',['EU hosting','Software updates','Ongoing care'],'Room<br>to stay.']};
  document.querySelectorAll('[data-service]').forEach(button=>button.addEventListener('click',()=>{
@@ -27,8 +26,8 @@
   document.querySelector('.visual-title').innerHTML=visual;
   document.getElementById('service-detail').dataset.kind=button.dataset.service;
   const detailLink=document.getElementById('detail-link');
-  detailLink.href={web:'#web-development',app:'#app-development',security:'#security',mac:'#mac-apps',hosting:'#hosting-care'}[button.dataset.service];
-  detailLink.textContent='Explore '+{web:'website services',app:'app development',security:'security reviews',mac:'Mac apps',hosting:'hosting & care'}[button.dataset.service]+' ↗';
+  detailLink.href={web:'#web-development',app:'#app-development',mac:'#mac-apps',hosting:'#hosting-care'}[button.dataset.service];
+  detailLink.textContent='Explore '+{web:'website services',app:'app development',mac:'Mac apps',hosting:'hosting & care'}[button.dataset.service]+' ↗';
   if(!reduced.matches && !document.body.classList.contains('paused'))document.querySelector('.window').animate([{opacity:.3,transform:'translateY(8px)'},{opacity:1,transform:'perspective(800px) rotateY(-13deg) rotateX(9deg)'}],{duration:250,easing:'ease-out'});
  }));
  const serviceButtons = [...document.querySelectorAll('[data-service]')];
