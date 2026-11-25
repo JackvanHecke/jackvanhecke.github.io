@@ -33,6 +33,7 @@
         <ul>
           <li>Your projects: their files, every version, the conversation with the AI, and the credits you used.</li>
           <li>All of it lives in one file in Application Support › Tapwave on your Mac, next to a log of the built-in engine. Your settings are kept in the app's preferences.</li>
+          <li>The same file holds what you set under “Koppelingen” (integrations): business details, opening hours, products and any bookings or orders made on a site you published in the app. A Mollie key you enter is stored there encrypted, with a key that only exists on your Mac.</li>
           <li>If you use Claude, your Anthropic API key is kept in the macOS Keychain.</li>
         </ul>
       </div>
@@ -66,6 +67,23 @@
         <ul>
           <li>To show the preview, Tapwave loads open-source packages (such as React) from public code services: esm.sh, unpkg.com and cdn.jsdelivr.net. These services see your IP address and which packages are requested, not your project's code or text.</li>
           <li>Projects started from a template show example photos from images.unsplash.com until you replace them; Unsplash then sees your IP address.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cv-row">
+      <div class="cv-when">Maintenance</div>
+      <div class="cv-what">
+        <ul>
+          <li>About once a month, for sites you published in the app, Tapwave checks that the external links in the site still work: it sends a short request to each linked website (at most 25), which sees your IP address. It never contacts private or local network addresses.</li>
+          <li>It also asks the public npm registry (registry.npmjs.org) for the newest version of the packages in your project. npm sees your IP address and the package names, not your code.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cv-row">
+      <div class="cv-when">Integrations</div>
+      <div class="cv-what">
+        <ul>
+          <li>If you switch on online payments and enter your own Mollie key, a checkout on your site sends the order (amount, description, return address) to Mollie, which handles the payment under its own terms. Tapwave never sees card or bank details.</li>
         </ul>
       </div>
     </div>
@@ -159,7 +177,7 @@
         <ul>
           <li>You can ask for access, correction, deletion, restriction or a copy of your data, and object to processing based on legitimate interest.</li>
           <li>You can complain to the Belgian Data Protection Authority (<a href="https://www.gegevensbeschermingsautoriteit.be/burger">Gegevensbeschermingsautoriteit</a>).</li>
-          <li>See also the <a href="/privacy/">website privacy notice</a> and the <a href="/legal/">legal details</a>. Updated 9 November 2026.</li>
+          <li>See also the <a href="/privacy/">website privacy notice</a> and the <a href="/legal/">legal details</a>. Updated 25 November 2026.</li>
         </ul>
       </div>
     </div>
