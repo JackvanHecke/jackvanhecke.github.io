@@ -34,7 +34,7 @@ export async function render({ app }) {
           <i></i><i class="m"></i><i class="mk"></i><i class="s"></i><div class="h">H2 · Elasticiteit</div><i class="m"></i><i></i><i class="mk"></i><i class="s"></i><i class="m"></i></div>
         <div class="review-chip"><div class="st">GRATIS VOORPROEFJE</div>Eerste 3 pagina's en de inhoudstafel, vóór je koopt.</div>
         <div class="meter-card">${gauge(12, "laag")}<div><b class="l">Weinig AI-kenmerken</b><span class="tiny faint">AI-score 12/100 · hoge zekerheid</span></div></div>
-        <div class="price-tag"><small>KU Leuven · 42 p.</small>€ 6,99</div>
+        <div class="price-tag"><small>KU Leuven · 42 p.</small>${euro(699)}</div>
       </div>
     </div>
   </section>

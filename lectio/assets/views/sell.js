@@ -1,4 +1,4 @@
-import { $, currentYear, debounce, DOC_TYPES, errMsg, euro, gauge, html, icon, LANGS, mount, raw, setTitle, toast, AI_LABEL } from "../lib.js";
+import { $, currentYear, debounce, DOC_TYPES, errMsg, euro, gauge, html, icon, LANGS, mount, raw, setTitle, toast, AI_LABEL, fmtDec } from "../lib.js";
 import { fn, loadSettings, sb, state } from "../api.js";
 import { docxInfo, pdfPreviews, sniff } from "../files.js";
 
@@ -88,7 +88,7 @@ export async function render({ app }) {
     kind = await sniff(f);
     if (!kind) return toast("Enkel echte PDF- of Word-bestanden (.docx) zijn toegelaten.", "error");
     file = f; previews = []; pages = null;
-    mount($("#file-info"), html`<div class="file-pill"><span class="ext ${kind}">${kind.toUpperCase()}</span><div style="flex:1;min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${f.name}</b><span class="faint small" id="f-meta">${(f.size / 1048576).toFixed(1).replace(".", ",")} MB · voorbeeld maken…</span></div><button type="button" class="btn btn-ghost btn-sm" id="f-change">Wijzig</button></div><div class="thumbs" id="thumbs" style="margin-top:12px"></div>`);
+    mount($("#file-info"), html`<div class="file-pill"><span class="ext ${kind}">${kind.toUpperCase()}</span><div style="flex:1;min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${f.name}</b><span class="faint small" id="f-meta">${fmtDec(f.size / 1048576)} MB · voorbeeld maken…</span></div><button type="button" class="btn btn-ghost btn-sm" id="f-change">Wijzig</button></div><div class="thumbs" id="thumbs" style="margin-top:12px"></div>`);
     $("#f-change").addEventListener("click", () => input.click());
     $("#form").hidden = false; $("#st2").classList.add("on"); drop.hidden = true;
     if (!$("#title").value) $("#title").value = f.name.replace(/\.(pdf|docx)$/i, "").replace(/[_-]+/g, " ").slice(0, 120);
@@ -97,7 +97,7 @@ export async function render({ app }) {
         const r = await pdfPreviews(f, 3); previews = r.previews; pages = r.pages;
         mount($("#thumbs"), html`${previews.map((p, i) => html`<img src="${p.url}" alt="Voorbeeld pagina ${i + 1}">`)}`);
       } else { const r = await docxInfo(f); pages = r.pages; }
-      $("#f-meta").textContent = `${(f.size / 1048576).toFixed(1).replace(".", ",")} MB · ${pages} pagina's${kind === "pdf" ? " · eerste " + previews.length + " als gratis voorbeeld" : ""}`;
+      $("#f-meta").textContent = `${fmtDec(f.size / 1048576)} MB · ${pages} pagina's${kind === "pdf" ? " · eerste " + previews.length + " als gratis voorbeeld" : ""}`;
     } catch (e) { console.warn(e); $("#f-meta").textContent = "Voorbeeld kon niet gemaakt worden; je kan wel gewoon uploaden."; }
   };
   input.addEventListener("change", () => pick(input.files[0]));

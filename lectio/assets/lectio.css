@@ -525,3 +525,10 @@ dialog.modal[open] { animation: toast-in .25s var(--ease); }
 .bento .feature.big .segbar { width: 100%; }
 @media (max-width: 900px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bento .feature.big { grid-column: span 2; grid-row: auto; } }
 @media (max-width: 560px) { .bento { grid-template-columns: 1fr; } .bento .feature.big { grid-column: auto; grid-template-columns: 1fr; } }
+
+/* Taalkeuze (NL/EN) */
+.lang-btn { font: 700 12.5px/1 var(--font); letter-spacing: .04em; color: var(--ink); }
+.lang-switch { display: inline-flex; align-items: center; gap: 6px; }
+.lang-switch button { background: none; border: 0; padding: 4px 2px; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: transparent; }
+.lang-switch button:hover { text-decoration-color: currentColor; }
+.lang-switch button[aria-pressed="true"] { color: var(--ink); font-weight: 700; }

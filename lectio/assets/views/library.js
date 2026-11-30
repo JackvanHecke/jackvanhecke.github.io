@@ -1,4 +1,4 @@
-import { $, dialog, errMsg, fmtDate, html, icon, mount, setTitle, toast } from "../lib.js";
+import { $, dialog, errMsg, fmtDate, html, icon, mount, setTitle, toast, euro } from "../lib.js";
 import { CARD_COLS, sb, state } from "../api.js";
 import { docCard, empty } from "../components.js";
 import { reviewDialog } from "./document.js";
@@ -44,7 +44,7 @@ export async function render({ app, name }) {
       ${orders.map((o) => { const canRefund = o.status === "betaald" && o.total_cents > 0 && o.paid_at && Date.now() - new Date(o.paid_at).getTime() < 7 * 864e5 && !refundBy.has(o.id);
         return html`<tr><td class="small">${fmtDate(o.created_at)}</td><td class="tiny faint">#${o.id.slice(0, 8).toUpperCase()}</td>
         <td><span class="badge ${o.status === "betaald" ? "badge-ok" : o.status === "open" ? "badge-warn" : ""}">${o.status}</span>${refundBy.has(o.id) ? html` <span class="badge">terugbetaling: ${refundBy.get(o.id)}</span>` : ""}</td>
-        <td class="r num">${(o.total_cents / 100).toLocaleString("nl-BE", { style: "currency", currency: "EUR" })}</td>
+        <td class="r num">${euro(o.total_cents)}</td>
         <td class="r">${canRefund ? html`<button class="btn btn-ghost btn-sm" data-refund="${o.id}">Geld terug vragen</button>` : ""}</td></tr>`; })}
       </tbody></table></div>
       <p class="tiny faint" style="margin-top:10px">Klopt een document niet met de beschrijving? Vraag binnen 7 dagen een terugbetaling aan.</p>` : ""}

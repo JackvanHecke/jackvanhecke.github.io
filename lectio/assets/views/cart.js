@@ -120,9 +120,9 @@ async function renderOrder({ app, params }) {
     if (o.status === "betaald") {
       cart.clear(); loadAccount().catch(() => {});
       mount(box, html`<div class="empty" style="padding:20px"><div class="art" style="background:var(--ok-soft);color:var(--ok)">${icon("check")}</div>
-        <h2>Gelukt! 🎉</h2><p>${o.order_items.length} document(en) staan nu in je bibliotheek.${o.total_cents ? " Totaal betaald: " + euro(o.total_cents) + "." : ""}</p>
+        <h2>Gelukt! 🎉</h2><p>${(o.order_items || []).length} document(en) staan nu in je bibliotheek.${o.total_cents ? " Totaal betaald: " + euro(o.total_cents) + "." : ""}</p>
         <div class="row" style="justify-content:center"><a class="btn btn-primary" href="#/bibliotheek">${icon("book")}Naar mijn bibliotheek</a>
-        ${o.order_items[0]?.document_id ? html`<a class="btn" href="#/lezen/${o.order_items[0].document_id}">Meteen lezen</a>` : ""}</div>
+        ${o.order_items?.[0]?.document_id ? html`<a class="btn" href="#/lezen/${o.order_items[0].document_id}">Meteen lezen</a>` : ""}</div>
         <p class="small muted" style="margin-top:12px">Na het lezen kan je een (optionele) review achterlaten — daar help je andere studenten mee.</p></div>`);
     } else {
       mount(box, html`<div class="empty" style="padding:20px"><div class="art" style="background:var(--danger-soft);color:var(--danger)">${icon("close")}</div>

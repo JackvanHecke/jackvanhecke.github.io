@@ -1,5 +1,4 @@
-import { $, AI_LABEL, aiChip, cart, dialog, DOC_TYPES, errMsg, fmtDate, gauge, html, icon, initials,
-  LANGS, mount, priceLabel, setTitle, timeAgo, toast } from "../lib.js";
+import { $, AI_LABEL, aiChip, cart, dialog, DOC_TYPES, errMsg, fmtDate, gauge, html, icon, initials, LANGS, mount, priceLabel, setTitle, timeAgo, toast, fmtDec, fmtNum } from "../lib.js";
 import { CARD_COLS, previewUrl, sb, state } from "../api.js";
 import { aiExplainer, docCard, stars } from "../components.js";
 import { go } from "../app.js";
@@ -33,22 +32,22 @@ export async function render({ app, params }) {
   mount(app, html`<div class="wrap page">
     <nav class="breadcrumb" aria-label="Kruimelpad"><a href="#/ontdek">Ontdek</a><span>›</span>
       ${d.school_name ? html`<a href="#/ontdek?school=${d.school_id}">${d.school_name}</a><span>›</span>` : ""}
-      ${d.course_id ? html`<a href="#/vak/${d.course_id}">${d.course}</a>` : html`<span>${d.course}</span>`}</nav>
+      ${d.course_id ? html`<a href="#/vak/${d.course_id}" translate="no">${d.course}</a>` : html`<span translate="no">${d.course}</span>`}</nav>
     ${d.status !== "gepubliceerd" ? html`<div class="notice warn" style="margin-bottom:18px">${icon("info")}<span>Status: <b>${d.status}</b>${d.status_reason ? " — " + d.status_reason : ""}. Enkel jij${state.account?.is_admin ? " en beheerders" : ""} ziet deze pagina.</span></div>` : ""}
     <div class="doc-layout">
       <article class="stack" style="--gap:24px">
         <div class="row" style="gap:8px"><span class="badge badge-ink">${DOC_TYPES[d.doc_type]}</span>${aiChip(d)}${d.ai_declared ? html`<span class="badge badge-warn">AI-hulp verklaard door verkoper</span>` : ""}</div>
-        <h1 style="font-size:clamp(30px,4.6vw,52px);margin-top:14px">${d.title}</h1>
-        <p class="muted">${d.course}${d.school_name ? " · " + d.school_name : ""}${d.study ? " · " + d.study : ""}</p>
+        <h1 translate="no" style="font-size:clamp(30px,4.6vw,52px);margin-top:14px">${d.title}</h1>
+        <p class="muted" translate="no">${d.course}${d.school_name ? " · " + d.school_name : ""}${d.study ? " · " + d.study : ""}</p>
         <div class="row" style="gap:16px;margin-top:14px">
-          ${d.rating_count ? html`<span class="row" style="gap:6px">${stars(d.rating_avg)}<b>${Number(d.rating_avg).toFixed(1).replace(".", ",")}</b><span class="faint small">(${d.rating_count} reviews)</span></span>` : html`<span class="faint small">Nog geen reviews</span>`}
+          ${d.rating_count ? html`<span class="row" style="gap:6px">${stars(d.rating_avg)}<b>${fmtDec(d.rating_avg)}</b><span class="faint small">(${d.rating_count} reviews)</span></span>` : html`<span class="faint small">Nog geen reviews</span>`}
           <span class="faint small">${d.sales_count} keer gekocht · ${d.view_count} keer bekeken</span>
         </div>
 
         <dl class="meta-list" style="margin-top:22px">
           <div><dt>Pagina's</dt><dd>${d.pages ?? "–"}</dd></div>
-          <div><dt>Woorden</dt><dd>${d.word_count ? d.word_count.toLocaleString("nl-BE") : "–"}</dd></div>
-          <div><dt>Bestand</dt><dd>${(d.file_ext || "").toUpperCase()}${d.file_size ? " · " + (d.file_size / 1048576).toFixed(1).replace(".", ",") + " MB" : ""}</dd></div>
+          <div><dt>Woorden</dt><dd>${d.word_count ? fmtNum(d.word_count) : "–"}</dd></div>
+          <div><dt>Bestand</dt><dd>${(d.file_ext || "").toUpperCase()}${d.file_size ? " · " + fmtDec(d.file_size / 1048576) + " MB" : ""}</dd></div>
           <div><dt>Taal</dt><dd>${LANGS[d.language] || d.language}</dd></div>
           <div><dt>Academiejaar</dt><dd>${d.academic_year || "–"}</dd></div>
           <div><dt>Kwaliteit</dt><dd>${d.quality_score != null ? d.quality_score + "/100" : "–"}</dd></div>
@@ -76,22 +75,22 @@ export async function render({ app, params }) {
         <section style="margin-top:28px" aria-labelledby="prev-h">
           <h2 id="prev-h" style="font-size:28px;margin-bottom:14px">Voorproefje</h2>
           ${previews.length ? html`<div class="preview-stack">${previews.map((p, i) => html`<div class="preview-page ${!owned && !isSeller && i === previews.length - 1 && previews.length > 1 ? "locked" : ""}"><img src="${previewUrl(p)}" alt="Voorbeeldpagina ${i + 1}" loading="lazy"></div>`)}</div>`
-            : d.preview_text ? html`<div class="preview-text">${d.preview_text}</div>` : html`<p class="muted">Geen voorbeeld beschikbaar.</p>`}
+            : d.preview_text ? html`<div class="preview-text" translate="no">${d.preview_text}</div>` : html`<p class="muted">Geen voorbeeld beschikbaar.</p>`}
           ${!owned && !isSeller ? html`<div class="lock-note"><span class="badge badge-ink">${icon("lock")} Koop het document om alles te lezen</span></div>` : ""}
         </section>
 
         ${d.summary || d.description ? html`<section style="margin-top:32px"><h2 style="font-size:28px;margin-bottom:12px">Over dit document</h2>
-          ${d.description ? html`<p style="white-space:pre-line">${d.description}</p>` : ""}
-          ${d.summary ? html`<div class="panel" style="margin-top:14px"><div class="label">Automatisch gevonden kernzinnen</div><p class="muted small" style="margin-top:6px">${d.summary}</p></div>` : ""}</section>` : ""}
+          ${d.description ? html`<p style="white-space:pre-line" translate="no">${d.description}</p>` : ""}
+          ${d.summary ? html`<div class="panel" style="margin-top:14px"><div class="label">Automatisch gevonden kernzinnen</div><p class="muted small" style="margin-top:6px" translate="no">${d.summary}</p></div>` : ""}</section>` : ""}
 
-        ${(d.topics || []).length ? html`<section style="margin-top:24px"><div class="label" style="margin-bottom:10px">Onderwerpen</div><div class="tag-list">${d.topics.map((t) => html`<a class="chip" href="#/ontdek?q=${encodeURIComponent(t)}">${t}</a>`)}</div></section>` : ""}
-        ${(d.toc || []).length ? html`<section style="margin-top:28px"><h2 style="font-size:28px;margin-bottom:12px">Inhoudstafel</h2><ul class="toc">${d.toc.map((t) => html`<li class="l${t.level}">${t.title}</li>`)}</ul></section>` : ""}
+        ${(d.topics || []).length ? html`<section style="margin-top:24px"><div class="label" style="margin-bottom:10px">Onderwerpen</div><div class="tag-list" translate="no">${d.topics.map((t) => html`<a class="chip" href="#/ontdek?q=${encodeURIComponent(t)}">${t}</a>`)}</div></section>` : ""}
+        ${(d.toc || []).length ? html`<section style="margin-top:28px"><h2 style="font-size:28px;margin-bottom:12px">Inhoudstafel</h2><ul class="toc" translate="no">${d.toc.map((t) => html`<li class="l${t.level}">${t.title}</li>`)}</ul></section>` : ""}
 
         <section style="margin-top:36px" aria-labelledby="rev-h">
           <div class="row between"><h2 id="rev-h" style="font-size:28px">Reviews</h2>
             ${owned && !isSeller ? html`<button class="btn btn-soft btn-sm" id="write-review">${icon("star")}${myReview ? "Review aanpassen" : "Schrijf een review (optioneel)"}</button>` : ""}</div>
           ${(reviews || []).length ? html`<div>${reviews.map((r) => html`<div class="review"><div class="row between"><div class="row" style="gap:10px"><span class="avatar" style="width:34px;height:34px;font-size:13px">${initials(r.profiles?.display_name)}</span><b>${r.profiles?.display_name || "Student"}</b><span class="badge badge-ok">Geverifieerde koper</span></div><span class="faint tiny">${timeAgo(r.created_at)}</span></div>
-              <div style="margin:8px 0 4px">${stars(r.rating)}</div>${r.body ? html`<p class="muted">${r.body}</p>` : ""}</div>`)}</div>`
+              <div style="margin:8px 0 4px">${stars(r.rating)}</div>${r.body ? html`<p class="muted" translate="no">${r.body}</p>` : ""}</div>`)}</div>`
             : html`<p class="muted" style="margin-top:10px">Nog geen reviews. Enkel kopers kunnen een review schrijven, zo blijven ze eerlijk.</p>`}
         </section>
       </article>
@@ -110,7 +109,7 @@ export async function render({ app, params }) {
                    <li class="row" style="gap:8px">${icon("check")}Bancontact, kaart of Apple Pay</li>
                    <li class="row" style="gap:8px">${icon("check")}Klopt het niet? Geld terug binnen 7 dagen</li></ul>`}
           <hr class="divider" style="margin:6px 0">
-          ${seller ? html`<a class="seller-card" href="#/verkoper/${seller.username}"><span class="avatar">${initials(seller.display_name)}</span><span><b>${seller.display_name}</b><br><span class="faint small">@${seller.username} · lid sinds ${fmtDate(seller.created_at, { month: "long", year: "numeric" })}</span></span></a>` : ""}
+          ${seller ? html`<a class="seller-card" href="#/verkoper/${seller.username}"><span class="avatar">${initials(seller.display_name)}</span><span><b translate="no">${seller.display_name}</b><br><span class="faint small">@${seller.username} · lid sinds ${fmtDate(seller.created_at, { month: "long", year: "numeric" })}</span></span></a>` : ""}
           <div class="row" style="gap:6px">
             <button class="btn btn-ghost btn-sm" id="share">${icon("share")}Delen</button>
             ${uid && !isSeller ? html`<button class="btn btn-ghost btn-sm" id="report">${icon("flag")}Melden</button>` : ""}

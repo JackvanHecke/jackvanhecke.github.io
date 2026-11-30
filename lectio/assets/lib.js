@@ -25,16 +25,19 @@ export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 export function mount(el, content) { el.innerHTML = toHtml(content); return el; }
 
-// ---------- formattering (nl-BE) ----------
-const eur = new Intl.NumberFormat("nl-BE", { style: "currency", currency: "EUR" });
+// ---------- formattering (nl-BE of en-IE, volgens de gekozen taal) ----------
+import { lang, locale, t } from "./i18n.js";
+export { lang, t };
+const eur = new Intl.NumberFormat(locale, { style: "currency", currency: "EUR" });
 export const euro = (cents) => eur.format((cents ?? 0) / 100);
 export const priceLabel = (cents) => (cents ? euro(cents) : "Gratis");
 export const fmtDate = (d, opts = { day: "numeric", month: "short", year: "numeric" }) =>
-  d ? new Intl.DateTimeFormat("nl-BE", opts).format(new Date(d)) : "";
-export const fmtNum = (n) => new Intl.NumberFormat("nl-BE").format(n ?? 0);
+  d ? new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "nl-BE", opts).format(new Date(d)) : "";
+export const fmtNum = (n) => new Intl.NumberFormat(locale).format(n ?? 0);
+export const fmtDec = (n, d = 1) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d }).format(Number(n) || 0);
 export function timeAgo(d) {
   const s = (Date.now() - new Date(d).getTime()) / 1000;
-  const rtf = new Intl.RelativeTimeFormat("nl", { numeric: "auto" });
+  const rtf = new Intl.RelativeTimeFormat(lang === "en" ? "en" : "nl", { numeric: "auto" });
   if (s < 3600) return rtf.format(-Math.max(1, Math.round(s / 60)), "minute");
   if (s < 86400) return rtf.format(-Math.round(s / 3600), "hour");
   if (s < 2592000) return rtf.format(-Math.round(s / 86400), "day");
@@ -110,7 +113,7 @@ export const confirmDialog = (title, text, okLabel = "Bevestigen", danger = fals
   dialog({ title, body: html`<p class="muted">${text}</p>`,
     actions: [{ label: "Annuleren", value: false, cls: "btn-ghost" }, { label: okLabel, value: true, cls: danger ? "btn-danger" : "btn-primary" }] });
 
-export function setTitle(t) { document.title = t ? `${t} · Lectio` : "Lectio — samenvattingen van studenten, met AI-transparantie"; }
+export function setTitle(s) { document.title = s ? `${t(s)} · Lectio` : t("Lectio — samenvattingen van studenten, met AI-transparantie"); }
 
 // ---------- iconen (lijn, 24px) ----------
 const P = {

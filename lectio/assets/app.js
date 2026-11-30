@@ -1,6 +1,7 @@
 // Lectio — app-shell en router (hash-routes, werkt op GitHub Pages en elk statisch domein)
 import { $, $$, cart, errMsg, html, icon, initials, LOGO, mount, setTitle, store, toast } from "./lib.js";
 import { loadSession, loadAccount, sb, state } from "./api.js";
+import { initI18n, lang, setLang } from "./i18n.js";
 
 const routes = [
   [/^$/, () => import("./views/home.js"), "home"],
@@ -50,6 +51,7 @@ export async function route() {
     if (!query.has("keep")) window.scrollTo({ top: 0, behavior: "instant" });
     $("#app h1")?.setAttribute("tabindex", "-1");
   } catch (e) {
+    if (id !== renderId) return; // een oudere weergave faalde nadat al een nieuwe startte
     console.error(e);
     mount(app, html`<div class="wrap page"><div class="empty"><div class="art">${icon("warn")}</div><h3>Er ging iets mis</h3>
       <p>${errMsg(e)}</p><a class="btn" href="#/">Naar de startpagina</a></div></div>`);
@@ -79,6 +81,7 @@ function header() {
       <input id="q-top" name="q" type="search" placeholder="Zoek vak, school of onderwerp…" autocomplete="off" enterkeyhint="search">
     </form>
     <div class="top-actions">
+      <button class="icon-btn lang-btn" id="lang-btn" type="button" translate="no" lang="${lang === "en" ? "nl" : "en"}" aria-label="${lang === "en" ? "Nederlands" : "English"}" title="${lang === "en" ? "Nederlands" : "English"}">${lang === "en" ? "NL" : "EN"}</button>
       <button class="icon-btn hide-m" id="theme-btn" type="button" aria-label="Wissel licht/donker thema">${icon("moon")}</button>
       <a class="icon-btn" href="#/winkelmand" aria-label="Winkelmand">${icon("cart")}<span class="count" id="cart-count" hidden></span></a>
       ${u ? html`<a class="avatar" href="#/account" aria-label="Mijn account">${initials(u.display_name)}</a>`
@@ -105,11 +108,14 @@ function footer() {
       <a class="powered" href="https://javacsoftware.be/javac/" rel="noopener"><b>JAVAC</b> Powered by JAVAC Software</a></div>
     <div><h4>Lectio</h4><ul><li><a href="#/ontdek">Ontdekken</a></li><li><a href="#/verkopen">Verkopen</a></li><li><a href="#/hoe-het-werkt">Hoe het werkt</a></li><li><a href="#/ai-check">AI-check</a></li></ul></div>
     <div><h4>Account</h4><ul><li><a href="#/bibliotheek">Bibliotheek</a></li><li><a href="#/dashboard">Verkopersdashboard</a></li><li><a href="#/account">Vriendencode</a></li><li><a href="#/favorieten">Favorieten</a></li></ul></div>
-    <div><h4>Juridisch</h4><ul><li><a href="./privacy/">Privacybeleid</a></li><li><a href="./voorwaarden/">Algemene voorwaarden</a></li><li><a href="./privacy/#cookies">Cookies</a></li><li><a href="mailto:jackvanhecke1@gmail.com?subject=Lectio">Contact</a></li></ul></div>
+    <div><h4>Juridisch</h4><ul><li><a href="${legal("privacy")}">Privacybeleid</a></li><li><a href="${legal("voorwaarden")}">Algemene voorwaarden</a></li><li><a href="${legal("privacy")}#cookies">Cookies</a></li><li><a href="mailto:jackvanhecke1@gmail.com?subject=Lectio">Contact</a></li></ul></div>
   </div>
   <div class="footer-bottom"><span>© ${y} Lectio · een product van JAVAC Software (Jack Van Hecke, België)</span>
+    <span class="lang-switch" translate="no"><button type="button" data-lang="nl" aria-pressed="${lang === "nl"}" lang="nl">Nederlands</button> · <button type="button" data-lang="en" aria-pressed="${lang === "en"}" lang="en">English</button></span>
     <span>Veilig betalen met Bancontact, kaart & Apple Pay via Mollie</span></div></div>`;
 }
+
+export const legal = (page) => `./${page}/${lang === "en" ? "en/" : ""}`;
 
 function updateNav(name) {
   $$("[data-nav]").forEach((a) => {
@@ -130,6 +136,8 @@ export function renderShell() {
     go(`#/ontdek${q ? "?q=" + encodeURIComponent(q) : ""}`);
   });
   $("#theme-btn")?.addEventListener("click", toggleTheme);
+  $("#lang-btn")?.addEventListener("click", () => setLang(lang === "en" ? "nl" : "en"));
+  $$("[data-lang]").forEach((b) => b.addEventListener("click", () => { if (b.dataset.lang !== lang) setLang(b.dataset.lang); }));
   updateNav(routes.find(([re]) => re.test(parseHash().path))?.[2]);
 }
 
@@ -153,6 +161,7 @@ function toggleTheme() {
 // ---------- start ----------
 async function boot() {
   applyTheme();
+  await initI18n().catch((e) => console.warn(e));
   await loadSession().catch((e) => console.warn(e));
   renderShell();
   sb.auth.onAuthStateChange(async (event, session) => {

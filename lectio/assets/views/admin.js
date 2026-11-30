@@ -205,7 +205,7 @@ const PANES = {
 
   async handleiding(pane) {
     mount(pane, html`<h1 style="font-size:40px;margin-bottom:18px">Handleiding: Lectio beheren</h1>
-      <div class="faq">
+      <div class="faq" translate="no" lang="nl">
         <details open><summary>Dagelijks (5 minuten)</summary><p>1. Kijk bij <b>Moderatie</b> naar documenten "in controle" (bv. persoonsgegevens, copyright, gescand). Publiceer of keur af met reden.<br>2. Behandel <b>Meldingen</b> en <b>Terugbetalingen</b>. Bij twijfel: open het document en vergelijk met de beschrijving.<br>3. Bij <b>Uitbetalingen</b>: klik IBAN, schrijf over via je bank-app met mededeling "Lectio @gebruiker", markeer als betaald.</p></details>
         <details><summary>Korting geven</summary><p>Algemene actie: <b>Kortingscodes</b> → nieuwe code (bv. EXAMEN20, 20%, max 200×, geldig tot einde blok). Eén persoon belonen: <b>Gebruikers</b> → Tegoed. Vriendencodes werken automatisch: elke gebruiker heeft er één op zijn accountpagina.</p></details>
         <details><summary>Prijzen en commissie aanpassen</summary><p><b>Instellingen</b>: commissie, servicekost, vriendenkorting, uploadlimiet en AI-drempels. Wijzigingen gelden meteen voor nieuwe bestellingen; bestaande bestellingen veranderen niet.</p></details>

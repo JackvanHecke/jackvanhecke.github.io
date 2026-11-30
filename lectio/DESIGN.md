@@ -52,3 +52,10 @@ Schaduw: `--sh-1` (rust), `--sh-2` (hover), `--sh-3` (dialogen). Beweging: 160�
   nooit verbergen of blokkeren (AI-gebruik mag), altijd met de disclaimer dat detectie een inschatting is.
 - **Mobiel**: onderaan een tabbalk (Ontdek · Zoek · Verkoop · Bibliotheek · Account), bovenaan compacte kop.
   iPad: twee kolommen vanaf 760 px, drie vanaf 1080 px.
+
+## Taal (NL/EN)
+- De interface is in het Nederlands geschreven. In het Engels vertaalt `assets/i18n.js` de schermtekst live met het woordenboek `assets/i18n-en.js` (sleutel = Nederlandse tekst, `§` = getal/bedrag, `{0}` = opgemaakt stukje zoals `<b>`).
+- Nieuwe tekst toevoegen? Zet de Engelse vertaling erbij in `i18n-en.js`. In de browserconsole toont `__i18nMisses` (in het Engels) wat nog geen vertaling heeft.
+- Inhoud van gebruikers (titels, beschrijvingen, reviews, documenttekst) krijgt `translate="no"` en wordt nooit vertaald. Woorden met twee betekenissen krijgen `data-en="…"`.
+- Taalkeuze: knop NL/EN in de kop, links in de footer, of `?lang=en` in de link (handig voor flyers). Wordt onthouden in de browser. Juridische pagina's: `privacy/en/`, `voorwaarden/en/`.
+- De beheerhandleiding blijft bewust Nederlands.

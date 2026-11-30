@@ -1,4 +1,4 @@
-import { fmtDate, html, icon, initials, mount, setTitle } from "../lib.js";
+import { fmtDate, html, icon, initials, mount, setTitle, fmtDec } from "../lib.js";
 import { CARD_COLS, sb } from "../api.js";
 import { docCard, empty } from "../components.js";
 
@@ -13,13 +13,13 @@ export async function render({ app, params }) {
   mount(app, html`<div class="wrap page">
     <div class="card row" style="gap:20px;align-items:center">
       <span class="avatar lg">${initials(p.display_name)}</span>
-      <div style="flex:1;min-width:220px"><h1 style="font-size:clamp(28px,4vw,42px)">${p.display_name}</h1>
+      <div style="flex:1;min-width:220px"><h1 style="font-size:clamp(28px,4vw,42px)" translate="no">${p.display_name}</h1>
         <p class="muted">@${p.username}${p.school ? " · " + p.school : ""}${p.study ? " · " + p.study : ""} · lid sinds ${fmtDate(p.created_at, { month: "long", year: "numeric" })}</p>
-        ${p.bio ? html`<p style="margin-top:8px">${p.bio}</p>` : ""}</div>
+        ${p.bio ? html`<p style="margin-top:8px" translate="no">${p.bio}</p>` : ""}</div>
       <div class="row" style="gap:28px">
         <div><b class="price" style="font-size:28px">${docs?.length || 0}</b><div class="tiny faint">documenten</div></div>
         <div><b class="price" style="font-size:28px">${sales}</b><div class="tiny faint">verkopen</div></div>
-        <div><b class="price" style="font-size:28px">${avg ? avg.toFixed(1).replace(".", ",") : "–"}</b><div class="tiny faint">${icon("star")} gemiddeld</div></div>
+        <div><b class="price" style="font-size:28px">${avg ? fmtDec(avg) : "–"}</b><div class="tiny faint">${icon("star")} gemiddelde score</div></div>
       </div>
     </div>
     <h2 style="font-size:30px;margin:36px 0 18px">Documenten</h2>

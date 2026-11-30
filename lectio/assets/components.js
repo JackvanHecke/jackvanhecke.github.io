@@ -1,5 +1,5 @@
 // Herbruikbare UI-onderdelen
-import { aiChip, DOC_TYPES, html, icon, priceLabel, raw } from "./lib.js";
+import { aiChip, DOC_TYPES, html, icon, priceLabel, raw, fmtDec } from "./lib.js";
 import { previewUrl } from "./api.js";
 
 /** Vaste kleur per vak (zelfde vak = zelfde kleur), zoals boekruggen in een kast. */
@@ -10,16 +10,16 @@ export function courseHue(name) {
 export function docCard(d) {
   const cover = d.preview_paths?.[0]
     ? html`<img src="${previewUrl(d.preview_paths[0])}" alt="" loading="lazy" decoding="async">`
-    : html`<div class="cover-art ${courseHue(d.course)}" aria-hidden="true"><span class="cv-school">${d.school_name || "Lectio"}</span><span class="cv-course">${d.course}</span><span class="cv-mark"></span></div>`;
+    : html`<div class="cover-art ${courseHue(d.course)}" aria-hidden="true" translate="no"><span class="cv-school">${d.school_name || "Lectio"}</span><span class="cv-course">${d.course}</span><span class="cv-mark"></span></div>`;
   return html`<a class="doc-card" href="#/document/${d.id}">
     <div class="doc-cover">${cover}<span class="doc-type badge badge-ink">${DOC_TYPES[d.doc_type] || "Document"}</span></div>
     <div class="doc-body">
-      <div class="doc-title">${d.title}</div>
-      <div class="doc-meta">${d.course}${d.school_name ? " · " + d.school_name : ""}</div>
+      <div class="doc-title" translate="no">${d.title}</div>
+      <div class="doc-meta" translate="no">${d.course}${d.school_name ? " · " + d.school_name : ""}</div>
       <div class="row" style="gap:6px">${aiChip(d, true)}${d.ai_declared ? html`<span class="badge">AI verklaard</span>` : ""}</div>
       <div class="doc-foot">
         <span class="price ${d.price_cents ? "" : "free"}">${priceLabel(d.price_cents)}</span>
-        ${d.rating_count ? html`<span class="rating">${icon("star")}${Number(d.rating_avg).toFixed(1).replace(".", ",")} <span class="faint">(${d.rating_count})</span></span>`
+        ${d.rating_count ? html`<span class="rating">${icon("star")}${fmtDec(d.rating_avg)} <span class="faint">(${d.rating_count})</span></span>`
                          : d.pages ? html`<span class="faint tiny">${d.pages} p.</span>` : ""}
       </div>
     </div></a>`;

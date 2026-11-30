@@ -14,7 +14,7 @@ export async function render({ app, params }) {
       <button class="icon-btn" id="zi" aria-label="Inzoomen">${icon("zoomIn")}</button>
       <button class="btn btn-sm btn-ink" id="dl">${icon("download")}<span class="hide-m">Download</span></button>
     </div>
-    <div class="reader-body" id="r-body"><div class="skeleton" style="max-width:780px;height:70vh;margin:0 auto"></div></div>
+    <div class="reader-body" id="r-body" translate="no"><div class="skeleton" style="max-width:780px;height:70vh;margin:0 auto"></div></div>
   </div>`);
   document.body.style.overflow = "hidden";
   window.addEventListener("hashchange", () => { document.body.style.overflow = ""; }, { once: true });

@@ -1,5 +1,5 @@
 // Verkopersdashboard: documenten, verkopen, saldo, uitbetalingen
-import { $, aiChip, confirmDialog, dialog, errMsg, euro, fmtDate, html, icon, mount, priceLabel, setTitle, toast } from "../lib.js";
+import { $, aiChip, raw, confirmDialog, dialog, errMsg, euro, fmtDate, html, icon, mount, priceLabel, setTitle, toast } from "../lib.js";
 import { fn, loadAccount, sb, state } from "../api.js";
 import { empty } from "../components.js";
 import { go } from "../app.js";
@@ -20,7 +20,7 @@ export async function render({ app, query }) {
   const views = (docs || []).reduce((n, d) => n + d.view_count, 0), sold = (docs || []).reduce((n, d) => n + d.sales_count, 0);
 
   mount(app, html`<div class="wrap page">
-    <div class="row between" style="margin-bottom:22px"><div><p class="eyebrow">Verkopen</p><h1 style="font-size:clamp(32px,5vw,52px);margin-top:8px">Je <span class="hl">dashboard</span></h1></div>
+    <div class="row between" style="margin-bottom:22px"><div><p class="eyebrow" data-en="Selling">Verkopen</p><h1 style="font-size:clamp(32px,5vw,52px);margin-top:8px">Je <span class="hl">dashboard</span></h1></div>
       <a class="btn btn-primary" href="#/verkopen">${icon("upload")}Nieuw document</a></div>
     <div class="kpis">
       <div class="kpi accent"><span>Beschikbaar saldo</span><b>${euro(b.available_cents)}</b></div>
@@ -28,8 +28,8 @@ export async function render({ app, query }) {
       <div class="kpi"><span>Totaal verdiend</span><b>${euro(b.earned_cents)}</b></div>
       <div class="kpi"><span>Verkopen · weergaven</span><b>${sold} · ${views}</b></div>
     </div>
-    <div class="seg" role="tablist" style="margin:26px 0 18px">${[["documenten", "Documenten"], ["verkopen", "Verkopen"], ["uitbetalen", "Uitbetalen"]].map(([k, v]) =>
-      html`<button role="tab" aria-pressed="${tab === k}" data-tab="${k}">${v}</button>`)}</div>
+    <div class="seg" role="tablist" style="margin:26px 0 18px">${[["documenten", "Documenten"], ["verkopen", "Verkopen", "Sales"], ["uitbetalen", "Uitbetalen"]].map(([k, v, en]) =>
+      html`<button role="tab" aria-pressed="${tab === k}" data-tab="${k}" ${en ? raw(`data-en="${en}"`) : ""}>${v}</button>`)}</div>
     <div id="tab"></div></div>`);
   app.querySelectorAll("[data-tab]").forEach((t) => t.addEventListener("click", () => go(`#/dashboard?tab=${t.dataset.tab}`)));
   const box = $("#tab");
