@@ -12,7 +12,7 @@ export async function render({ app, query }) {
   const tab = ["documenten", "verkopen", "uitbetalen"].includes(query.get("tab")) ? query.get("tab") : "documenten";
   const uid = state.user.id;
   const [{ data: docs }, { data: bal }, { data: sales }, { data: payouts }] = await Promise.all([
-    sb.from("documents").select("id,title,course,price_cents,status,status_reason,ai_score,ai_level,sales_count,view_count,rating_avg,rating_count,created_at").eq("seller_id", uid).order("created_at", { ascending: false }),
+    sb.from("documents").select("id,title,course,price_cents,status,status_reason,hidden_by_admin,ai_score,ai_level,sales_count,view_count,rating_avg,rating_count,created_at").eq("seller_id", uid).order("created_at", { ascending: false }),
     sb.rpc("my_balance"), sb.rpc("seller_sales", { p_limit: 200 }),
     sb.from("payouts").select("*").eq("user_id", uid).order("created_at", { ascending: false }),
   ]);
@@ -37,10 +37,10 @@ export async function render({ app, query }) {
   if (tab === "documenten") {
     mount(box, docs?.length ? html`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Document</th><th>Status</th><th>AI</th><th class="r">Prijs</th><th class="r hide-m">Verkocht</th><th></th></tr></thead><tbody>
       ${docs.map((d) => html`<tr><td><a href="#/document/${d.id}" style="text-decoration:none"><b>${d.title}</b></a><div class="tiny faint">${d.course} · ${fmtDate(d.created_at)}${d.status_reason ? " · " + d.status_reason : ""}</div></td>
-        <td><span class="badge ${STATUS[d.status][1]}">${STATUS[d.status][0]}</span></td><td>${aiChip(d, true)}</td>
+        <td><span class="badge ${STATUS[d.status][1]}">${d.hidden_by_admin ? "Verborgen door Lectio" : STATUS[d.status][0]}</span></td><td>${aiChip(d, true)}</td>
         <td class="r num">${priceLabel(d.price_cents)}</td><td class="r num hide-m">${d.sales_count}</td>
         <td class="r"><div class="row" style="justify-content:flex-end;gap:4px;flex-wrap:nowrap">
-          ${d.status === "gepubliceerd" || d.status === "verborgen" ? html`<button class="btn btn-ghost btn-sm" data-vis="${d.id}" data-on="${d.status === "verborgen"}">${d.status === "verborgen" ? "Tonen" : "Verbergen"}</button>` : ""}
+          ${d.status === "gepubliceerd" || (d.status === "verborgen" && !d.hidden_by_admin) ? html`<button class="btn btn-ghost btn-sm" data-vis="${d.id}" data-on="${d.status === "verborgen"}">${d.status === "verborgen" ? "Tonen" : "Verbergen"}</button>` : ""}
           ${d.status !== "afgekeurd" ? html`<button class="btn btn-ghost btn-sm" data-price="${d.id}" data-cur="${d.price_cents}">Prijs</button>` : ""}
           <button class="icon-btn" data-del="${d.id}" aria-label="Verwijder">${icon("trash")}</button></div></td></tr>`)}
       </tbody></table></div>` : empty("upload", "Nog geen documenten", "Upload je eerste samenvatting en begin met verdienen.", html`<a class="btn btn-primary" href="#/verkopen">Uploaden</a>`));

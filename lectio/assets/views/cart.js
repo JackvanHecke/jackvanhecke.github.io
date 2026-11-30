@@ -95,7 +95,7 @@ export async function render(ctx) {
     const btn = e.target.querySelector("[type=submit]"); btn.classList.add("is-loading");
     try {
       const res = await fn("lectio-checkout", { document_ids: items.map((d) => d.id), code: $("#code").value.trim() || undefined,
-        use_credit: !!$("#use-credit")?.checked, waiver: true });
+        use_credit: !!$("#use-credit")?.checked, waiver: true, lang: document.documentElement.lang === "en" ? "en" : "nl" });
       store.del("ref");
       if (res.status === "betaald") { cart.clear(); await loadAccount(); go(`#/bestelling/${res.order_id}`); return; }
       if (res.checkout_url && /^https:\/\/(www\.)?mollie\.com\//.test(res.checkout_url)) { location.href = res.checkout_url; return; }

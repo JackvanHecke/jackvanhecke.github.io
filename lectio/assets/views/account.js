@@ -42,6 +42,7 @@ export async function render({ app }) {
           <div class="field"><label for="un">Gebruikersnaam</label><input class="input" id="un" value="${p.username}" pattern="[a-z0-9_]{3,24}" maxlength="24" required><span class="hint">Kleine letters, cijfers en _.</span></div>
           <div class="field"><label for="sc">School</label><select class="select" id="sc"><option value="">—</option>${(schools || []).map((x) => html`<option value="${x.id}" ${p.school_id === x.id ? "selected" : ""}>${x.name}</option>`)}</select></div>
           <div class="field"><label for="bio">Over jou</label><textarea class="textarea" id="bio" maxlength="280">${p.bio}</textarea></div>
+          <p class="tiny faint">Je profiel is enkel zichtbaar voor anderen als je documenten verkoopt of een review schrijft.</p>
           <button class="btn btn-ink">Opslaan</button></form>
       </div>
 
