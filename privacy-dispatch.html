@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy — Dispatch</title>
-<meta name="description" content="What Dispatch stores, and what it does not.">
+<meta name="description" content="What Dispatch stores, who sees it, and how to delete it.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/playful-base.css"><link rel="stylesheet" href="/playful.css">
@@ -20,7 +20,7 @@
 <section class="cv-head wrap">
   <p class="eyebrow">Privacy · Dispatch</p>
   <h1 class="display">What Dispatch <em>stores</em>.</h1>
-  <p class="lede">One photo a day for the family. Your account, your trips and your photos — nothing else.</p>
+  <p class="lede">A travel journal you share with the people you choose. Your account, your trips, your photos and your route — nothing else.</p>
 </section>
 
 <div class="cv-body wrap">
@@ -30,8 +30,8 @@
       <div class="cv-when">Stored locally</div>
       <div class="cv-what">
         <ul>
-          <li>The app keeps its data on your device first, so it works without a connection.</li>
-          <li>Your trips, participants and the photos you took.</li>
+          <li>The app keeps a copy of your trips and the photos you took on your device, so it also works without a connection.</li>
+          <li>Settings such as your language and battery saver stay on the device.</li>
         </ul>
       </div>
     </div>
@@ -40,20 +40,44 @@
   <section class="cv-section grow">
     <h2>What leaves your device</h2>
     <div class="cv-row">
-      <div class="cv-when">Sent to the server</div>
+      <div class="cv-when">Your account</div>
       <div class="cv-what">
         <ul>
-          <li>Your name and email address, so your family can see who posted.</li>
-          <li>The photos you share with a trip, in a private bucket only that family can read.</li>
-          <li>The place a photo was taken, but only if you allowed location and only alongside that photo.</li>
-          <li>Your travel log, only during a trip you take part in and only if you turned it on: the city you are in (for example "Lisbon, Portugal"), the day, and a route point roughly every 250 metres, used for the distance counter and the line on the map. Your family sees it. Turning the trip's travel log off, or ending the trip, stops it.</li>
-          <li>Diary entries you write, and checkpoints you add to a trip (a place name and its coordinates).</li>
-          <li>Only if you link a GPS tracker to a trip: the positions, time and battery level it sends, handled exactly like the travel log above. To turn those positions into a city name, the server sends the coordinates (without your name) to OpenStreetMap's Nominatim service. Unlinking the tracker stops it.</li>
-          <li>Your chosen app language, so notifications the server sends you arrive in that language.</li>
-          <li>Videos you share with a trip (up to a minute, with sound), stored like photos. A caption, the time, and an altitude or temperature, only if you add them.</li>
-          <li>A profile photo, only if you add one. Your family and the followers of your trips see it; removing it deletes it from the server.</li>
-          <li>Followers: someone you give a trip's follow code can, with their own Dispatch account, read that trip's travel log, photos, videos, diary and checkpoints, react to photos and get notifications. They see your name and profile photo and cannot change anything. You see who follows and can remove anyone; they can stop following at any time. There is no public web page: nothing is visible without the app and a code.</li>
-          <li>A tracker link (for example an AirTag's "Share Item Location" link), only if you paste one. Dispatch never reads your tracker itself.</li>
+          <li>Your name, email address, username and, if you add them, a short bio and a profile photo.</li>
+          <li>Your chosen app language, so notifications arrive in that language, and a push token if you allow notifications.</li>
+          <li>Whether you share your route, and your list of close friends.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cv-row">
+      <div class="cv-when">Your trips</div>
+      <div class="cv-what">
+        <ul>
+          <li>Photos and videos you add to a trip (videos up to a minute, with sound), in a private storage bucket. A caption, the time, the place, altitude or temperature, only if you add them or allowed location.</li>
+          <li>Posts you write and checkpoints you add (a place name and its coordinates).</li>
+          <li>Your travel log, only during a trip and only if you turned it on: the city you are in (for example "Lisbon, Portugal"), the day, and route points every few hundred metres (about every kilometre with battery saver on), used for the distance counter and the line on the map. Ending the trip or turning the travel log off stops it. Location is never collected outside a trip.</li>
+          <li>To turn a position into a city name, coordinates (without your name) are sent to Apple's geocoder on your phone or, on the server, to OpenStreetMap's Nominatim service.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cv-row">
+      <div class="cv-when">Who sees it</div>
+      <div class="cv-what">
+        <ul>
+          <li>Only you, and the people who follow you. Nobody can follow you without your approval: every follow is a request you accept or decline. Someone you give a trip's follow code can follow that one trip.</li>
+          <li>You choose per post who sees it: your followers, only your close friends, or only you. Your close friends list is visible only to you.</li>
+          <li>Followers see your trips, photos, videos, posts, reactions and your profile. They see your route only with a delay of at least two hours, and only if "Share my route" is on. Nobody follows you live.</li>
+          <li>People who can see a post can like it and comment on it; we store the like or comment with their account. You can delete your own comments and comments on your posts. You see who follows you and can remove anyone at any time.</li>
+          <li>There is no public web page: nothing is visible without the app and an account.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cv-row">
+      <div class="cv-when">Reports and blocks</div>
+      <div class="cv-what">
+        <ul>
+          <li>If you report a photo, post or profile, we store what you reported, the reason and your account, so we can review it. The person you report is not told who reported them.</li>
+          <li>If you block someone, we store that, so they can no longer find or follow you.</li>
         </ul>
       </div>
     </div>
@@ -61,7 +85,7 @@
       <div class="cv-when">Never sent</div>
       <div class="cv-what">
         <ul>
-          <li>No advertising identifiers, no contacts, and no profiling. No location outside a trip, and nothing visible to anyone outside your family unless you give them a trip's follow code.</li>
+          <li>No advertising identifiers, no contacts, no tracking across apps and no profiling. No location outside a trip.</li>
         </ul>
       </div>
     </div>
@@ -69,7 +93,20 @@
       <div class="cv-when">Where it lives</div>
       <div class="cv-what">
         <ul>
-          <li>A private Supabase project. Every table has row-level security, so the database itself only returns the rows that belong to you.</li>
+          <li>A private Supabase project. Every table has row-level security, so the database itself only returns the rows you are allowed to see.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section grow" id="community">
+    <h2>Community rules</h2>
+    <div class="cv-row">
+      <div class="cv-when">Not allowed</div>
+      <div class="cv-what">
+        <ul>
+          <li>Nudity or sexual content, violence, hate, bullying, threats, spam and anything illegal. There is no tolerance for this content or for abusive users.</li>
+          <li>Use "Report or block" on a photo, post or profile. We review reports within 24 hours, remove content that breaks these rules and close the accounts that posted it.</li>
         </ul>
       </div>
     </div>
@@ -81,7 +118,8 @@
       <div class="cv-when">How</div>
       <div class="cv-what">
         <ul>
-          <li>Settings → Delete account removes your profile, your photos and your memberships.</li>
+          <li>Settings → Delete account erases your profile, your trips, photos, videos, posts, route, reactions and follows, and the files in storage, right away.</li>
+          <li>A photo you delete goes to the trash, where you can restore it. Mail us to have it erased for good, or delete your account.</li>
           <li>Deleting the app removes the local copy.</li>
         </ul>
       </div>
@@ -132,7 +170,7 @@
         <ul>
           <li>You can ask for access, correction, deletion, restriction or a copy of your data, and object to processing based on legitimate interest.</li>
           <li>You can complain to the Belgian Data Protection Authority (<a href="https://www.gegevensbeschermingsautoriteit.be/burger">Gegevensbeschermingsautoriteit</a>).</li>
-          <li>See also the <a href="/privacy/">website privacy notice</a> and the <a href="/legal/">legal details</a>. Updated 1 November 2026.</li>
+          <li>See also the <a href="/privacy/">website privacy notice</a> and the <a href="/legal/">legal details</a>. Updated 14 November 2026.</li>
         </ul>
       </div>
     </div>
