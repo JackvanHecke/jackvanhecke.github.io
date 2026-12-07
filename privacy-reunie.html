@@ -31,7 +31,7 @@
       <div class="cv-what">
         <ul>
           <li>Your sign-in session, in the iOS Keychain or Android Keystore.</li>
-          <li>Which group you last looked at and which group your photo widget shows.</li>
+          <li>The photos the Reunie widget shows on your Home Screen, cached by iOS until they are replaced.</li>
         </ul>
       </div>
     </div>
@@ -45,9 +45,11 @@
         <ul>
           <li>Your login (email address), through Google or Sign in with Apple. This login is shared with the other JAVAC apps.</li>
           <li>Your Reunie name and, only if you add it, your birthday as day and month. Members of your groups see both.</li>
-          <li>Messages, photos, plans and "count me in" replies you add to a group. Only members of that group can read them.</li>
-          <li>Photos you choose yourself. Before upload they are resized and re-saved as JPEG, which removes the original metadata such as location. They sit in a private bucket and open through links that expire after a minute.</li>
-          <li>Who you blocked and what you reported, so the app can hide that content and the group owner can act on reports.</li>
+          <li>Messages, photos, plans and "count me in" replies you add to a group or to a chat with one person. Only the people in that chat can read them, and new messages reach them right away.</li>
+          <li>Photos you choose or take with the camera yourself. Before upload they are resized and re-saved as JPEG, which removes the original metadata such as location. They sit in a private bucket and open through links that expire after an hour (six hours for the Home Screen widget).</li>
+          <li>Group widget: if a chat switches it on, photos you add to it appear on the Home Screen widget of the other people in that chat, never on your own.</li>
+          <li>If you use the widget: a code that iOS gives Reunie for this device (the identifier for vendor, not an advertising identifier). The server stores only a one-way hash of it, so the widget can fetch your friends' photos without signing in. Signing out removes the link; deleting your account removes it too.</li>
+          <li>Who you blocked and what you reported, so the app can hide that content and reports can be handled.</li>
         </ul>
       </div>
     </div>
@@ -55,7 +57,7 @@
       <div class="cv-when">Never collected</div>
       <div class="cv-what">
         <ul>
-          <li>No advertising identifiers, no analytics, no contacts and no location. Reunie does not use your camera or microphone and only sees the photos you pick.</li>
+          <li>No advertising identifiers, no analytics, no contacts and no location. Reunie never uses the microphone, uses the camera only when you take a photo yourself, and only sees the photos you pick or take.</li>
         </ul>
       </div>
     </div>
@@ -84,7 +86,7 @@
       <div class="cv-when">Report and block</div>
       <div class="cv-what">
         <ul>
-          <li>Report a message, photo or plan: the group owner sees the report and can remove the content or the member.</li>
+          <li>Report a message, photo or plan in a group: the group owner sees the report and can remove the content or the member. In a chat with one person, or about the group owner, you report to Reunie support instead.</li>
           <li>Block someone: their messages, photos and plans disappear for you, and yours for them.</li>
           <li>For anything urgent or unsafe, mail <a href="mailto:jackvanhecke1@gmail.com">jackvanhecke1@gmail.com</a>. Reports are reviewed and content that breaks these rules is removed.</li>
         </ul>
@@ -100,7 +102,7 @@
         <ul>
           <li>Account → Delete my Reunie account removes your Reunie profile, messages, photos, plans and memberships. Groups you own pass to another member.</li>
           <li>Your shared JAVAC login and your data in other JAVAC apps stay. To delete the login too, mail the address below.</li>
-          <li>Leaving a group removes you from it; removing a message or photo hides it for everyone straight away.</li>
+          <li>Leaving a group removes you from it. Removing a message, photo or plan deletes it for everyone straight away, including the photo file.</li>
         </ul>
       </div>
     </div>
@@ -150,7 +152,7 @@
         <ul>
           <li>You can ask for access, correction, deletion, restriction or a copy of your data, and object to processing based on legitimate interest.</li>
           <li>You can complain to the Belgian Data Protection Authority (<a href="https://www.gegevensbeschermingsautoriteit.be/burger">Gegevensbeschermingsautoriteit</a>).</li>
-          <li>See also the <a href="/privacy/">website privacy notice</a> and the <a href="/legal/">legal details</a>. Updated 1 November 2026.</li>
+          <li>See also the <a href="/privacy/">website privacy notice</a> and the <a href="/legal/">legal details</a>. Updated 7 December 2026.</li>
         </ul>
       </div>
     </div>
