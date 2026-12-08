@@ -197,3 +197,17 @@ details.tv table{margin-top:8px;font-size:.85rem}
 .chart.heat svg{width:auto;max-width:none}
 .cards li.soft,.cards li.msg{display:block}
 main:focus{outline:none}
+/* Methode */
+.levels{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;margin:0;align-items:start}
+.levels dt{margin:0}
+.levels dd{margin:0;font-size:.92rem}
+.steps{margin:4px 0 12px;padding-left:1.3em;font-size:.92rem}
+.steps li{margin-bottom:4px}
+.src{border-left:4px solid var(--accent);background:var(--surface2);border-radius:0 10px 10px 0;padding:10px 12px;margin-top:10px;font-size:.9rem}
+.src b{display:block}
+.src span{display:block;margin-bottom:4px}
+.src p{margin:0}
+@media(max-width:560px){.levels{grid-template-columns:minmax(0,1fr)}.levels dd{margin-bottom:6px}}
+
+/* praktijk: soort kiezen */
+fieldset.bare legend{font-weight:700;margin:12px 0 4px;padding:0}

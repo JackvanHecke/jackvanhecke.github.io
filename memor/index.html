@@ -36,9 +36,11 @@ p{margin:0 0 12px}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:4px solid var(--red);outline-offset:3px}
-.big{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:84px;padding:14px 20px;font-size:1.35rem;font-weight:700;border-radius:22px;border:0;background:var(--btn);color:var(--btnink);box-shadow:0 5px 0 color-mix(in srgb,var(--btn) 60%,#000)}
+main:focus,main:focus-visible{outline:none}
+.big{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:100px;padding:14px 20px;font-size:1.35rem;font-weight:700;border-radius:22px;border:0;background:var(--btn);color:var(--btnink);box-shadow:0 5px 0 color-mix(in srgb,var(--btn) 60%,#000)}
 .big:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--btn) 60%,#000)}
-.sec{background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:none;min-height:68px;font-size:1.1rem}
+.sec{background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:none;min-height:76px;font-size:1.1rem}
+.opt,.pickr{min-height:100px}
 .sec:active{box-shadow:none}
 .row{display:grid;gap:12px;margin-top:14px}
 .card{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:18px}
@@ -146,6 +148,71 @@ pre{white-space:pre-wrap;background:var(--paper2);border-radius:12px;padding:12p
 .pickr span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
 .pickr small{font-size:.85rem;font-weight:500;color:var(--soft);margin-top:4px}
 .pickr .done{width:40px;height:40px;border-radius:50%;background:var(--ok);color:var(--paper);display:grid;place-content:center;font-size:1.3rem;flex:none}
+/* ---------- waarom: training per spel en onderbouwing ---------- */
+.dom{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;background:var(--paper2);border:2px solid var(--ink);border-radius:999px;padding:3px 12px 3px 8px;line-height:1.3}
+.dom svg{width:20px;height:20px;flex:none}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin:6px 0 14px}
+.ill{width:92px;height:92px;border-radius:26px;background:var(--paper);border:3px solid var(--ink);display:grid;place-content:center;flex:none}
+.ill svg{width:62px;height:62px}
+.hero h2{margin:8px 0 0}
+.kid{font-size:1.2rem;font-weight:700;margin:14px 0 0;padding-left:14px;border-left:6px solid var(--red)}
+.trainrow{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.trainrow li{display:flex;align-items:center;gap:14px;background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:12px 14px;font-weight:700;font-size:1.05rem;line-height:1.2}
+.trainrow li svg{width:44px;height:44px;flex:none}
+.trainrow small{display:block;font-weight:500;color:var(--soft);font-size:.85rem;margin-top:2px}
+.linkbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;margin-top:12px;border:0;background:none;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.lead{font-size:1.15rem}
+.wcard{background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:18px;margin-top:16px}
+.wcard .hero{margin:0 0 4px}
+.wcard .ill{width:72px;height:72px;border-radius:20px}
+.wcard .ill svg{width:48px;height:48px}
+.wcard h3{margin:6px 0 0;font-size:1.35rem}
+.wcard h4{font-size:1rem;margin:16px 0 6px}
+.how{margin:0;padding-left:1.2em}
+.how li{margin:0 0 6px}
+.study{border-left:6px solid var(--red);background:var(--paper2);border-radius:0 14px 14px 0;padding:12px 14px;margin-top:10px}
+.study cite{font-style:normal;font-weight:700;display:block}
+.study .j{font-size:.8rem;color:var(--soft);display:block;margin-bottom:4px}
+.study p{margin:0}
+.honest{margin-top:12px;font-size:.9rem;color:var(--soft)}
+.honest b{color:var(--ink)}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin:10px 0 0}
+.sw{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;border:2px solid var(--line);border-radius:14px;padding:8px 10px;font-size:.8rem;line-height:1.25}
+.sw i{width:40px;height:40px;border-radius:10px;border:2px solid var(--ink);display:grid;place-content:center;font-style:normal;font-weight:700;font-size:1rem}
+.sw b{display:block;font-size:.95rem}
+.ruler{height:100px;width:100%;border-radius:22px;background:var(--btn);color:var(--btnink);display:grid;place-content:center;font-weight:700;position:relative;margin-top:10px}
+.ruler::after{content:"";position:absolute;right:-2px;top:0;bottom:0;width:12px;border:3px solid var(--red);border-left:0;border-radius:0 6px 6px 0}
+.back{margin:0 0 6px}
+dialog{border:3px solid var(--ink);border-radius:24px;background:var(--bg);color:var(--ink);padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 40px)}
+dialog::backdrop{background:color-mix(in srgb,#000 55%,transparent)}
+dialog .in{padding:18px;overflow-y:auto;max-height:calc(100dvh - 46px)}
+dialog .wcard{margin-top:0;border:0;padding:4px 2px 0;background:none}
+.corsi{grid-template-columns:repeat(3,minmax(0,1fr));max-width:430px;margin:14px auto}
+.cb{font-size:0}
+.cb.lit{background:var(--ink);transform:scale(.93);transition:background .12s,transform .12s}
+.cb.tap{background:var(--red);border-color:var(--red)}
+#app.onb nav{display:none}
+.goals{display:grid;gap:12px;margin-top:14px}
+.goal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;text-align:left;min-height:100px;width:100%;border:3px solid var(--ink);border-radius:22px;background:var(--paper);color:var(--ink);padding:14px 16px;font-weight:700;font-size:1.15rem;line-height:1.2}
+.goal svg{width:50px;height:50px}
+.goal small{display:block;font-weight:500;font-size:.9rem;color:var(--soft);margin-top:4px;line-height:1.3}
+.goal[aria-current=true]{outline:5px solid var(--red);outline-offset:3px}
+.prog{height:18px;border-radius:9px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;background:var(--ink);border-radius:9px}
+.mcard{background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:14px 16px;margin-top:14px}
+.mcard h4{margin:0;font-size:1.1rem}
+.mcard .sub{font-size:.85rem;color:var(--soft);margin:2px 0 0}
+.mcard .now{font-size:1rem;margin:8px 0 0}
+.chart{width:100%;height:auto;display:block;margin-top:8px;overflow:visible}
+.chart .band{fill:color-mix(in srgb,var(--ok) 20%,transparent)}
+.chart .bl{stroke:var(--ok);stroke-width:2;stroke-dasharray:6 5}
+.chart .ln{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.chart .pt{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.chart .last{fill:var(--red);stroke:var(--paper);stroke-width:2.5}
+.chart text{font-size:13px;fill:var(--soft);font-family:inherit}
+.chart text.lv{font-size:15px;font-weight:700;fill:var(--ink)}
+.plays{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.plays .dom{background:var(--paper)}
 @media(max-width:400px){#voice span{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -160,10 +227,11 @@ pre{white-space:pre-wrap;background:var(--paper2);border-radius:12px;padding:12p
   <main id="v" tabindex="-1"><p>Even laden…</p></main>
   <nav aria-label="Hoofdmenu">
     <button data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>Vandaag</button>
-    <button data-go="week"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4" height="9" rx="1.5"/><rect x="10" y="7" width="4" height="14" rx="1.5"/><rect x="17" y="3" width="4" height="18" rx="1.5"/></svg>Mijn week</button>
-    <button data-go="fam"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z"/></svg>Familie &amp; zorg</button>
+    <button data-go="week"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4" height="9" rx="1.5"/><rect x="10" y="7" width="4" height="14" rx="1.5"/><rect x="17" y="3" width="4" height="18" rx="1.5"/></svg><span id="navweek">Vooruitgang</span></button>
+    <button data-go="fam"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z"/></svg><span id="navfam">Familie &amp; zorg</span></button>
   </nav>
 </div>
+<dialog id="dlg" aria-labelledby="dlgt"><div class="in" id="dlgin"></div></dialog>
 <script>
 {
 const KEY='memor.v1';
@@ -191,7 +259,8 @@ const stopTimers=()=>{timers.forEach(clearTimeout);timers=[]};
 const rtScore=s=>s.rt?clamp(100-(s.rt-280)/6.5):null;
 const ordScore=s=>s.ordN?clamp(100-(s.ordT/s.ordN-0.9)*30-s.ordE*4):null;
 const memScore=s=>s.memN?s.mem/s.memN*100:null;
-function finalize(s){const p=[rtScore(s),ordScore(s),memScore(s)].filter(x=>x!=null);s.score=Math.round(avg(p)??0);return s}
+const spanScore=s=>s.spanN?clamp((s.spanMax-1)/6*100):null;
+function finalize(s){const p=[rtScore(s),ordScore(s),memScore(s),spanScore(s)].filter(x=>x!=null);s.score=Math.round(avg(p)??0);return s}
 
 /* ---------- storage ---------- */
 /* Uit de vijf reactietijden: mediaan (rt), spreiding (rtSD) en wisselvalligheid (rtCV = SD / gemiddelde).
@@ -213,7 +282,7 @@ function seed(){
     const base=600-90*p,ordN=6+Math.round(p*2);
     const rts=[...Array(5)].map(()=>Math.round(base+(rnd()-.5)*150));
     const mem=rnd()<.4+p*.45?3:2;
-    st.sessions[dk(addDays(now,-i))]=withRT({rts,ordN,ordT:+(ordN*(2.6-.6*p)+rnd()*3).toFixed(1),ordE:Math.round(rnd()*2.2*(1-p*.6)),mem,memFirst:mem,memN:3,memO:p>.6?3:2,hints:rnd()<.3?1:0,hour:9+Math.round(rnd()*2),sample:true});
+    st.sessions[dk(addDays(now,-i))]=withRT({rts,ordN,ordT:+(ordN*(2.6-.6*p)+rnd()*3).toFixed(1),ordE:Math.round(rnd()*2.2*(1-p*.6)),mem,memFirst:mem,memN:3,memO:p>.6?3:2,hints:rnd()<.3?1:0,hour:9+Math.round(rnd()*2),...(n>2?{spanMax:3+Math.round(p*1.2+rnd()*1.1),spanOK:1+Math.round(rnd()),spanN:2}:{}),sample:true});
   }
   st.notes={[dk(addDays(now,-3))]:{tags:['Slecht geslapen'],text:'',sample:true},[dk(addDays(now,-2))]:{tags:['Bezoek gehad','Vrolijk'],text:'Kleindochter op bezoek.',sample:true}};
   st.cardStats={};
@@ -233,6 +302,12 @@ S=ROOT;
 const save=()=>{const j=JSON.stringify(ROOT);try{NAT?NAT.save(j):localStorage.setItem(KEY,j)}catch(e){}};
 save();
 const AFD=()=>ROOT.afd&&ROOT.afd.token?ROOT.afd:null;
+/* Drie standen:
+   - zelf: geen koppeling; je kiest een doel (ROOT.goal) en volgt je eigen vooruitgang;
+   - eigen gsm bij een arts of therapeut: gekoppeld met resident (één patiënt);
+   - afdeling: gekoppelde tablet zonder resident, meerdere bewoners. */
+const OWN=()=>{const A=AFD();return A&&A.resident?A:null};
+const SHARED=()=>{const A=AFD();return A&&!A.resident?A:null};
 const keys=()=>Object.keys(S.sessions).sort();
 const todayKey=()=>dk(new Date());
 function prevSession(before){const k=keys().filter(x=>x<before);return k.length?{k:k[k.length-1],s:S.sessions[k[k.length-1]]}:null}
@@ -266,17 +341,25 @@ async function sync(){
     try{
       await flush();
       const j=await srv('tablet_sync',{p_token:A.token});
-      A.home=j.home;A.tablet=j.tablet;A.questions=j.questions||[];
+      A.home=j.home;A.tablet=j.tablet;A.questions=j.questions||[];A.kind=j.kind||A.kind||'rusthuis';A.resident=j.resident||null;
       A.residents=(j.residents||[]).map(r=>{const P=player(r.id);
         for(const s of r.sessions||[]){const d=s.data||{};if(!P.sessions[s.day]||(P.sessions[s.day].at||0)<=new Date(s.at).getTime())P.sessions[s.day]={...d,at:new Date(s.at).getTime()}}
         return{id:r.id,code:r.code,label:r.label,unit:r.unit,settings:r.settings||{},cards:r.cards||[]}});
       A.synced=Date.now();A.error=null;A.gone=false;save();
       if(S.rid&&!A.residents.some(r=>r.id===S.rid)){S=ROOT;if(view!=='pick')go('pick')}
       else if(S.rid)usePlayer(S.rid);
+      else if(A.resident&&usePlayer(A.resident)&&['pick','fam'].includes(view))go('home');
     }catch(e){A.error=e.message;if(e.message==='gone'){A.gone=true}save()}
     finally{syncing=null}
   })();
   return syncing;
+}
+/* Koppelen met een code uit het dashboard: rusthuistablet of eigen gsm van een patiënt. */
+async function pairCode(code){
+  const j=await srv('pair_tablet',{p_code:code});
+  ROOT.afd={token:j.token,home:j.home,tablet:j.tablet,kind:j.kind||'rusthuis',resident:j.resident||null,residents:[],questions:[],queue:[],players:{}};
+  ROOT.onb=1;save();await sync();APP.classList.remove('onb','picking');
+  if(j.resident&&usePlayer(j.resident))go('home');else go('pick');
 }
 async function flush(){
   const A=AFD();if(!A)return;A.queue=A.queue||[];
@@ -289,10 +372,10 @@ addEventListener('online',()=>sync());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 
 /* ---------- adaptive levels ---------- */
-const FIXED={makkelijk:{ordN:4,memO:2},normaal:{ordN:6,memO:3},moeilijk:{ordN:9,memO:4}};
+const FIXED={makkelijk:{ordN:4,memO:2,span:2},normaal:{ordN:6,memO:3,span:3},moeilijk:{ordN:9,memO:4,span:4}};
 function levels(){
   const fx=S.settings&&FIXED[S.settings.level];if(fx)return{...fx};
-  const p=prevSession('9999');const L={ordN:6,memO:3};
+  const p=prevSession('9999');const L={ordN:6,memO:3,span:3};
   if(!p)return L;const s=p.s;
   L.ordN=s.ordN||6;
   if(s.ordN){const per=s.ordT/s.ordN;if(s.ordE===0&&per<2.2)L.ordN++;else if(s.ordE>=3||per>3.6)L.ordN--;}
@@ -300,6 +383,8 @@ function levels(){
   L.memO=s.memO||3;
   if(s.memN){if(s.mem===s.memN)L.memO++;else if(s.mem<=s.memN/2)L.memO--;}
   L.memO=clamp(L.memO,2,4);
+  /* Onthoud de rij: begin bij de langste rij die vorige keer lukte. */
+  if(s.spanN)L.span=clamp(s.spanMax||((s.spanStart||3)-1),2,7);
   return L;
 }
 
@@ -311,13 +396,19 @@ document.documentElement.classList.toggle('big',!!S.big);
 
 /* ---------- navigation ---------- */
 let view='home';
-function go(v){if(AFD()&&!S.rid&&v!=='pick'&&v!=='fam')v='pick';stopTimers();view=v;APP.classList.remove('playing');APP.classList.toggle('picking',v==='pick');document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v?'page':'false'));({home,week,fam,pick})[v]();V.scrollTop=0;V.focus({preventScroll:true})}
+function go(v){const A=AFD();
+  if(A&&A.resident&&!S.rid)usePlayer(A.resident);
+  if(A&&!S.rid&&!['pick','fam','why'].includes(v))v=A.resident?'fam':'pick';
+  stopTimers();if(v==='why'&&view!=='why')whyFrom=view;view=v;APP.classList.remove('playing');APP.classList.toggle('picking',v==='pick');APP.classList.toggle('onb',v==='start');
+  paintNav();document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v?'page':'false'));({home,week,fam,pick,why,start})[v]();V.scrollTop=0;V.focus({preventScroll:true})}
+function paintNav(){$('#navfam').textContent=OWN()?'Mijn arts':AFD()?'Zorg':'Familie & zorg'}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 V.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&V.contains(g))go(g.dataset.go)});
 
 /* ---------- afdeling: wie speelt er? ---------- */
 function pick(){
-  const A=AFD();S=ROOT;APP.classList.add('picking');
+  const A=AFD();if(A.resident&&usePlayer(A.resident))return go('home');
+  S=ROOT;APP.classList.add('picking');
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current','false'));
   const tk=todayKey(),list=A.residents||[];
   const units=[...new Set(list.map(r=>r.unit||''))];
@@ -334,6 +425,51 @@ function pick(){
   $('#pset').onclick=()=>{APP.classList.remove('picking');go('fam')};
   say('Wie speelt er?');
 }
+/* ---------- eerste keer: hoe gebruik je Memor, en waarvoor train je? ---------- */
+let onbStep='mode';
+function start(){
+  const step=onbStep;onbStep='mode';
+  if(step==='goal'){
+    V.innerHTML=`${ROOT.onb?'<button class="toolbtn back" id="oback">‹ Terug</button>':''}<h2>Waarvoor wil je trainen?</h2>
+    <p class="lead">Memor kiest dan de spelletjes waarvoor bij jouw doel het meeste onderzoek is, en toont de metingen die voor jou tellen.</p>
+    <div class="goals">${Object.entries(GOALS).map(([k,G])=>`<button class="goal" data-g="${k}" aria-current="${ROOT.goal===k}"><span aria-hidden="true">${GIC[k]}</span><span>${G.t}<small>${G.who}</small></span></button>`).join('')}</div>
+    <p class="small" style="margin-top:14px">Je kunt dit later altijd veranderen bij Vooruitgang. Memor stelt geen diagnose.</p>`;
+    V.querySelectorAll('.goal').forEach(b=>b.onclick=()=>{ROOT.goal=b.dataset.g;save();onbStep='ok:'+b.dataset.g;go('start')});
+    if($('#oback'))$('#oback').onclick=()=>go('week');
+    say('Waarvoor wil je trainen?');return;
+  }
+  if(step.startsWith('ok:')){const k=step.slice(3);
+    V.innerHTML=`<h2>Jouw programma</h2>${goalCard(k)}<div class="row"><button class="big" id="ogo">Zo beginnen we</button><button class="big sec" id="oother">Ander doel kiezen</button></div>`;
+    $('#ogo').onclick=()=>{ROOT.onb=1;save();go('home')};$('#oother').onclick=()=>{onbStep='goal';go('start')};
+    say(`${GOALS[k].t}. ${GOALS[k].why}`);return;
+  }
+  if(step==='code'){
+    V.innerHTML=`<button class="toolbtn back" id="oback">‹ Terug</button><h2>Koppelen met je code</h2>
+    <p class="lead">Je arts, therapeut of het rusthuis gaf je een code van 8 tekens.</p>
+    <label for="pcode">Koppelcode</label><input id="pcode" maxlength="9" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" inputmode="text" enterkeyhint="go" placeholder="ABCD 2345">
+    <p class="msg" id="perr" style="min-height:0;font-size:1rem;color:var(--red)"></p>
+    <button class="big" id="pgo">Koppelen</button>
+    <p class="small" style="margin-top:14px">Na het koppelen gaan je rondes naar de beveiligde server van je arts of rusthuis (EU, Parijs). Wat al op dit toestel stond, blijft hier en wordt niet verstuurd.</p>`;
+    $('#oback').onclick=()=>go('start');bindPair();return;
+  }
+  V.innerHTML=`<h2>Welkom bij Memor</h2>
+  <p class="lead">Elke dag een paar korte spelletjes om scherp te blijven. Hoe ga je Memor gebruiken?</p>
+  <div class="goals">
+   <button class="goal" id="m-self"><span aria-hidden="true">${GIC.scherp}</span><span>Voor mezelf<small>Je kiest waarvoor je traint en volgt zelf je vooruitgang. Alles blijft op dit toestel.</small></span></button>
+   <button class="goal" id="m-doc"><span aria-hidden="true">${IC.dag}</span><span>Met mijn arts of therapeut<small>Je kreeg een code. Je arts volgt je resultaten en stelt je programma samen.</small></span></button>
+   <button class="goal" id="m-home"><span aria-hidden="true">${GIC.dementie}</span><span>Op een tablet in een rusthuis<small>Meerdere bewoners spelen op één tablet. Het team volgt mee in het dashboard.</small></span></button>
+  </div>
+  <button class="linkbtn" data-go="why">Waarom Memor zo werkt</button>`;
+  $('#m-self').onclick=()=>{onbStep='goal';go('start')};
+  $('#m-doc').onclick=$('#m-home').onclick=()=>{onbStep='code';go('start')};
+  say('Welkom bij Memor. Hoe ga je Memor gebruiken?');
+}
+function bindPair(){
+  const go2=async()=>{const code=$('#pcode').value.replace(/\s/g,'').toUpperCase();if(code.length!==8){$('#perr').textContent='De code heeft 8 tekens.';return}
+    $('#pgo').textContent='Koppelen…';$('#pgo').disabled=true;
+    try{await pairCode(code)}catch(e){$('#perr').textContent=e.message==='gone'?'Deze code klopt niet of is verlopen.':e.message;$('#pgo').textContent='Koppelen';$('#pgo').disabled=false}};
+  $('#pgo').onclick=go2;$('#pcode').addEventListener('keydown',e=>{if(e.key==='Enter')go2()});
+}
 function greet(){const h=new Date().getHours();const g=h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond';return S.name?`${g}, ${esc(S.name)}`:g}
 function hasSample(){if(S.rid)return false;return Object.values(S.sessions).some(s=>s.sample)||S.cards.some(c=>c.sample)||Object.values(S.notes||{}).some(n=>n.sample)||S.msg?.sample}
 
@@ -345,14 +481,15 @@ function home(){
   <div class="cal"><div class="sheet">
     <div class="top"><span class="ring" style="left:22%"></span><span class="ring" style="right:22%"></span>${MO[now.getMonth()]} ${now.getFullYear()}</div>
     <div class="day">${now.getDate()}</div><div class="wd">${WD[now.getDay()]}</div>
-    <div class="perf">${t?'Je ochtendronde van vandaag zit erop.':'Drie korte spelletjes · ongeveer 3 minuten'}</div>
+    <div class="perf">${t?'Je ochtendronde van vandaag zit erop.':(()=>{const n=gameKeys().length;return `${TELW[n][0].toUpperCase()+TELW[n].slice(1)} ${n===1?'kort spel':'korte spelletjes'} · ongeveer ${n} ${n===1?'minuut':'minuten'}`})()}</div>
   </div>${t?`<div class="stamp"><span>dagscore</span><b>${t.score}</b><span>vandaag</span></div>`:''}</div>
   ${t?`<div class="row"><button class="big" id="res">Bekijk mijn dagkaart</button><button class="big sec" id="start">Nog eens spelen</button></div>`
      :`<button class="big" id="start"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>Begin de ochtendronde</button>`}
   <div class="ribbon" aria-label="Gespeeld deze week">${rib.join('')}</div>
-  <p class="small" style="margin-top:14px;text-align:center">Geen vragenlijst. Gewoon spelen: een lamp, een puzzel en je familie.</p>
+  <h3 style="margin-top:24px">Vandaag train je</h3>${goalKey()?`<p class="small" style="margin:-4px 0 0">Programma: <b>${GOALS[goalKey()].t}</b>${OWN()?', samengesteld door je arts of therapeut':''}</p>`:''}${trainList()}
+  <button class="linkbtn" data-go="why">Waarom deze spelletjes?</button>
   ${hasSample()?'<p class="small" style="text-align:center"><span class="sample">Voorbeeldgegevens</span> Wis ze bij Familie &amp; zorg.</p>':''}
-  ${AFD()?`<button class="toolbtn" id="swap" style="margin:16px auto 0">Iemand anders speelt</button>`:''}`;
+  ${SHARED()?`<button class="toolbtn" id="swap" style="margin:16px auto 0">Iemand anders speelt</button>`:''}`;
   if($('#swap'))$('#swap').onclick=()=>go('pick');
   $('#start').onclick=startRound;
   if($('#res'))$('#res').onclick=()=>result(tk);
@@ -364,16 +501,200 @@ function orient(){const d=new Date(),m=d.getMonth(),h=d.getHours();
   const part=h<12?'ochtend':h<18?'middag':'avond';
   return `Het is ${season}. Het is ${part}.`}
 
+/* ---------- waarom: wat elk spel traint en waarop het steunt ----------
+   Eén bron voor de uitleg in het spel ("Waarom dit spel?"), het scherm
+   "Waarom Memor zo werkt" en de link vanuit het dashboard (#waarom).
+   Per spel: wat het traint (dom), één zin voor de speler (kid), hoe het
+   werkt, de studies, en eerlijk wat die studies níet zeggen (no).
+   Gecontroleerd op 8 december 2026. Voeg alleen bronnen toe die je zelf
+   hebt nagekeken; de zin bij een bron zegt wat die studie vond, niet meer. */
+const IC={
+  orient:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="6" y="10" width="36" height="32" rx="6" fill="var(--paper)"/><path d="M6 16a6 6 0 016-6h24a6 6 0 016 6v4H6z" fill="var(--red)"/><path d="M15 5v9M33 5v9" stroke-linecap="round"/><text x="24" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor" stroke="none" font-family="inherit">8</text></svg>',
+  lamp:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M24 5a13 13 0 00-8 23.3c1.5 1.2 2.4 2.9 2.4 4.7v1h11.2v-1c0-1.8.9-3.5 2.4-4.7A13 13 0 0024 5z" fill="#ffd84a"/><path d="M18.5 39h11M20 44h8"/><path d="M24 34V24m-4-4 4 4 4-4"/></svg>',
+  volgorde:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="4" y="14" width="13" height="20" rx="4" fill="var(--ink)"/><rect x="18" y="14" width="13" height="20" rx="4" fill="var(--paper)"/><rect x="32" y="14" width="13" height="20" rx="4" fill="var(--paper)"/><g font-size="12" font-weight="700" text-anchor="middle" stroke="none" font-family="inherit"><text x="10.5" y="28.5" fill="var(--paper)">1</text><text x="24.5" y="28.5" fill="var(--red)">2</text><text x="38.5" y="28.5" fill="currentColor">3</text></g></svg>',
+  wie:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="20" cy="17" r="9" fill="var(--paper)"/><path d="M5 42c0-8.3 6.7-13 15-13s15 4.7 15 13" fill="var(--paper)"/><path d="M38 7.5c3.8 0 6 2.3 6 5 0 3.6-4.2 3.9-4.2 7.5" stroke="var(--red)"/><circle cx="39.8" cy="26" r="1.8" fill="var(--red)" stroke="none"/></svg>',
+  rij:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><rect x="4" y="4" width="11.5" height="11.5" rx="3" fill="var(--ink)"/><rect x="18.25" y="4" width="11.5" height="11.5" rx="3" fill="var(--paper)"/><rect x="32.5" y="4" width="11.5" height="11.5" rx="3" fill="var(--paper)"/><rect x="4" y="18.25" width="11.5" height="11.5" rx="3" fill="var(--paper)"/><rect x="18.25" y="18.25" width="11.5" height="11.5" rx="3" fill="var(--paper)"/><rect x="32.5" y="18.25" width="11.5" height="11.5" rx="3" fill="var(--ink)"/><rect x="4" y="32.5" width="11.5" height="11.5" rx="3" fill="var(--paper)"/><rect x="18.25" y="32.5" width="11.5" height="11.5" rx="3" fill="var(--red)"/><rect x="32.5" y="32.5" width="11.5" height="11.5" rx="3" fill="var(--paper)"/></svg>',
+  dag:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M8 9h32a4 4 0 014 4v18a4 4 0 01-4 4H22l-9 8v-8H8a4 4 0 01-4-4V13a4 4 0 014-4z" fill="var(--paper)"/><circle cx="18" cy="20" r="1.8" fill="currentColor" stroke="none"/><circle cx="30" cy="20" r="1.8" fill="currentColor" stroke="none"/><path d="M17 26c2 2.5 4.3 3.5 7 3.5s5-1 7-3.5" stroke="var(--red)"/></svg>'};
+const WHY={
+  orient:{t:'Even kijken',dom:'Oriëntatie',kid:'Weten welke dag het is, geeft houvast.',
+    how:['Twee vaste vragen: welk seizoen het is en welke dag. Het rusthuis kan er nog twee eigen vragen bij zetten.','Een fout antwoord valt weg. Na twee keer mis licht het juiste antwoord op, zodat elke vraag eindigt met een juist antwoord.','Bovenaan elke ochtend staan datum, weekdag, seizoen en dagdeel groot, zoals op een oriëntatiebord.'],
+    src:[{a:'Woods e.a., 2023',j:'Cochrane Database of Systematic Reviews',d:'Cognitieve stimulatie, waarin oriëntatie een vast onderdeel is, geeft bij milde tot matige dementie waarschijnlijk een kleine winst in denken en welzijn (37 studies, 2766 deelnemers). Vaker per week gaf meer winst.'},
+         {a:'Spector e.a., 2003',j:'British Journal of Psychiatry',d:'Cognitieve stimulatietherapie, gegroeid uit realiteitsoriëntatie, verbeterde in een gerandomiseerde studie met 201 mensen met dementie het denken en de levenskwaliteit.'}],
+    no:'Die studies gaan over groepsgesprekken van 45 minuten met een begeleider. Een paar vragen op een tablet is een klein dagelijks stukje daarvan, geen vervanging.'},
+  lamp:{t:'De lamp',dom:'Denksnelheid',kid:'Dit houdt je reactie vlot.',
+    how:['De lamp gaat aan na een wachttijd die je niet kunt voorspellen (1,3 tot 3,5 seconden). Zo reageer je echt en gok je niet.','Te vroeg drukken is geen fout: we proberen gewoon opnieuw.','We bewaren de middelste van de reactietijden, zodat één uitschieter niet zwaar weegt, en ook hoeveel ze onderling verschillen.','De lamp licht geel op. Geel en rood blijven het best te onderscheiden, ook bij dementie.'],
+    src:[{a:'Edwards e.a., 2017',j:'Alzheimer’s & Dementia: Translational Research & Clinical Interventions',d:'In de ACTIVE-studie met 2802 gezonde ouderen hadden wie snelheidstraining kreeg na tien jaar 29% minder kans op dementie dan de controlegroep. Elke extra trainingssessie hing samen met 10% minder risico.'},
+         {a:'Bielak e.a., 2010',j:'Neuropsychology',d:'Hoe wisselvallig iemands reactietijden zijn, bleek een vroege aanwijzing voor cognitieve achteruitgang vijf jaar later.'}],
+    no:'ACTIVE gebruikte een ander, moeilijker snelheidsspel in lange sessies. De lamp is vooral een dagelijkse meting; hij traint maar een beetje.'},
+  volgorde:{t:'Getallen op volgorde',dom:'Aandacht en zoeken',kid:'Dit traint rustig zoeken en je aandacht vasthouden.',
+    how:['Gebaseerd op deel A van de Trail Making Test: getallen in de juiste volgorde aantikken.','Het aantal past zich aan. Vlot en zonder missers betekent volgende keer één getal meer, moeizaam één minder (tussen 4 en 12).','Een misser wordt alleen benoemd ("Dat is 5. We zoeken 3."), nooit afgestraft.','We vergelijken de tijd per getal. Zo blijft de vergelijking eerlijk als de moeilijkheid verandert.'],
+    src:[{a:'Bowie & Harvey, 2006',j:'Nature Protocols',d:'Beschrijft hoe de Trail Making Test wordt afgenomen. Deel A meet vooral visueel zoeken en verwerkingssnelheid.'}],
+    no:'De echte test gebeurt op papier met 25 cirkels en heeft normen per leeftijd. Onze versie is korter en zegt alleen iets over het verloop bij één persoon.'},
+  rij:{t:'Onthoud de rij',dom:'Werkgeheugen',kid:'Dit traint onthouden wat je net zag.',
+    how:['Zoals de Corsi-blokkentaak: vakjes kleuren na elkaar donker, jij tikt ze na in dezelfde volgorde.','Twee rijen per ronde. Lukt de eerste, dan is de tweede één vakje langer; lukt ze niet, één korter. Je begint bij de langste rij die vorige keer lukte (2 tot 7 vakjes).','Een fout wordt niet afgestraft: de juiste rij speelt nog eens rustig af.','We bewaren de langste rij die helemaal juist was.'],
+    src:[{a:'Kessels e.a., 2000',j:'Applied Neuropsychology',d:'Legde vast hoe de Corsi-blokkentaak wordt afgenomen en gescoord, met normen uit 70 gezonde deelnemers. De taak meet het ruimtelijk kortetermijn- en werkgeheugen.'},
+         {a:'Hill e.a., 2017',j:'American Journal of Psychiatry',d:'Bij lichte cognitieve stoornissen (MCI) gaf computertraining het grootste effect op het werkgeheugen (g = 0,74).'},
+         {a:'Leung e.a., 2015',j:'Neurology',d:'Ook bij de ziekte van Parkinson was het effect van cognitieve training het grootst op het werkgeheugen (g = 0,74; 7 studies, 272 mensen).'}],
+    no:'Onze versie is korter dan de echte test en heeft geen normen. Ze zegt alleen iets over het verloop bij één persoon.'},
+  wie:{t:'Wie is het?',dom:'Geheugen voor mensen',kid:'Dit oefent namen en gezichten van je eigen familie.',
+    how:['Familie maakt de kaarten zelf: echte namen, eigen foto’s, iets herkenbaars. Wat persoonlijk is, blijft beter hangen.','Foutloos leren: een fout antwoord valt weg en er komt een tip. Na twee keer mis licht het juiste antwoord op.','Gespreid ophalen: kaarten die moeilijk gingen of lang niet gezien zijn, komen eerst terug.','In de score telt alleen “meteen juist, zonder tip”. Zo blijft hij vergelijkbaar van dag tot dag.'],
+    src:[{a:'Clare e.a., 1999',j:'Neurocase',d:'Met foutloos leren leerde een man met beginnende Alzheimer de namen van elf mensen uit zijn club opnieuw, aan de hand van hun foto.'},
+         {a:'Creighton e.a., 2013',j:'International Psychogeriatrics',d:'Overzichtsstudie: gespreid ophalen helpt mensen met dementie nieuwe informatie en gewoontes te leren.'}],
+    no:'Dit helpt om bepaalde namen te onthouden. Het vertraagt de ziekte niet.'},
+  dag:{t:'De dagvraag',dom:'Hoe gaat het?',lbl:'Geen spel: een vraag',kid:'Er is geen goed of fout antwoord.',
+    how:['Eén korte vraag van het team, met vaste antwoorden om aan te tikken. Kiezen is makkelijker dan zelf iets bedenken.','Eén antwoord zegt weinig. Het team ziet pas een signaal als meerdere van de laatste vijf antwoorden aandacht vragen.'],
+    src:[{a:'JMIR Aging, 2021',j:'Pilootstudie op een dementie-afdeling in Toronto',d:'Korte stemmingsmetingen op het moment zelf, door het zorgteam, bleken haalbaar bij mensen met gevorderde dementie.'}],
+    no:'Onderzoek naar korte dagelijkse vragen bij dementie bestaat vooral uit kleine pilootstudies. Daarom trekt Memor nooit een conclusie uit één antwoord.'}};
+/* ---------- doelen: waarvoor train je? ----------
+   Elk doel kiest de spelletjes waarvoor bij die groep het meeste bewijs is, en
+   de metingen die je het best volgt. Per doel: wat het onderzoek vond, wat Memor
+   kan signaleren, en eerlijk wat niet bewezen is. Alle bronnen nagekeken op
+   8 december 2026; de zin bij een bron zegt wat die studie vond, niet meer.
+   In het dashboard kiest de arts of therapeut het doel per patiënt; dezelfde
+   lijst staat in beheer.js (GOALS). */
+const SRC={
+  edwards:{a:'Edwards e.a., 2017',j:'Alzheimer’s & Dementia: Translational Research & Clinical Interventions',d:'In de ACTIVE-studie met 2802 gezonde ouderen hadden wie snelheidstraining kreeg na tien jaar 29% minder kans op dementie. Elke extra sessie hing samen met 10% minder risico.'},
+  finger:{a:'Ngandu e.a., 2015',j:'The Lancet',d:'In de FINGER-studie bleef het denken van 1260 Finse 60- tot 77-jarigen met een verhoogd risico na twee jaar beter op peil met een combinatie van voeding, beweging, cognitieve training en opvolging van bloeddruk en suiker.'},
+  hill:{a:'Hill e.a., 2017',j:'American Journal of Psychiatry',d:'Bij lichte cognitieve stoornissen (MCI) verbeterde computertraining het denken matig (g = 0,35), het sterkst het werkgeheugen (0,74) en het geheugen voor woorden (0,42). Op denksnelheid was er geen effect. Bij dementie was het effect klein en onzeker.'},
+  woods:{a:'Woods e.a., 2023',j:'Cochrane Database of Systematic Reviews',d:'Cognitieve stimulatie geeft bij milde tot matige dementie waarschijnlijk een kleine winst in denken en welzijn (37 studies, 2766 deelnemers).'},
+  bahar:{a:'Bahar-Fuchs e.a., 2019',j:'Cochrane Database of Systematic Reviews',d:'Cognitieve training bij milde tot matige dementie gaf een klein tot matig effect op het denken tegenover niets doen, maar niet tegenover andere activiteiten.'},
+  clare:{a:'Clare e.a., 1999',j:'Neurocase',d:'Met foutloos leren leerde een man met beginnende Alzheimer de namen van elf mensen uit zijn club opnieuw, aan de hand van hun foto.'},
+  loetscher:{a:'Loetscher e.a., 2019',j:'Cochrane Database of Systematic Reviews',d:'Na een beroerte (6 studies, 223 mensen) verbeterde training alleen de verdeelde aandacht, op korte termijn en met bewijs van lage kwaliteit. Een effect op het dagelijks leven is niet aangetoond.'},
+  leung:{a:'Leung e.a., 2015',j:'Neurology',d:'Bij de ziekte van Parkinson (7 studies, 272 mensen) gaf cognitieve training een klein effect op het denken (g = 0,23): het grootst op werkgeheugen (0,74), kleiner op denksnelheid (0,31) en planning (0,30).'},
+  bielak:{a:'Bielak e.a., 2010',j:'Neuropsychology',d:'Hoe wisselvallig iemands reactietijden zijn, bleek een vroege aanwijzing voor cognitieve achteruitgang vijf jaar later.'}};
+const GIC={
+  scherp:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M28 3 9 27h13l-3 18 20-25H26z" fill="#ffd84a"/></svg>',
+  geheugen:IC.rij,
+  dementie:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M5 22 24 6l19 16v19a3 3 0 01-3 3H8a3 3 0 01-3-3z" fill="var(--paper)"/><path d="M24 38s-9-5.2-9-11a4.4 4.4 0 019-1.9 4.4 4.4 0 019 1.9c0 5.8-9 11-9 11z" fill="var(--red)" stroke="none"/></svg>',
+  beroerte:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 43h11V32h11V21h11V10h7" /><path d="M30 6l8 4-8 4" stroke="var(--red)"/></svg>',
+  parkinson:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="11" y="21" width="24" height="23" rx="9" fill="var(--paper)"/><path d="M15 22V10M21 21V5M27 21V6M33 23V11" stroke-width="4.5"/><path d="M35 31l6-6" stroke-width="4.5"/><path d="M40 6c2 1.5 2 4 0 5.5M44 4c3.5 3 3.5 7.5 0 10.5" stroke="var(--red)" stroke-width="2.4"/></svg>'};
+const GOALS={
+  scherp:{t:'Scherp blijven',who:'Je bent gezond en wilt je denken onderhouden.',games:['lamp','volgorde','rij'],focus:['rt','per','span'],
+    why:'Tempo en aandacht gaan met de leeftijd het eerst achteruit. Juist die trainen had in een grote studie een effect tot tien jaar later.',
+    src:['edwards','finger'],
+    sig:'Memor zet elke ronde naast je eigen begin. In onderzoek waren vooral steeds wisselvalliger reactietijden een vroege aanwijzing voor achteruitgang.',sigsrc:['bielak'],
+    no:'Je wordt vooral beter in de spelletjes zelf. Hoeveel dat doorwerkt in het dagelijks leven, is beperkt aangetoond. FINGER combineerde training met beweging, voeding en bloeddruk: doe die ook.'},
+  geheugen:{t:'Mijn geheugen',who:'Je merkt dat je geheugen minder wordt, of je hebt lichte cognitieve stoornissen (MCI).',games:['rij','wie','volgorde','lamp'],focus:['span','mem','per'],
+    why:'Bij lichte geheugenproblemen helpt computertraining het meest voor het werkgeheugen en het geheugen. Daarom staat Onthoud de rij voorop.',
+    src:['hill'],
+    sig:'Memor volgt je langste rij en hoeveel namen meteen juist zijn. Apps die geheugenproblemen opsporen, zijn nog weinig gevalideerd: Memor stelt dus geen diagnose en toont alleen je eigen verloop.',sigsrc:[],
+    no:'Hill vond geen effect op denksnelheid, en de studies waren klein. Laat geheugenklachten altijd door een arts bekijken: soms zit er iets behandelbaars achter.'},
+  dementie:{t:'Dementie',who:'Je hebt milde tot matige dementie en speelt met hulp van familie of zorg.',games:['wie','lamp'],orient:true,kort:true,focus:['mem','cv','score'],
+    why:'Bij dementie werkt oefenen met wat persoonlijk is en elke dag terugkomt beter dan abstracte puzzels: de dag en het seizoen, de namen van je eigen mensen, en een korte ronde zonder fouten.',
+    src:['woods','bahar','clare'],
+    sig:'Minder vaak meteen juist bij vertrouwde namen, of wisselvalliger reageren, kan wijzen op een mindere periode. Vaak zit er iets anders achter, zoals slecht slapen, pijn of een infectie. Daarom houdt Memor zorgnotities bij.',sigsrc:['bielak'],
+    no:'Training vertraagt de ziekte niet. Tegenover andere activiteiten deed training het niet beter. Het plezier en het contact tellen evenveel als de score.'},
+  beroerte:{t:'Na een beroerte',who:'Je herstelt van een beroerte of hersenletsel, in overleg met je therapeut.',games:['lamp','volgorde','rij'],focus:['rt','cv','per'],
+    why:'Na een beroerte zijn aandacht en tempo vaak het meest geraakt. Memor meet ze elke dag op dezelfde manier, zodat jij en je therapeut het herstel zien.',
+    src:['loetscher'],
+    sig:'Tempo en wisselvalligheid van je reactie, en je tijd per getal. Zo zie je of het herstel doorzet of stilvalt.',sigsrc:['bielak'],
+    no:'Niet bewezen is dat computertraining de aandacht na een beroerte blijvend verbetert. Zie Memor hier vooral als een dagelijkse meting van je herstel, naast je revalidatie.'},
+  parkinson:{t:'Parkinson',who:'Je hebt de ziekte van Parkinson.',games:['rij','volgorde','lamp'],focus:['span','per','cv'],
+    why:'Bij Parkinson gaf cognitieve training het grootste effect op het werkgeheugen, en kleinere op tempo en planning. Daarom: eerst Onthoud de rij.',
+    src:['leung'],
+    sig:'Je langste rij en je tijd per getal. Speel liefst elke dag op hetzelfde moment na je medicatie: die beïnvloedt je tempo in de loop van de dag.',sigsrc:[],
+    no:'Het totale effect was klein. De lamp meet ook hoe snel je beweegt: een tragere reactie zegt bij Parkinson dus niet altijd iets over het denken.'}};
+const ALLG=['lamp','volgorde','rij','wie'];
+function goalKey(){const g=AFD()?(S.settings||{}).goal:ROOT.goal;return GOALS[g]?g:null}
+/* Welke spelletjes vandaag: in het dashboard kiest de arts ze (settings.games);
+   anders volgt het doel. Zonder doel de oude vaste ronde. */
+function gameKeys(){const G=GOALS[goalKey()],on=AFD()&&(S.settings||{}).games;
+  const order=G?[...G.games,...ALLG.filter(k=>!G.games.includes(k))]:ALLG;
+  const ks=on?order.filter(k=>on[k]===true):(G?G.games:['lamp','volgorde','wie']);
+  return ks.length?ks:['lamp']}
+function goalCard(k,tag='h3'){const G=GOALS[k];
+  return `<article class="wcard" id="g-${k}"><div class="hero"><div class="ill" aria-hidden="true">${GIC[k]}</div><div><span class="dom">Doel</span><${tag}>${G.t}</${tag}></div></div>
+  <p class="small" style="margin:6px 0 0">${G.who}</p><p style="margin:10px 0 0">${G.why}</p>
+  <div class="plays" aria-label="Wat je speelt">${[...(G.orient?['orient']:[]),...G.games].map(g=>`<span class="dom">${IC[g]}${WHY[g].dom}</span>`).join('')}</div>
+  <h4>Wat onderzoek zegt</h4>${studies(G.src.map(x=>SRC[x]))}
+  <h4>Wat Memor kan signaleren</h4><p style="margin:0">${G.sig}</p>${G.sigsrc.length?studies(G.sigsrc.map(x=>SRC[x])):''}
+  <p class="honest"><b>Eerlijk gezegd:</b> ${G.no}</p></article>`}
+const DESIGN=[
+  {id:'kleur',t:'Warme kleuren, geen blauw',spec:'colors',
+    d:'Memor gebruikt goudgeel, warm papier, zachte zwarte inkt en één accent in baksteenrood. Blauw en violet laten we weg. Groen komt alleen voor naast een woord of een vinkje.',
+    src:[{a:'Wijk e.a., 1999',j:'International Journal of Geriatric Psychiatry',d:'Bij 50 mensen met Alzheimer gingen de meeste fouten in kleuronderscheid over blauw en groen. Geel en rood werden beter onderscheiden.'},
+         {a:'Wuerger, 2013',j:'PLOS ONE',d:'Met de leeftijd wordt het lastiger om kleine kleurverschillen te zien, ook al blijft de tint zelf grotendeels gelijk. Kleuren moeten dus duidelijk verschillen.'}],
+    no:'Kleur draagt nooit alleen een boodschap. Goed of minder goed staat er altijd ook in woorden of met een teken.'},
+  {id:'contrast',t:'Sterk contrast, geen fel wit',spec:'contrast',
+    d:'Elke tekst haalt minstens 7 tegen 1 contrast met zijn achtergrond, de strengste WCAG-norm (AAA). Het papier is gebroken wit in plaats van zuiver wit, om verblinding te beperken.',
+    src:[{a:'Owsley, 2011',j:'Vision Research',d:'Met de leeftijd daalt de contrastgevoeligheid en neemt de strooiing van licht in het oog toe, waardoor fel licht sneller verblindt.'},
+         {a:'Dunne e.a., 2004',j:'Clinical Nutrition',d:'Mensen met gevorderde Alzheimer aten 25% meer en dronken 84% meer van rood servies met veel contrast dan van wit servies. Contrast maakt dingen zichtbaar.'}],
+    no:'Die maaltijdstudie telde negen deelnemers. We gebruiken haar als aanwijzing dat contrast telt, niet als bewijs voor schermen.'},
+  {id:'letter',t:'Grote, duidelijke letters',spec:'type',
+    d:'Alle tekst staat in Atkinson Hyperlegible, gemaakt door het Braille Institute voor mensen die slecht zien. Letters die op elkaar lijken, zoals I, l en 1 of B en 8, hebben er elk een eigen vorm. De gewone tekst is 20 punten groot, en met één knop nog groter.',
+    src:[{a:'Bernard e.a., 2001',j:'CHI ’01 Extended Abstracts',d:'Ouderen (gemiddeld 70 jaar) lazen 14-punts tekst op een scherm beter dan 12-punts, en verkozen die ook.'}],
+    no:'Voor Atkinson Hyperlegible zelf is nog geen vergelijkende studie gepubliceerd; we kozen hem om zijn ontwerp.'},
+  {id:'knoppen',t:'Grote knoppen met ruimte ertussen',spec:'ruler',
+    d:'Knoppen om te spelen zijn minstens 100 punten hoog: ruim 19 millimeter op een iPad en bijna 17 op een iPhone. Ze lopen over de hele breedte, met 12 punten ruimte ertussen.',
+    src:[{a:'Jin, Plocher & Kiff, 2007',j:'HCI International 2007, Universal Access in HCI',d:'Ouderen tikten sneller en juister op grotere knoppen met meer ruimte ertussen; de onderzoekers raadden knoppen van 19 millimeter aan.'}],
+    no:'Op een iPhone halen de knoppen in de hoogte geen 19 millimeter. Daarom raden we voor een rusthuis een tablet aan.'},
+  {id:'ochtend',t:'Een ochtendronde',spec:'',
+    d:'Memor is een ritueel voor de ochtend: één blad van de scheurkalender per dag, een paar korte spelletjes, enkele minuten. Op een vast moment spelen maakt de resultaten ook beter vergelijkbaar.',
+    src:[{a:'May, Hasher & Stoltzfus, 1993',j:'Psychological Science',d:'De meeste ouderen zijn ’s ochtends op hun best. ’s Ochtends verdween het geheugenverschil met jongeren, ’s namiddags was het groot.'},
+         {a:'Woods e.a., 2023',j:'Cochrane Database of Systematic Reviews',d:'Cognitieve stimulatie gaf meer winst als ze vaker per week gebeurde.'}],
+    no:'Spelen kan op elk moment. De app toont het team hoe de dagscore per dagdeel verschilt.'},
+  {id:'voorlezen',t:'Lezen én horen',spec:'',
+    d:'Met Voorlezen aan leest de app elke vraag en uitleg voor, terwijl dezelfde tekst groot op het scherm blijft staan.',
+    src:[{a:'Shore & Heisz, 2015',j:'Frontiers in Psychology',d:'Ouderen leerden het best als gesproken uitleg samenging met dezelfde tekst op het scherm.'}],
+    no:'Die studie ging over gezonde ouderen. Bij dementie is dit nog niet zo onderzocht.'},
+  {id:'zelf',t:'Alleen met jezelf vergelijken',spec:'',
+    d:'Niemand wordt met een norm of met anderen vergeleken. De eerste drie rondes zijn oefening. Daarna is de basislijn ronde 4 tot 13. Pas als het gemiddelde van de laatste 7 rondes 1,5 standaardafwijking slechter is dan die basislijn, krijgt het team een signaal.',
+    src:[{a:'Goldberg e.a., 2015',j:'Alzheimer’s & Dementia: Diagnosis, Assessment & Disease Monitoring',d:'Wie een test herhaalt, scoort de eerste keren beter door oefening alleen. Dat vertekent vergelijkingen als je er geen rekening mee houdt.'},
+         {a:'Jacobson & Truax, 1991',j:'Journal of Consulting and Clinical Psychology',d:'Een verandering telt pas als ze groter is dan wat toeval in de meting kan verklaren. Dat idee volgen we met een strenge drempel en een gemiddelde over 7 rondes.'}],
+    no:'Een signaal is geen diagnose. Slaap, pijn, een infectie of nieuwe medicatie verklaren vaak een mindere week.'},
+  {id:'fout',t:'Nooit afstraffen',spec:'',
+    d:'Geen rode kruisen, geen foutgeluid, geen “fout!”. Een fout antwoord verdwijnt en er komt hulp. Elke vraag eindigt met een juist antwoord en een vriendelijk woord.',
+    src:[{a:'Clare e.a., 2000',j:'Journal of Clinical and Experimental Neuropsychology',d:'Foutloos leren: wie bij geheugenproblemen geen fouten maakt tijdens het leren, onthoudt het juiste antwoord beter.'}],
+    no:''}];
+function whyCard(k,tag='h3'){const w=WHY[k];
+  return `<article class="wcard"><div class="hero"><div class="ill" aria-hidden="true">${IC[k]}</div><div><span class="dom">${w.lbl||'Traint: '+w.dom}</span><${tag} ${tag==='h2'?'id="dlgt"':''}>${w.t}</${tag}></div></div>
+  <p class="kid">${w.kid}</p><h4>Hoe het werkt</h4><ul class="how">${w.how.map(x=>`<li>${x}</li>`).join('')}</ul>
+  <h4>Wat onderzoek zegt</h4>${studies(w.src)}${w.no?`<p class="honest"><b>Eerlijk gezegd:</b> ${w.no}</p>`:''}</article>`}
+function studies(list){return list.map(s=>`<div class="study"><cite>${s.a}</cite><span class="j">${s.j}</span><p>${s.d}</p></div>`).join('')}
+/* Contrast live uitgerekend op de kleuren die nu op het scherm staan (licht of donker). */
+function lum(c){const m=c.match(/[\d.]+/g);if(!m)return 0;const[r,g,b]=m.slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b}
+function cvar(name){const e=document.createElement('i');e.style.color=`var(${name})`;document.body.appendChild(e);const c=getComputedStyle(e).color;e.remove();return c}
+function ratio(a,b){const x=lum(cvar(a)),y=lum(cvar(b));return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function specHTML(s){
+  if(s==='colors')return `<div class="spec">${[['--bg','Goudgeel','achtergrond'],['--paper','Warm papier','kaarten'],['--ink','Zachte inkt','tekst'],['--red','Baksteenrood','één accent']].map(([v,n,u])=>`<div class="sw"><i style="background:var(${v})"></i><span><b>${n}</b>${u}</span></div>`).join('')}</div>`;
+  if(s==='contrast')return `<div class="spec">${[['--ink','--paper','Tekst op papier'],['--ink','--bg','Tekst op goudgeel'],['--soft','--paper','Kleine tekst'],['--red','--paper','Rood op papier']].map(([f,b,n])=>`<div class="sw"><i style="background:var(${b});color:var(${f})">Aa</i><span><b>${nl(ratio(f,b),1)} : 1</b>${n}</span></div>`).join('')}</div>`;
+  if(s==='type')return `<div class="spec"><div class="sw"><i style="width:auto;padding:0 10px;font-size:1.3rem;letter-spacing:.08em">Il1 B8 0O</i><span><b>Elke letter eigen</b>Atkinson Hyperlegible</span></div></div>`;
+  if(s==='ruler')return `<div class="ruler">Zo hoog is een speelknop</div>`;
+  return '';
+}
+function openWhy(k){const d=$('#dlg');$('#dlgin').innerHTML=whyCard(k,'h2')+`<div class="row"><button class="big" id="dlgx">Terug naar het spel</button></div>`;
+  $('#dlgx').onclick=()=>d.close();if(d.showModal)d.showModal();else d.setAttribute('open','');$('#dlgin').scrollTop=0;$('#dlgx').focus({preventScroll:true});
+  say(`${WHY[k].t}. ${WHY[k].kid}`)}
+let whyFrom='home';
+function why(){
+  V.innerHTML=`<button class="toolbtn back" id="wback">‹ Terug</button>
+  <h2>Waarom Memor zo werkt</h2>
+  <p class="lead">Elk spel en elke ontwerpkeuze steunt op onderzoek. Hier staat welk onderzoek, wat het vond, en ook wat het níet zegt.</p>
+  <h3>De spelletjes</h3>
+  ${['orient','lamp','volgorde','rij','wie','dag'].map(k=>whyCard(k)).join('')}
+  <h3 style="margin-top:30px">Per doel</h3>
+  <p>Wie Memor voor zichzelf gebruikt, kiest een doel. Bij een arts of therapeut kiest die het doel. Elk doel krijgt de spelletjes waarvoor bij die groep het meeste bewijs is.</p>
+  ${Object.keys(GOALS).map(k=>goalCard(k)).join('')}
+  <h3 style="margin-top:30px">Het ontwerp</h3>
+  ${DESIGN.map(x=>`<article class="wcard" id="d-${x.id}"><h3 style="margin:0">${x.t}</h3><p style="margin:8px 0 0">${x.d}</p>${specHTML(x.spec)}<h4>Wat onderzoek zegt</h4>${studies(x.src)}${x.no?`<p class="honest"><b>Eerlijk gezegd:</b> ${x.no}</p>`:''}</article>`).join('')}
+  <div class="note"><b>Wat Memor niet is</b><p style="margin:6px 0 0">Memor is een spel om scherp te blijven en contact te houden. Het is geen medisch hulpmiddel, stelt geen diagnose en vervangt geen arts of therapeut. De resultaten tonen alleen het verloop bij één persoon.</p></div>
+  <p class="small" style="margin-top:14px">Bronnen nagekeken op 8 december 2026.</p>
+  <div class="row"><button class="big sec" id="wback2">Terug</button></div>`;
+  const back=()=>go(whyFrom==='why'?'home':whyFrom);$('#wback').onclick=back;$('#wback2').onclick=back;
+  say('Waarom Memor zo werkt.');
+}
+function trainList(){const ks=gameKeys();if(orientQuestions().length)ks.unshift('orient');
+  return `<ul class="trainrow" aria-label="Vandaag train je">${ks.map(k=>`<li>${IC[k]}<span>${WHY[k].dom}<small>${WHY[k].t}</small></span></li>`).join('')}</ul>`}
+
 /* ---------- round ---------- */
 let R;
 function startRound(){
   const L=levels();
-  const st=S.settings||{},kort=st.length==='kort',on=st.games||{};
+  const st=S.settings||{},G=GOALS[goalKey()],kort=st.length?st.length==='kort':!!(G&&G.kort);
   const seq=[];
   const OQ=orientQuestions();if(OQ.length)seq.push('orient');
-  ['lamp','volgorde','wie'].forEach(k=>{if(on[k]!==false)seq.push(k)});
-  if(!seq.some(k=>k!=='orient'))seq.push('lamp');
-  R={rt:[],ordN:L.ordN,memO:L.memO,step:0,t0:Date.now(),hour:new Date().getHours(),hints:0,memRT:[],
+  seq.push(...gameKeys());
+  R={rt:[],ordN:L.ordN,memO:L.memO,span:L.span,step:0,t0:Date.now(),hour:new Date().getHours(),hints:0,memRT:[],
      seq,tries:kort?3:5,memQ:kort?2:3,OQ,DQ:dayQuestions(),orient:[],answers:[]};
   APP.classList.add('playing');
   intro(0);
@@ -382,6 +703,7 @@ const GAMES={
   orient:{t:'Even kijken',d:'Een paar korte vragen over vandaag. Neem je tijd.',run:()=>orientGame()},
   lamp:{t:'De lamp',d:'',run:()=>reaction()},
   volgorde:{t:'Getallen op volgorde',d:'',run:()=>order()},
+  rij:{t:'Onthoud de rij',d:'',run:()=>corsi()},
   wie:{t:'Wie is het?',d:'Je familie vertelt iets over zichzelf. Kies wie het is.',run:()=>memory()}};
 const TELW=['nul','een','twee','drie','vier','vijf'];
 function steps(i){const n=R.seq.length;return `<div class="steps" aria-label="Stap ${i+1} van ${n}">${R.seq.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div>`}
@@ -391,10 +713,15 @@ function nextStep(){const i=R.step+1;if(i<R.seq.length)intro(i);else afterGames(
 function intro(i){
   stopTimers();R.step=i;const k=R.seq[i],g=GAMES[k];
   const d=k==='volgorde'?`Tik de getallen aan van 1 tot ${R.ordN}. Rustig aan, juist is belangrijker dan snel.`
+    :k==='rij'?`Een paar vakjes kleuren na elkaar donker. Tik daarna dezelfde vakjes aan, in dezelfde volgorde. Twee keer.`
     :k==='lamp'?`Wacht tot de lamp geel oplicht. Druk er dan zo snel mogelijk op. ${TELW[R.tries][0].toUpperCase()+TELW[R.tries].slice(1)} keer.`:g.d;
-  V.innerHTML=`${topbar(i)}<h2>${g.t}</h2><div class="card" style="font-size:1.25rem">${d}</div>
-  <div class="row"><button class="big" id="go">Ik ben klaar</button></div>`;
-  bindQuit();$('#go').onclick=g.run;say(`${g.t}. ${d}`);V.scrollTop=0;
+  const w=WHY[k];
+  V.innerHTML=`${topbar(i)}<div class="hero"><div class="ill" aria-hidden="true">${IC[k]}</div><div><span class="dom">Traint: ${w.dom}</span><h2>${g.t}</h2></div></div>
+  <div class="card" style="font-size:1.25rem">${d}</div>
+  <p class="kid">${w.kid}</p>
+  <div class="row"><button class="big" id="go">Ik ben klaar</button></div>
+  <button class="linkbtn" id="whyb">Waarom dit spel?</button>`;
+  bindQuit();$('#go').onclick=g.run;$('#whyb').onclick=()=>openWhy(k);say(`${g.t}. ${d} ${w.kid}`);V.scrollTop=0;
 }
 
 /* game 1: reaction lamp */
@@ -432,6 +759,39 @@ function order(){
       $('#nx').textContent=next;
     }else{err++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('#m').textContent=`Dat is ${n}. We zoeken ${next}.`}
   });
+}
+
+/* game: onthoud de rij
+   Zoals de Corsi-blokkentaak: een rij vakjes licht na elkaar op, de speler tikt
+   ze in dezelfde volgorde na. Meet het visueel-ruimtelijk werkgeheugen.
+   Twee rijen per ronde: lukt de eerste, dan is de tweede één vakje langer;
+   lukt ze niet, één korter. Een fout wordt niet afgestraft: de juiste rij
+   speelt nog eens rustig af. Bewaard: langste juiste rij (spanMax). */
+function corsi(){
+  const T=2,start=R.span;let trial=0,best=0,ok=0;R.spanTrials=[];
+  const run=len=>{
+    const sq=[];while(sq.length<len){const c=Math.floor(Math.random()*9);if(!sq.includes(c))sq.push(c)}
+    V.innerHTML=`${topbar(R.step)}<p class="next" id="rh" aria-live="polite">Kijk goed</p>
+    <div class="grid corsi" id="cg">${[...Array(9).keys()].map(i=>`<button class="tile cb" data-i="${i}" disabled aria-label="Vakje ${i+1}"></button>`).join('')}</div>
+    <p class="msg" id="m">Rij ${trial+1} van ${T} · ${len} vakjes</p>`;
+    bindQuit();const bs=[...V.querySelectorAll('.cb')];say('Kijk goed.');
+    let t=900;sq.forEach(c=>{later(()=>bs[c].classList.add('lit'),t);later(()=>bs[c].classList.remove('lit'),t+700);t+=1000});
+    later(()=>{
+      $('#rh').textContent='Tik nu dezelfde rij';say('Tik nu dezelfde rij.');bs.forEach(b=>b.disabled=false);
+      const t0=performance.now();let pos=0;
+      const done=good=>{$('#cg').onclick=null;bs.forEach(b=>b.disabled=true);
+        R.spanTrials.push({len,ok:good,t:+((performance.now()-t0)/1000).toFixed(1)});
+        if(good){ok++;best=Math.max(best,len);$('#m').textContent='Juist! Mooi onthouden.'}
+        else{$('#m').textContent='Dit was de rij. Kijk mee.';sq.forEach((c,j)=>{later(()=>bs[c].classList.add('lit'),400+j*700);later(()=>bs[c].classList.remove('lit'),400+j*700+500)})}
+        say($('#m').textContent);trial++;
+        later(()=>{trial<T?run(good?Math.min(len+1,9):Math.max(2,len-1)):fin()},good?1400:1400+len*700)};
+      $('#cg').onclick=e=>{const b=e.target.closest('.cb');if(!b||b.disabled)return;const i=+b.dataset.i;
+        b.classList.add('tap');later(()=>b.classList.remove('tap'),220);
+        if(i===sq[pos]){pos++;if(pos===len)done(true)}else done(false)};
+    },t);
+  };
+  const fin=()=>{R.spanMax=best;R.spanOK=ok;R.spanN=T;R.spanStart=start;nextStep()};
+  run(start);
 }
 
 /* game 3: family memory
@@ -492,16 +852,16 @@ function memory(){
    juist" alleen bij de eerste keer. De dagvraag heeft geen juist of fout. */
 const SEASONS=['Lente','Zomer','Herfst','Winter'];
 function orientQuestions(){
-  const A=AFD();if(!A||!S.rid)return[];
-  const out=[],st=S.settings||{},d=new Date(),m=d.getMonth();
-  if(st.orient!==false){
+  const A=AFD();if(A&&!S.rid)return[];
+  const out=[],st=S.settings||{},d=new Date(),m=d.getMonth(),G=GOALS[goalKey()];
+  if(A?st.orient!==false:!!(G&&G.orient)){
     const season=m<2||m===11?3:m<5?0:m<8?1:2;
     out.push({id:'auto-seizoen',prompt:'Welk seizoen is het nu?',options:SEASONS,answer:season});
     const wd=d.getDay(),others=[1,2,3,4,5,6,0].filter(x=>x!==wd).sort(()=>Math.random()-.5).slice(0,2);
     const opts=[wd,...others].sort((a,b)=>((a+6)%7)-((b+6)%7));
     out.push({id:'auto-weekdag',prompt:'Welke dag is het vandaag?',options:opts.map(x=>WD[x][0].toUpperCase()+WD[x].slice(1)),answer:opts.indexOf(wd)});
   }
-  (A.questions||[]).filter(q=>q.kind==='orientatie'&&(!q.resident||q.resident===S.rid)).slice(0,3).forEach(q=>out.push(q));
+  if(A)(A.questions||[]).filter(q=>q.kind==='orientatie'&&(!q.resident||q.resident===S.rid)).slice(0,3).forEach(q=>out.push(q));
   return out.slice(0,4);
 }
 function dayQuestions(){const A=AFD();if(!A||!S.rid)return[];return(A.questions||[]).filter(q=>q.kind==='dag'&&(!q.resident||q.resident===S.rid)).slice(0,3)}
@@ -532,7 +892,7 @@ function afterGames(){
   if(!R.DQ.length)return finishRound();
   let qi=0;APP.classList.add('playing');
   const ask=()=>{const q=R.DQ[qi];stopTimers();
-    V.innerHTML=`<h2>${R.DQ.length>1?`Nog ${R.DQ.length-qi===1?'één vraag':R.DQ.length-qi+' vragen'}`:'Nog één vraag'}</h2>
+    V.innerHTML=`<div class="hero"><div class="ill" aria-hidden="true">${IC.dag}</div><div><span class="dom">${WHY.dag.dom}</span><h2>${R.DQ.length>1?`Nog ${R.DQ.length-qi===1?'één vraag':R.DQ.length-qi+' vragen'}`:'Nog één vraag'}</h2></div></div>
     <div class="clue"><div class="rel">${esc(q.prompt)}</div><div class="hint">Er is geen goed of fout antwoord.</div></div>
     <div class="row" id="ch">${q.options.map((o,j)=>`<button class="big sec opt" data-j="${j}">${esc(o)}</button>`).join('')}</div>`;
     say(`${q.prompt} ${q.options.join(', ')}.`);
@@ -543,7 +903,8 @@ function afterGames(){
 }
 function finishRound(){
   const s=withRT({rts:R.rt,ordN:R.seq.includes('volgorde')?R.ordN:0,ordT:R.ordT,ordE:R.ordE,mem:R.memFirst,memFirst:R.memFirst,memAny:R.mem,memN:R.memN,memO:R.memO,hints:R.hints,
-    memRT:R.memRT.length?+avg(R.memRT).toFixed(1):null,hour:R.hour,dur:Math.round((Date.now()-R.t0)/1000),at:Date.now(),
+    memRT:R.memRT.length?+avg(R.memRT).toFixed(1):null,hour:R.hour,games:R.seq.filter(k=>k!=='orient'),...(goalKey()?{goal:goalKey()}:{}),
+    ...(R.spanN?{spanMax:R.spanMax,spanOK:R.spanOK,spanN:R.spanN,spanStart:R.spanStart,spanTrials:R.spanTrials}:{}),dur:Math.round((Date.now()-R.t0)/1000),at:Date.now(),
     ...(R.orient.length?{orient:R.orient,orN:R.orient.length,orOK:R.orient.filter(x=>x.first).length}:{}),...(R.answers.length?{answers:R.answers}:{})});
   const tk=todayKey();S.sessions[tk]=s;
   const A=AFD();if(A&&S.rid){A.queue=A.queue||[];A.queue.push({rid:S.rid,at:new Date(s.at).toISOString(),score:s.score,data:s});sync()}
@@ -555,7 +916,7 @@ function cmpLine(cur,prev,lowerBetter,unit,label){
   if(prev==null||cur==null)return '<span class="muted">Nog niets om mee te vergelijken.</span>';
   const d=Math.round((cur-prev)*10)/10;if(Math.abs(d)<(unit==='ms'?10:.5))return `<span class="muted">Even goed als ${label}.</span>`;
   const better=lowerBetter?d<0:d>0;const a=unit==='ms'?Math.abs(Math.round(d)):nl(Math.abs(d),unit==='s'?1:0);
-  const w=unit==='ms'?(better?`${a} ms sneller`:`${a} ms trager`):unit==='s'?(better?`${a} s sneller`:`${a} s trager`):(better?`${a} punten hoger`:`${a} punten lager`);
+  const w=unit==='vak'?`${a} ${a==='1'?'vakje':'vakjes'} ${better?'langer':'korter'}`:unit==='ms'?(better?`${a} ms sneller`:`${a} ms trager`):unit==='s'?(better?`${a} s sneller`:`${a} s trager`):(better?`${a} punten hoger`:`${a} punten lager`);
   return better?`<span class="up">▲ ${w}</span> <span class="muted">dan ${label}</span>`:`<span class="muted">${w} dan ${label}</span>`;
 }
 function result(k){
@@ -572,19 +933,68 @@ function result(k){
    <div><p style="font-size:1.15rem;font-weight:700;margin:0 0 6px">${verdict}</p>
    <p class="small" style="margin:0">${ps?cmpLine(s.score,ps.score,false,'pt',label):''}${wAvg!=null?`<br>Gemiddelde vorige 7 dagen: <b>${Math.round(wAvg)}</b>`:''}</p></div></div>
    <ul class="lines">
-    ${s.rt?`<li><span>De lamp<br><span class="small">reactietijd</span></span><span class="val">${s.rt?s.rt+' ms':'–'}</span><span class="cmp">${cmpLine(s.rt||null,ps?.rt||null,true,'ms',label||'vorige keer')}</span></li>`:''}
-    ${s.ordN?`<li><span>Getallen op volgorde<br><span class="small">${s.ordN} getallen, ${s.ordE} ${s.ordE===1?'misser':'missers'}</span></span><span class="val">${s.ordT!=null?nl(s.ordT):'–'} s</span><span class="cmp">${ps&&ps.ordN&&ps.ordN!==s.ordN?`<span class="muted">Andere moeilijkheid dan ${label}: ${nl(perTile(s))} s per getal, toen ${nl(perTile(ps))} s.</span>`:cmpLine(s.ordT,ps?.ordT,true,'s',label||'vorige keer')}</span></li>`:''}
-    ${s.memN||!S.rid?`<li><span>Wie is het?<br><span class="small">${s.memN?`met ${s.memO} keuzes`:'overgeslagen'}</span></span><span class="val">${s.memN?`${s.mem} van ${s.memN}`:'–'}</span><span class="cmp">${s.memN?(s.mem===s.memN?'<span class="up">Allemaal meteen juist!</span>':'<span class="muted">Meteen juist, zonder tip. De rest lukte met een tip.</span>'):''}</span></li>`:''}
+    ${s.rt?`<li><span>De lamp<br><span class="small">denksnelheid · reactietijd</span></span><span class="val">${s.rt?s.rt+' ms':'–'}</span><span class="cmp">${cmpLine(s.rt||null,ps?.rt||null,true,'ms',label||'vorige keer')}</span></li>`:''}
+    ${s.ordN?`<li><span>Getallen op volgorde<br><span class="small">aandacht · ${s.ordN} getallen, ${s.ordE} ${s.ordE===1?'misser':'missers'}</span></span><span class="val">${s.ordT!=null?nl(s.ordT):'–'} s</span><span class="cmp">${ps&&ps.ordN&&ps.ordN!==s.ordN?`<span class="muted">Andere moeilijkheid dan ${label}: ${nl(perTile(s))} s per getal, toen ${nl(perTile(ps))} s.</span>`:cmpLine(s.ordT,ps?.ordT,true,'s',label||'vorige keer')}</span></li>`:''}
+    ${s.spanN?`<li><span>Onthoud de rij<br><span class="small">werkgeheugen · ${s.spanOK} van ${s.spanN} rijen juist</span></span><span class="val">${s.spanMax?`${s.spanMax} ${s.spanMax===1?'vakje':'vakjes'}`:'–'}</span><span class="cmp">${s.spanMax?cmpLine(s.spanMax,ps&&ps.spanN?ps.spanMax:null,false,'vak',label||'vorige keer'):'<span class="muted">Deze keer lukte geen rij helemaal. Volgende keer begint de rij korter.</span>'}</span></li>`:''}
+    ${s.memN||(s.games?s.games.includes('wie'):!S.rid)?`<li><span>Wie is het?<br><span class="small">${s.memN?`geheugen · ${s.memO} keuzes`:'overgeslagen'}</span></span><span class="val">${s.memN?`${s.mem} van ${s.memN}`:'–'}</span><span class="cmp">${s.memN?(s.mem===s.memN?'<span class="up">Allemaal meteen juist!</span>':'<span class="muted">Meteen juist, zonder tip. De rest lukte met een tip.</span>'):''}</span></li>`:''}
    </ul></div>
   ${S.msg&&S.msg.text?`<div class="note"><b>Bericht van ${esc(S.msg.from||'je familie')}</b><p style="margin:6px 0 0;font-size:1.15rem">${esc(S.msg.text)}</p></div>`:''}
-  <p class="small" style="margin-top:14px">Volgende keer past de app zich aan: <b>${L.ordN} getallen</b> en <b>${L.memO} keuzes</b> bij Wie is het?</p>
-  <div class="row"><button class="big" data-go="week">Bekijk mijn week</button><button class="big sec" data-go="${AFD()?'pick':'home'}">Klaar voor vandaag</button></div>`;
+  ${(()=>{const g=s.games||['volgorde','wie'],a=[];if(g.includes('volgorde'))a.push(`<b>${L.ordN} getallen</b>`);if(g.includes('rij'))a.push(`een rij van <b>${L.span} vakjes</b>`);if(g.includes('wie'))a.push(`<b>${L.memO} keuzes</b> bij Wie is het?`);
+    return a.length?`<p class="small" style="margin-top:14px">Volgende keer past de app zich aan: ${a.length>1?a.slice(0,-1).join(', ')+' en '+a[a.length-1]:a[0]}.</p>`:''})()}
+  <div class="row"><button class="big" data-go="week">Bekijk mijn vooruitgang</button><button class="big sec" data-go="${SHARED()?'pick':'home'}">Klaar voor vandaag</button></div>`;
   V.scrollTop=0;say(`Je dagscore is ${s.score}. ${verdict} ${S.msg?.text?'Er is een bericht van '+(S.msg.from||'je familie')+'. '+S.msg.text:''}`);
 }
 
 /* ---------- week ---------- */
-function stats(list){return{n:list.length,score:avg(list.map(x=>x.score)),rt:avg(list.filter(x=>x.rt).map(x=>x.rt)),per:avg(list.filter(x=>x.ordN).map(x=>x.ordT/x.ordN)),mem:avg(list.filter(x=>x.memN).map(x=>x.mem/x.memN*100))}}
+function stats(list){return{n:list.length,score:avg(list.map(x=>x.score)),rt:avg(list.filter(x=>x.rt).map(x=>x.rt)),per:avg(list.filter(x=>x.ordN).map(x=>x.ordT/x.ordN)),mem:avg(list.filter(x=>x.memN).map(x=>x.mem/x.memN*100)),span:avg(list.filter(x=>x.spanN).map(x=>x.spanMax))}}
+/* ---------- vooruitgang ----------
+   Bovenaan het doel, dan per meting die voor dat doel telt een lijn van de laatste
+   20 rondes tegen de eigen basislijn (ronde 4 tot 13, band = gemiddelde ± 1 SD).
+   De lijn staat altijd zo dat hoger beter is; bij tijden is de as dus omgekeerd. */
+function chartCard(m){
+  const ks=keys(),allv=ks.map(k=>m.get(S.sessions[k]));
+  const pts=ks.map((k,i)=>({k,v:allv[i]})).filter(p=>p.v!=null).slice(-20);
+  const head=`<h4>${m.label}</h4><p class="sub">${m.hi?'Hoger is beter':'Lager is beter · in de lijn staat beter hoger'}</p>`;
+  if(pts.length<2)return `<div class="mcard">${head}<p class="now">${pts.length?'Eén ronde gespeeld. Na de volgende verschijnt hier een lijn.':'Nog geen rondes met dit spel.'}</p></div>`;
+  const b=allv.slice(3,13).filter(v=>v!=null),hasB=b.length>=4,bm=hasB?avg(b):null,bs=hasB?Math.max(sd(b)||0,Math.abs(bm)*.03):0;
+  const vals=pts.map(p=>p.v).concat(hasB?[bm-bs,bm+bs]:[]);let lo=Math.min(...vals),hi=Math.max(...vals);if(hi-lo<1e-6){lo-=1;hi+=1}
+  const W=320,H=120,L=6,Rr=58,T=12,B=22,pw=W-L-Rr,ph=H-T-B;
+  const y=v=>{const f=(v-lo)/(hi-lo);return T+(m.hi?1-f:f)*ph};const x=i=>L+(pts.length===1?pw/2:i/(pts.length-1)*pw);
+  const f=v=>nl(v,m.dg)+m.unit,fi=v=>(Number.isInteger(v)?String(v):nl(v,m.dg))+m.unit;const last=pts[pts.length-1];
+  const d=pts.map((p,i)=>`${i?'L':'M'}${x(i).toFixed(1)} ${y(p.v).toFixed(1)}`).join(' ');
+  const fd=k=>{const t=fromKey(k);return `${t.getDate()} ${MO[t.getMonth()].slice(0,3)}`};
+  const band=hasB?`<rect class="band" x="${L}" width="${pw}" y="${Math.min(y(bm-bs),y(bm+bs)).toFixed(1)}" height="${Math.abs(y(bm-bs)-y(bm+bs)).toFixed(1)}" rx="4"/><line class="bl" x1="${L}" x2="${L+pw}" y1="${y(bm).toFixed(1)}" y2="${y(bm).toFixed(1)}"/>`:'';
+  const r7=avg(allv.filter(v=>v!=null).slice(-7));
+  let verdict='';if(hasB){const z=(r7-bm)/bs,better=m.hi?z>0:z<0;verdict=Math.abs(z)<1?'Ongeveer zoals bij je begin.':better?'<span class="up">Beter dan bij je begin.</span>':'Minder goed dan bij je begin.'}
+  const aria=`${m.label}: laatste ronde ${fi(last.v)}${hasB?`, begin gemiddeld ${f(bm)}`:''}.`;
+  return `<div class="mcard">${head}
+  <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria}">${band}
+   <path class="ln" d="${d}"/>${pts.map((p,i)=>`<circle class="${i===pts.length-1?'last':'pt'}" cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${i===pts.length-1?6:4}"><title>${fd(p.k)}: ${fi(p.v)}</title></circle>`).join('')}
+   <text class="lv" x="${(x(pts.length-1)+10).toFixed(1)}" y="${(y(last.v)+5).toFixed(1)}">${fi(last.v).replace(m.unit,'')}</text>
+   <text x="${L}" y="${H-4}">${fd(pts[0].k)}</text><text x="${L+pw}" y="${H-4}" text-anchor="end">${fd(last.k)}</text></svg>
+  <p class="now">${hasB?`Begin <b>${f(bm)}</b> · laatste 7 rondes <b>${f(r7)}</b>. ${verdict}`:`Laatste ronde <b>${fi(last.v)}</b>. De groene band (je begin) verschijnt na 13 rondes.`}</p></div>`;
+}
 function week(){
+  const all=keys().length,k=goalKey(),G=GOALS[k];
+  const focus=['score',...(G?G.focus:['rt','per','mem'])];
+  const goalHTML=G?`<article class="wcard" style="margin-top:8px"><div class="hero"><div class="ill" aria-hidden="true">${GIC[k]}</div><div><span class="dom">${OWN()?'Programma van je arts':'Je doel'}</span><h3>${G.t}</h3></div></div>
+     <p style="margin:6px 0 0">${G.why}</p>${trainList()}
+     <button class="linkbtn" id="gwhy">Wat onderzoek zegt over dit doel</button>${AFD()?'':'<button class="big sec" id="gch">Ander doel kiezen</button>'}</article>`
+    :AFD()?'':`<div class="card" style="margin-top:8px"><h3 style="margin-top:0">Waarvoor train je?</h3><p>Kies een doel. Memor kiest dan de spelletjes en metingen die voor jou het meest zeggen.</p><button class="big" id="gch">Kies je doel</button></div>`;
+  const base=all<15?`<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Je eigen begin</h3>
+     <p style="margin:0">Memor vergelijkt je alleen met jezelf. De eerste 3 rondes zijn oefening, ronde 4 tot 13 vormen je begin. Na 15 rondes zie je of je vooruitgaat.</p>
+     <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="${all}" aria-label="Rondes gespeeld"><i style="width:${all/15*100}%"></i></div>
+     <p class="small" style="margin:6px 0 0"><b>${all} van 15</b> rondes · nog ${15-all}</p></div>`
+    :`<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Ten opzichte van je begin</h3>${trendHTML()}</div>`;
+  V.innerHTML=`<h2>Je vooruitgang</h2>${goalHTML}${base}
+  <h3 style="margin-top:24px">Per meting</h3>${focus.map(id=>chartCard(METRICS.find(m=>m.id===id))).join('')}
+  <h3 style="margin-top:24px">Deze week</h3><div id="wk"></div>`;
+  if($('#gch'))$('#gch').onclick=()=>{onbStep='goal';go('start')};
+  if($('#gwhy'))$('#gwhy').onclick=()=>{go('why');later(()=>{const e=document.getElementById('g-'+k);if(e)e.scrollIntoView({block:'start'})},60)};
+  weekBars($('#wk'));
+  say(`Je vooruitgang. ${G?'Je doel: '+G.t+'.':''}`);
+}
+function weekBars(el){
   const now=new Date(),tk=todayKey();
   const cur=stats(inRange(tk,7)),prv=stats(inRange(dk(addDays(now,-7)),7));
   const rows=[];for(let i=6;i>=0;i--){const d=addDays(now,-i),k=dk(d),s=S.sessions[k];
@@ -593,7 +1003,7 @@ function week(){
   const head=cur.n===0?'Deze week nog niet gespeeld':diff==null?`${cur.n} van 7 dagen gespeeld`:diff>=3?'Je bent deze week scherper dan vorige week':diff<=-3?'Deze week iets minder vlot dan vorige week':'Deze week even sterk als vorige week';
   const flag=cur.n>=4&&prv.n>=4&&diff!=null&&diff<=-12;
   const f=(v,dg=0)=>v==null?'–':nl(v,dg);
-  V.innerHTML=`<h2>${head}</h2>
+  el.innerHTML=`<p style="font-weight:700;margin:0 0 6px">${head}</p>
   <div class="card"><ul class="bars">${rows.join('')}</ul>
    <div class="kv">
     <div><span class="small">Gespeeld</span><b>${cur.n} / 7</b></div>
@@ -601,11 +1011,11 @@ function week(){
     <div><span class="small">Reactietijd</span><b>${f(cur.rt)} ms</b><span class="small">vorige week ${f(prv.rt)}</span></div>
     <div><span class="small">Per getal</span><b>${f(cur.per,1)} s</b><span class="small">vorige week ${f(prv.per,1)}</span></div>
     <div><span class="small">Wie is het?</span><b>${f(cur.mem)}%</b><span class="small">vorige week ${f(prv.mem)}%</span></div>
+    ${cur.span!=null||prv.span!=null?`<div><span class="small">Langste rij</span><b>${f(cur.span,1)}</b><span class="small">vorige week ${f(prv.span,1)}</span></div>`:''}
    </div></div>
   ${flag?'<div class="note"><b>Opvallend lager dan vorige week.</b><p style="margin:6px 0 0">Dat kan veel oorzaken hebben. Bespreek het gerust met de zorgverlener of huisarts.</p></div>':''}
-  <p class="small" style="margin-top:14px">De dagscore (0 tot 100) combineert reactietijd, tijd per getal en juiste antwoorden. Het is een spel, geen medische meting.</p>
-  <div class="row"><button class="big sec" data-go="fam">Weekverslag voor de zorg</button></div>`;
-  say(head);
+  <p class="small" style="margin-top:14px">De dagscore (0 tot 100) combineert reactietijd, tijd per getal, de langste rij en juiste antwoorden. Het is een spel, geen medische meting.</p>
+  <div class="row"><button class="big sec" data-go="fam">${OWN()?'Notitie voor je arts':'Weekverslag voor de zorg'}</button></div>`;
 }
 
 /* ---------- verloop t.o.v. het eigen begin ----------
@@ -617,7 +1027,8 @@ const METRICS=[
   {id:'rt',label:'Reactietijd',get:s=>s.rt||null,hi:false,unit:' ms',dg:0},
   {id:'cv',label:'Wisselvalligheid van de reactie',get:s=>s.rtCV!=null?s.rtCV*100:null,hi:false,unit:' %',dg:0},
   {id:'per',label:'Tijd per getal',get:s=>s.ordN?s.ordT/s.ordN:null,hi:false,unit:' s',dg:1},
-  {id:'mem',label:'Wie is het? meteen juist',get:s=>s.memN?(s.memFirst??s.mem)/s.memN*100:null,hi:true,unit:' %',dg:0}];
+  {id:'mem',label:'Wie is het? meteen juist',get:s=>s.memN?(s.memFirst??s.mem)/s.memN*100:null,hi:true,unit:' %',dg:0},
+  {id:'span',label:'Langste rij onthouden',get:s=>s.spanN?s.spanMax:null,hi:true,unit:' vakjes',dg:1}];
 function trend(){
   const all=keys().map(k=>S.sessions[k]);
   const need=15;if(all.length<need)return{ready:false,left:need-all.length,n:all.length};
@@ -644,10 +1055,10 @@ function trendHTML(){
   return `<ul class="trend">${rows}</ul><p class="small" style="margin-top:10px">Gespeeld in de laatste 14 dagen: <b>${t.played} van 14</b>. Minder gaan spelen kan ook iets zeggen.</p>${tod}${flag}`;
 }
 function csv(){
-  const head='datum,uur,dagscore,reactie_mediaan_ms,reactie_sd_ms,reactie_cv,reacties_ms,getallen,getallen_s,getallen_missers,wie_meteen_juist,wie_vragen,wie_keuzes,tips,wie_s_per_vraag,duur_s,notities';
+  const head='datum,uur,dagscore,reactie_mediaan_ms,reactie_sd_ms,reactie_cv,reacties_ms,getallen,getallen_s,getallen_missers,wie_meteen_juist,wie_vragen,wie_keuzes,tips,wie_s_per_vraag,rij_langste,rij_juist,rij_aantal,doel,duur_s,notities';
   const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
   return [head,...keys().map(k=>{const s=S.sessions[k],n=S.notes[k];
-    return [k,s.hour??'',s.score,s.rt||'',s.rtSD??'',s.rtCV??'',q((s.rts||[]).join(' ')),s.ordN??'',s.ordT??'',s.ordE??'',s.memFirst??s.mem??'',s.memN??'',s.memO??'',s.hints??'',s.memRT??'',s.dur??'',q(n?[...(n.tags||[]),n.text].filter(Boolean).join(' | '):'')].join(',')})].join('\n');
+    return [k,s.hour??'',s.score,s.rt||'',s.rtSD??'',s.rtCV??'',q((s.rts||[]).join(' ')),s.ordN??'',s.ordT??'',s.ordE??'',s.memFirst??s.mem??'',s.memN??'',s.memO??'',s.hints??'',s.memRT??'',s.spanMax??'',s.spanOK??'',s.spanN??'',s.goal??'',s.dur??'',q(n?[...(n.tags||[]),n.text].filter(Boolean).join(' | '):'')].join(',')})].join('\n');
 }
 
 /* ---------- family & care ---------- */
@@ -661,7 +1072,7 @@ Dagscore: ${f(cur.score)} (vorige week ${f(prv.score)})
 Reactietijd: ${f(cur.rt)} ms (vorige week ${f(prv.rt)} ms)
 Volgorde: ${f(cur.per,1)} s per getal (vorige week ${f(prv.per,1)} s)
 Wie is het?: ${f(cur.mem)}% meteen juist (vorige week ${f(prv.mem)}%)
-Wisselvalligheid reactie: ${f(avg(inRange(tk,7).filter(x=>x.rtCV!=null).map(x=>x.rtCV*100)))}% (vorige week ${f(avg(inRange(dk(addDays(now,-7)),7).filter(x=>x.rtCV!=null).map(x=>x.rtCV*100)))}%)
+${cur.span!=null?`Langste rij: ${f(cur.span,1)} vakjes (vorige week ${f(prv.span,1)})\n`:''}${goalKey()?`Doel: ${GOALS[goalKey()].t}\n`:''}Wisselvalligheid reactie: ${f(avg(inRange(tk,7).filter(x=>x.rtCV!=null).map(x=>x.rtCV*100)))}% (vorige week ${f(avg(inRange(dk(addDays(now,-7)),7).filter(x=>x.rtCV!=null).map(x=>x.rtCV*100)))}%)
 ${(()=>{const t=trend();return t.ready?(t.flags.length?'Aanhoudend lager dan het eigen begin: '+t.flags.map(r=>r.label.toLowerCase()).join(', '):'Ten opzichte van het eigen begin: geen aanhoudende daling'):'Eigen basislijn: nog te weinig rondes'})()}
 Zorgnotities: ${(()=>{const o=[];for(let i=6;i>=0;i--){const k=dk(addDays(now,-i)),n=S.notes[k];if(n&&(n.tags?.length||n.text))o.push(`${WDS[addDays(now,-i).getDay()]} ${[...(n.tags||[]),n.text].filter(Boolean).join(', ')}`)}return o.join('; ')||'geen'})()}
 Spelresultaten, geen medische meting of diagnose.`;
@@ -669,22 +1080,24 @@ Spelresultaten, geen medische meting of diagnose.`;
 function famAfd(){
   const A=AFD();
   if(!S.rid){
-    V.innerHTML=`<h2>Instellingen van de tablet</h2>
-    <div class="card"><h3 style="margin-top:0">Gekoppeld</h3><p>Deze tablet hoort bij <b>${esc(A.home||'')}</b> als <b>${esc(A.tablet||'')}</b>.</p>
-     <p class="small">Bewoners, vragen, herinneringen en berichten beheert het team in het dashboard op javacsoftware.be/memor/beheer.</p>
+    const own=!!A.resident;
+    V.innerHTML=`<h2>${own?'Koppeling met je arts':'Instellingen van de tablet'}</h2>
+    <div class="card"><h3 style="margin-top:0">Gekoppeld</h3><p>${own?`Deze gsm hoort bij <b>${esc(A.home||'')}</b>. Je arts of therapeut ziet je rondes en notities en stelt je programma samen.`:`Deze tablet hoort bij <b>${esc(A.home||'')}</b> als <b>${esc(A.tablet||'')}</b>.`}</p>
+     <p class="small">${own?'Je programma, vragen en berichten komen uit het dashboard van je arts of therapeut.':'Bewoners, vragen, herinneringen en berichten beheert het team in het dashboard op javacsoftware.be/memor/beheer.'}</p>
      ${(A.queue||[]).length?`<p><b>${A.queue.length} ${A.queue.length===1?'ronde wacht':'rondes wachten'} op verbinding.</b></p>`:''}
-     <div class="row"><button class="big sec" id="fsync">Nu bijwerken</button><button class="big sec" id="fpick">Naar de bewoners</button><button class="big sec danger" id="funpair">Tablet ontkoppelen</button></div><div id="confirm"></div></div>
-    <p class="small" style="margin-top:14px">Rondes, antwoorden en notities gaan naar de server van het rusthuis (EU, Parijs). Memor is geen medisch hulpmiddel en stelt geen diagnose.</p>`;
+     <div class="row"><button class="big sec" id="fsync">Nu bijwerken</button><button class="big sec" id="fpick">${own?'Terug':'Naar de bewoners'}</button><button class="big sec" data-go="why">Waarom Memor zo werkt</button><button class="big sec danger" id="funpair">${own?'Gsm ontkoppelen':'Tablet ontkoppelen'}</button></div><div id="confirm"></div></div>
+    <p class="small" style="margin-top:14px">Rondes, antwoorden en notities gaan naar de server van ${own?'je arts of therapeut':'het rusthuis'} (EU, Parijs). Memor is geen medisch hulpmiddel en stelt geen diagnose.</p>`;
     $('#fsync').onclick=async()=>{$('#fsync').textContent='Bijwerken…';await sync();famAfd()};
-    $('#fpick').onclick=()=>go('pick');
-    $('#funpair').onclick=()=>{$('#confirm').innerHTML=`<div class="note"><b>Tablet ontkoppelen?</b><p style="margin:6px 0 12px">${(A.queue||[]).length?`<b>${A.queue.length} rondes zijn nog niet verstuurd en gaan verloren.</b> `:''}De resultaten op de server blijven bewaard. Daarna werkt Memor weer als gewone app.</p><div class="row"><button class="big danger sec" id="yes">Ja, ontkoppelen</button><button class="big sec" id="no">Nee</button></div></div>`;
+    $('#fpick').onclick=()=>go(own?'home':'pick');
+    $('#funpair').onclick=()=>{$('#confirm').innerHTML=`<div class="note"><b>${own?'Gsm':'Tablet'} ontkoppelen?</b><p style="margin:6px 0 12px">${(A.queue||[]).length?`<b>${A.queue.length} rondes zijn nog niet verstuurd en gaan verloren.</b> `:''}De resultaten op de server blijven bewaard. Daarna werkt Memor weer als gewone app.</p><div class="row"><button class="big danger sec" id="yes">Ja, ontkoppelen</button><button class="big sec" id="no">Nee</button></div></div>`;
       $('#no').onclick=()=>{$('#confirm').innerHTML=''};
-      $('#yes').onclick=()=>{delete ROOT.afd;S=ROOT;save();APP.classList.remove('picking');document.documentElement.classList.toggle('big',!!S.big);paintVoice();go('home')};$('#yes').scrollIntoView({block:'center'})};
+      $('#yes').onclick=()=>{delete ROOT.afd;S=ROOT;save();APP.classList.remove('picking');document.documentElement.classList.toggle('big',!!S.big);paintVoice();go(ROOT.goal?'home':(onbStep='goal','start'))};$('#yes').scrollIntoView({block:'center'})};
     return;
   }
-  V.innerHTML=`<h2>Zorg · ${esc(S.name)}</h2>
-  <div class="card"><h3 style="margin-top:0">Zorgnotitie van vandaag</h3>
-   <p class="small">Helpt om een mindere dag te begrijpen. Gaat naar het dashboard van het team.</p>
+  const own=!!A.resident;
+  V.innerHTML=`<h2>${own?'Mijn arts':'Zorg · '+esc(S.name)}</h2>
+  <div class="card"><h3 style="margin-top:0">${own?'Hoe was je dag?':'Zorgnotitie van vandaag'}</h3>
+   <p class="small">${own?'Helpt om een mindere ronde te begrijpen. Je arts of therapeut ziet het.':'Helpt om een mindere dag te begrijpen. Gaat naar het dashboard van het team.'}</p>
    <div class="chips" id="tags"></div>
    <label for="ntext">Notitie</label><input id="ntext" maxlength="120" placeholder="Bijvoorbeeld: koorts, andere kamer">
    <div class="row"><button class="big sec" id="nsend">Notitie bewaren</button></div><p class="small" id="nmsg" aria-live="polite"></p></div>
@@ -693,7 +1106,7 @@ function famAfd(){
   <div class="card" style="margin-top:16px"><h3 style="margin-top:0">Op deze tablet</h3>
    <div class="switch"><span>Grotere letters</span><button id="tbig" aria-pressed="${!!S.big}">${S.big?'Aan':'Uit'}</button></div>
    <div class="switch"><span>Voorlezen</span><button id="tvoice" aria-pressed="${!!S.voice}">${S.voice?'Aan':'Uit'}</button></div>
-   <div class="row"><button class="big sec" id="fpick">Iemand anders speelt</button><button class="big sec" id="ftab">Instellingen van de tablet</button></div></div>
+   <div class="row">${own?'':'<button class="big sec" id="fpick">Iemand anders speelt</button>'}<button class="big sec" id="ftab">${own?'Koppeling':'Instellingen van de tablet'}</button><button class="big sec" data-go="why">Waarom Memor zo werkt</button></div></div>
   <p class="small" style="margin-top:14px">Memor is een spel om scherp te blijven en contact te houden. Het is geen medisch hulpmiddel en stelt geen diagnose.</p>`;
   $('#trend').innerHTML=trendHTML();
   const tags=new Set();
@@ -702,10 +1115,10 @@ function famAfd(){
   $('#nsend').onclick=()=>{const body=$('#ntext').value.trim();if(!tags.size&&!body){$('#nmsg').textContent='Kies een label of schrijf iets.';return}
     const tk=todayKey(),n=S.notes[tk]||(S.notes[tk]={tags:[],text:''});n.tags=[...new Set([...n.tags,...tags])];n.text=[n.text,body].filter(Boolean).join(' · ');
     A.queue=A.queue||[];A.queue.push({type:'note',rid:S.rid,day:tk,tags:[...tags],body});save();sync();
-    tags.clear();paint();$('#ntext').value='';$('#nmsg').textContent='Bewaard. Het team ziet het in het dashboard.'};
+    tags.clear();paint();$('#ntext').value='';$('#nmsg').textContent=own?'Bewaard. Je arts of therapeut ziet het.':'Bewaard. Het team ziet het in het dashboard.'};
   $('#tbig').onclick=e=>{S.big=!S.big;save();document.documentElement.classList.toggle('big',S.big);e.target.setAttribute('aria-pressed',S.big);e.target.textContent=S.big?'Aan':'Uit'};
   $('#tvoice').onclick=e=>{$('#voice').click();e.target.setAttribute('aria-pressed',S.voice);e.target.textContent=S.voice?'Aan':'Uit'};
-  $('#fpick').onclick=()=>go('pick');
+  if($('#fpick'))$('#fpick').onclick=()=>go('pick');
   $('#ftab').onclick=()=>{S=ROOT;famAfd()};
 }
 function fam(){
@@ -748,11 +1161,15 @@ function fam(){
    <div class="switch" style="margin-top:14px"><span>Grotere letters</span><button id="tbig" aria-pressed="${!!S.big}">${S.big?'Aan':'Uit'}</button></div>
    <div class="switch"><span>Voorlezen</span><button id="tvoice" aria-pressed="${!!S.voice}">${S.voice?'Aan':'Uit'}</button></div></div>
 
-  <div class="card" style="margin-top:16px"><h3 style="margin-top:0">Afdelingstablet koppelen</h3>
-   <p class="small">Voor een rusthuis: met een code uit het dashboard speelt iedere bewoner op deze tablet, en ziet het team het verloop. De gegevens op dit toestel blijven staan.</p>
+  <div class="card" style="margin-top:16px"><h3 style="margin-top:0">Koppelen met een code</h3>
+   <p class="small">Van je arts, therapeut of rusthuis. Met een code voor jou volgt je arts je rondes en stelt die je programma samen. Met een code voor een afdelingstablet spelen meerdere bewoners op dit toestel. Wat al op dit toestel staat, blijft hier.</p>
    <label for="pcode">Koppelcode</label><input id="pcode" maxlength="9" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" inputmode="text" enterkeyhint="go" placeholder="ABCD 2345">
    <p class="msg" id="perr" style="min-height:0;font-size:1rem;color:var(--red)"></p>
    <button class="big sec" id="pgo">Koppelen</button></div>
+
+  <div class="card" style="margin-top:16px"><h3 style="margin-top:0">Waarom Memor zo werkt</h3>
+   <p class="small">Wat elk spel traint, waarom het zo ontworpen is, en de studies erachter.</p>
+   <button class="big sec" data-go="why">Bekijk de onderbouwing</button></div>
 
   <div class="card" style="margin-top:16px"><h3 style="margin-top:0">Privacy</h3>
    <p>Alles blijft op dit toestel. Geen account, geen server, geen reclame en geen tracking. Er worden geen namen, foto's of resultaten verstuurd.</p>
@@ -779,10 +1196,7 @@ function fam(){
     if(!n||!r){$('#cerr').textContent='Vul minstens een naam en wie het is in.';return}
     S.cards.push({id:uid(),name:n,rel:r,hint:h,...(photo?{photo}:{})});photo=null;save();['#cname','#crel','#chint','#cphoto'].forEach(s=>$(s).value='');$('#cerr').textContent='';paintCards()};
   $('#msave').onclick=()=>{S.msg={text:$('#mtext').value.trim(),from:$('#mfrom').value.trim()};save();$('#msave').textContent='Bewaard ✓';later(()=>{$('#msave').textContent='Bericht bewaren'},1800)};
-  $('#pgo').onclick=async()=>{const code=$('#pcode').value.replace(/\s/g,'').toUpperCase();if(code.length!==8){$('#perr').textContent='De code heeft 8 tekens.';return}
-    $('#pgo').textContent='Koppelen…';$('#pgo').disabled=true;
-    try{const j=await srv('pair_tablet',{p_code:code});ROOT.afd={token:j.token,home:j.home,tablet:j.tablet,residents:[],questions:[],queue:[],players:{}};save();await sync();go('pick')}
-    catch(e){$('#perr').textContent=e.message==='gone'?'Deze code klopt niet of is verlopen.':e.message;$('#pgo').textContent='Koppelen';$('#pgo').disabled=false}};
+  bindPair();
   $('#pname').addEventListener('change',e=>{S.name=e.target.value.trim();save();$('#rep').textContent=report()});
   $('#tbig').onclick=e=>{S.big=!S.big;save();document.documentElement.classList.toggle('big',S.big);e.target.setAttribute('aria-pressed',S.big);e.target.textContent=S.big?'Aan':'Uit'};
   $('#tvoice').onclick=e=>{$('#voice').click();e.target.setAttribute('aria-pressed',S.voice);e.target.textContent=S.voice?'Aan':'Uit'};
@@ -792,12 +1206,14 @@ function fam(){
   if($('#wsample'))$('#wsample').onclick=()=>{for(const k in S.sessions)if(S.sessions[k].sample)delete S.sessions[k];S.cards=S.cards.filter(c=>!c.sample);for(const k in S.notes)if(S.notes[k].sample)delete S.notes[k];if(S.msg?.sample)S.msg={text:'',from:''};save();fam()};
   $('#wall').onclick=()=>{$('#confirm').innerHTML=`<div class="note"><b>Alles wissen?</b><p style="margin:6px 0 12px">Alle resultaten, herinneringen en berichten op dit toestel verdwijnen. Dit kan niet ongedaan worden.</p><div class="row"><button class="big danger sec" id="yes">Ja, alles wissen</button><button class="big sec" id="no">Nee, toch niet</button></div></div>`;
     $('#no').onclick=()=>{$('#confirm').innerHTML=''};
-    $('#yes').onclick=()=>{S={v:1,name:'',voice:false,big:false,sessions:{},cards:[],msg:{text:'',from:''},notes:{},cardStats:{}};save();document.documentElement.classList.remove('big');paintVoice();go('home')};
+    $('#yes').onclick=()=>{S=ROOT={v:1,name:'',voice:false,big:false,sessions:{},cards:[],msg:{text:'',from:''},notes:{},cardStats:{},goal:ROOT.goal,onb:ROOT.onb};save();document.documentElement.classList.remove('big');paintVoice();go('home')};
     $('#yes').scrollIntoView({block:'center'})};
 }
 
 paintVoice();
-if(AFD()){go('pick');sync().then(()=>{if(view==='pick')pick()})}else go('home');
+if(AFD()){go(OWN()?'home':'pick');sync().then(()=>{if(view==='pick')pick()})}else if(!ROOT.onb)go('start');else go('home');
+if(location.hash==='#waarom')go('why');
+addEventListener('hashchange',()=>{if(location.hash==='#waarom')go('why')});
 }
 </script>
 </body>

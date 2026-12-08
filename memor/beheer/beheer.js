@@ -91,14 +91,17 @@ const rpc = (fn, args = {}, schema = 'memor') => api(`rpc/${fn}`, { method: 'POS
 /* ── demo: ?demo laat het dashboard zien met verzonnen bewoners, zonder inlog.
    Alles blijft in het geheugen van dit tabblad; er gaat niets naar de server. */
 const DEMO = new URLSearchParams(location.search).has('demo');
+const DEMO_PR = new URLSearchParams(location.search).get('demo') === 'praktijk';
 const MEM = {};
 function demoData() {
   let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   const id = () => 'd' + Math.floor(rnd() * 1e12).toString(36);
-  const home = { id: 'h1', name: 'WZC De Linde (voorbeeld)' };
+  const home = DEMO_PR ? { id: 'h1', name: 'Geheugenpraktijk Dr. Peeters (voorbeeld)', kind: 'praktijk' } : { id: 'h1', name: 'WZC De Linde (voorbeeld)', kind: 'rusthuis' };
+  const goalOf = i => ['geheugen', 'beroerte', 'parkinson', 'scherp', 'geheugen', 'dementie', 'beroerte', 'parkinson', 'geheugen', 'scherp', 'dementie', 'beroerte', 'geheugen', 'parkinson'][i];
   const names = ['Maria', 'Jef', 'Rosa', 'Frans', 'Lisette', 'Gaston', 'Annie', 'Roger', 'Godelieve', 'Marcel', 'Jeanne', 'Albert', 'Simonne', 'Leon'];
   const katz = ['O', 'A', 'A', 'B', 'B', 'B', 'C', 'C', 'Cd', 'Cd', 'D', 'B', null, 'A'];
-  const residents = names.map((n, i) => ({ id: 'r' + i, home_id: 'h1', code: 'K' + (11 + i), label: n, unit: i < 7 ? 'Zonnebloem' : 'Klaproos', katz: katz[i], active: true, settings: {}, created_at: '' }));
+  const residents = names.map((n, i) => ({ id: 'r' + i, home_id: 'h1', code: DEMO_PR ? 'P' + (101 + i) : 'K' + (11 + i), label: n, unit: DEMO_PR ? null : i < 7 ? 'Zonnebloem' : 'Klaproos', katz: DEMO_PR ? null : katz[i], active: true,
+    settings: DEMO_PR ? goalSettings(goalOf(i)) : {}, created_at: '' }));
   const questions = [
     { id: 'q1', home_id: 'h1', resident_id: null, kind: 'dag', prompt: 'Hoe voelt u zich vandaag?', options: ['Goed', 'Gaat wel', 'Niet goed'], answer: null, alert: 2, active: true, position: 0 },
     { id: 'q2', home_id: 'h1', resident_id: null, kind: 'dag', prompt: 'Hebt u goed geslapen?', options: ['Ja', 'Een beetje', 'Nee'], answer: null, alert: 2, active: true, position: 1 },
@@ -121,34 +124,36 @@ function demoData() {
       const rts = [...Array(5)].map(() => rt + Math.round((rnd() - .5) * (120 + late * 600)));
       const cv = +(sd(rts) / avg(rts)).toFixed(3);
       const sc = Math.round(Math.max(0, Math.min(100, avg([Math.max(0, Math.min(100, 100 - (rt - 280) / 6.5)), Math.max(0, Math.min(100, 100 - (ordT / ordN - .9) * 30)), memF / memN * 100]))));
+      const spanMax = Math.max(0, Math.round(3 + ability * 2.4 + p * .6 - late * 8 + (rnd() - .5) * 1.4));
       const day = dk(addDays(new Date(), -d));
       const a1 = mood && d < 10 ? (rnd() < .6 ? 2 : 1) : (rnd() < .7 ? 0 : rnd() < .8 ? 1 : 2);
       const ok = rnd() < (ability - late * 2.5);
       sessions.push({ id: id(), home_id: 'h1', resident_id: r.id, day, played_at: day + 'T09:' + pad(Math.floor(rnd() * 59)) + ':00Z', score: sc,
-        data: { rt, rtCV: cv, rts, ordT, ordN, ordE: Math.round(rnd() * 2), memFirst: memF, mem: memF, memN, hour: 9, answers: [{ q: 'q1', a: a1, p: 'Hoe voelt u zich vandaag?', t: questions[0].options[a1] }], orN: 1, orOK: ok ? 1 : 0 } });
+        data: { rt, rtCV: cv, rts, ordT, ordN, ordE: Math.round(rnd() * 2), memFirst: memF, mem: memF, memN, hour: 9, answers: [{ q: 'q1', a: a1, p: 'Hoe voelt u zich vandaag?', t: questions[0].options[a1] }], orN: 1, orOK: ok ? 1 : 0, ...(DEMO_PR ? { spanMax, spanOK: spanMax ? 1 + Math.round(rnd()) : 0, spanN: 2, goal: r.settings.goal } : {}) } });
     }
   });
   notes.push({ id: id(), home_id: 'h1', resident_id: 'r3', day: dk(addDays(new Date(), -5)), tags: ['Slecht geslapen'], body: '', author: 'u1', created_at: '' });
   notes.push({ id: id(), home_id: 'h1', resident_id: 'r8', day: dk(addDays(new Date(), -3)), tags: ['Nieuwe medicatie'], body: 'Start pijnstilling.', author: null, created_at: '' });
   const cards = [{ id: id(), home_id: 'h1', resident_id: 'r0', name: 'Lies', relation: 'Je kleindochter', hint: 'Ze rijdt elke zaterdag paard.', photo: null, created_at: '1' }, { id: id(), home_id: 'h1', resident_id: 'r0', name: 'Marc', relation: 'Je zoon', hint: 'Hij komt op zondag.', photo: null, created_at: '2' }];
-  Object.assign(MEM, { homes: [home], staff: [{ home_id: 'h1', user_id: 'u1', role: 'beheerder', homes: { name: home.name } }], residents, questions, sessions, notes, cards,
-    tablets: [{ id: 't1', home_id: 'h1', name: 'Tablet Zonnebloem', pair_code: null, pair_expires: null, last_seen: new Date(Date.now() - 36e5).toISOString(), created_at: '' }] });
+  Object.assign(MEM, { homes: [home], staff: [{ home_id: 'h1', user_id: 'u1', role: 'beheerder', homes: { name: home.name, kind: home.kind } }], residents, questions, sessions, notes, cards,
+    tablets: DEMO_PR ? residents.slice(0, 9).map((r, i) => ({ id: 't' + i, home_id: 'h1', resident_id: r.id, name: 'Gsm ' + r.label, pair_code: null, pair_expires: null, last_seen: new Date(Date.now() - (i + 1) * 5e6).toISOString(), created_at: '' }))
+      : [{ id: 't1', home_id: 'h1', resident_id: null, name: 'Tablet Zonnebloem', pair_code: null, pair_expires: null, last_seen: new Date(Date.now() - 36e5).toISOString(), created_at: '' }] });
 }
 function demoApi(path, { method = 'GET', body } = {}) {
   const [tp, qs] = path.split('?'); const params = new URLSearchParams(qs || '');
   if (tp.startsWith('rpc/')) {
     const fn = tp.slice(4);
     if (fn === 'team') return [{ user_id: 'u1', email: 'demo@voorbeeld.be', role: 'beheerder', name: null }, { user_id: 'u2', email: 'zorg@voorbeeld.be', role: 'zorg', name: null }];
-    if (fn === 'create_pair_code') { const c = 'DEMO' + Math.floor(1000 + Math.random() * 8999); MEM.tablets.push({ id: 't' + Date.now(), home_id: 'h1', name: body.p_name || 'Tablet', pair_code: c, pair_expires: new Date(Date.now() + 9e5).toISOString(), last_seen: null }); return c; }
+    if (fn === 'create_pair_code') { const c = 'DEMO' + Math.floor(1000 + Math.random() * 8999); MEM.tablets.push({ id: 't' + Date.now(), home_id: 'h1', resident_id: body.p_resident || null, name: body.p_name || 'Tablet', pair_code: c, pair_expires: new Date(Date.now() + 9e5).toISOString(), last_seen: null }); return c; }
     if (fn === 'add_staff') return false;
     throw new Error('In de demo kan dat niet.');
   }
   const rows = MEM[tp] || [];
   const filters = [...params].filter(([k]) => !['select', 'order'].includes(k));
-  const match = r => filters.every(([k, v]) => { const [op, ...rest] = v.split('.'); const val = rest.join('.'); return op === 'eq' ? String(r[k]) === val : op === 'gte' ? String(r[k]) >= val : true; });
+  const match = r => filters.every(([k, v]) => { const [op, ...rest] = v.split('.'); const val = rest.join('.'); return op === 'eq' ? String(r[k]) === val : op === 'gte' ? String(r[k]) >= val : op === 'is' ? r[k] == null : true; });
   if (method === 'GET') {
     let out = rows.filter(match);
-    if (tp === 'sessions' && (params.get('select') || '').includes('rt:data')) out = out.map(s => ({ resident_id: s.resident_id, day: s.day, played_at: s.played_at, score: s.score, rt: s.data.rt, cv: s.data.rtCV, ordT: s.data.ordT, ordN: s.data.ordN, memF: s.data.memFirst, mem: s.data.mem, memN: s.data.memN, ans: s.data.answers, orN: s.data.orN, orOK: s.data.orOK, hour: s.data.hour }));
+    if (tp === 'sessions' && (params.get('select') || '').includes('rt:data')) out = out.map(s => ({ resident_id: s.resident_id, day: s.day, played_at: s.played_at, score: s.score, rt: s.data.rt, cv: s.data.rtCV, ordT: s.data.ordT, ordN: s.data.ordN, memF: s.data.memFirst, mem: s.data.mem, memN: s.data.memN, ans: s.data.answers, orN: s.data.orN, orOK: s.data.orOK, hour: s.data.hour, span: s.data.spanMax, spanN: s.data.spanN }));
     if (tp === 'sessions') out.sort((a, b) => a.played_at < b.played_at ? -1 : 1);
     return JSON.parse(JSON.stringify(out));
   }
@@ -214,12 +219,36 @@ const GROUPS = [
    Daarnaast: deelname, de dagvraag (antwoord dat aandacht vraagt) en de
    oriëntatievragen. Het resultaat is een signaal om naar te kijken, geen
    diagnose. Basislijn uit de laatste 180 dagen. */
+/* ── doelen ──────────────────────────────────────────────────────────────
+   Dezelfde doelen als in de app (index.html, GOALS). In een praktijk kiest de
+   arts of therapeut per patiënt een doel; dat zet de spelletjes, de oriëntatie
+   en de lengte op de standaard waarvoor het meeste bewijs is. Daarna kan het
+   nog per spel worden aangepast. Bronnen nagekeken op 8 december 2026. */
+const GOALS = {
+  scherp: { t: 'Scherp blijven', who: 'gezonde ouderen', games: ['lamp', 'volgorde', 'rij'], orient: false, kort: false,
+    src: 'Edwards e.a., 2017 (ACTIVE): snelheidstraining, 29% minder dementie na 10 jaar. Ngandu e.a., 2015 (FINGER): combinatie van training, beweging, voeding en vaatrisico hield het denken beter op peil.' },
+  geheugen: { t: 'Mijn geheugen', who: 'geheugenklachten of MCI', games: ['rij', 'wie', 'volgorde', 'lamp'], orient: false, kort: false,
+    src: 'Hill e.a., 2017 (American Journal of Psychiatry): bij MCI g = 0,35 op het denken, werkgeheugen 0,74, verbaal geheugen 0,42, geen effect op denksnelheid.' },
+  dementie: { t: 'Dementie', who: 'milde tot matige dementie', games: ['wie', 'lamp'], orient: true, kort: true,
+    src: 'Woods e.a., 2023 (Cochrane): cognitieve stimulatie, kleine winst. Bahar-Fuchs e.a., 2019 (Cochrane): training klein tot matig effect tegenover niets, niet tegenover andere activiteiten. Clare e.a., 1999: foutloos gezicht-naam leren.' },
+  beroerte: { t: 'Na een beroerte', who: 'herstel na beroerte of hersenletsel', games: ['lamp', 'volgorde', 'rij'], orient: false, kort: false,
+    src: 'Loetscher e.a., 2019 (Cochrane): alleen verdeelde aandacht verbeterde op korte termijn, lage kwaliteit; effect op dagelijks leven niet aangetoond. Gebruik vooral als meting van het herstel.' },
+  parkinson: { t: 'Parkinson', who: 'ziekte van Parkinson', games: ['rij', 'volgorde', 'lamp'], orient: false, kort: false,
+    src: 'Leung e.a., 2015 (Neurology): 7 RCT’s, 272 patiënten, g = 0,23 globaal, werkgeheugen 0,74, denksnelheid 0,31, planning 0,30. Let op: de lamp meet ook motoriek.' },
+};
+const GAMES = [['lamp', 'De lamp', 'denksnelheid'], ['volgorde', 'Getallen op volgorde', 'aandacht'], ['rij', 'Onthoud de rij', 'werkgeheugen'], ['wie', 'Wie is het?', 'geheugen voor mensen']];
+function goalSettings(g, base = {}) {
+  const G = GOALS[g]; if (!G) return { ...base, goal: null };
+  return { ...base, goal: g, games: Object.fromEntries(GAMES.map(([k]) => [k, G.games.includes(k)])), orient: G.orient, length: G.kort ? 'kort' : 'normaal' };
+}
+const PR = () => H?.kind === 'praktijk';
 const METRICS = [
   { id: 'score', label: 'dagscore', get: s => s.score, hi: true },
   { id: 'rt', label: 'reactietijd', get: s => s.rt || null, hi: false },
   { id: 'cv', label: 'wisselvalligheid van de reactie', get: s => s.cv != null ? s.cv * 100 : null, hi: false },
   { id: 'per', label: 'tijd per getal', get: s => s.ordN ? s.ordT / s.ordN : null, hi: false },
   { id: 'mem', label: '"Wie is het?" meteen juist', get: s => s.memN ? (s.memF ?? s.mem) / s.memN * 100 : null, hi: true },
+  { id: 'span', label: 'langste rij onthouden', get: s => s.spanN ? s.span : null, hi: true },
 ];
 function analyse(r) {
   const list = D.byRes.get(r.id) || [];
@@ -274,7 +303,7 @@ const ROOT = $('#root');
 
 async function load() {
   const since = dk(addDays(new Date(), -180));
-  const sel = 'resident_id,day,played_at,score,rt:data->rt,cv:data->rtCV,ordT:data->ordT,ordN:data->ordN,memF:data->memFirst,mem:data->mem,memN:data->memN,ans:data->answers,orN:data->orN,orOK:data->orOK,hour:data->hour';
+  const sel = 'resident_id,day,played_at,score,rt:data->rt,cv:data->rtCV,ordT:data->ordT,ordN:data->ordN,memF:data->memFirst,mem:data->mem,memN:data->memN,ans:data->answers,orN:data->orN,orOK:data->orOK,hour:data->hour,span:data->spanMax,spanN:data->spanN';
   const [residents, sessions, notes, questions] = await Promise.all([
     api(`residents?home_id=eq.${H.id}&select=*&order=label`),
     all(`sessions?home_id=eq.${H.id}&day=gte.${since}&select=${sel}&order=played_at.asc`),
@@ -440,7 +469,7 @@ function lastWeeks(n) {
 
 /* ── shell ───────────────────────────────────────────────────────────────── */
 const MARK = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1l3.6 14.4L38 20l-14.4 3.6L20 39l-3.6-15.4L1 20l15.4-4.6z" class="f-ink"/><circle cx="20" cy="20" r="8" class="f-accent"/></svg>';
-const TABS = [['overzicht', 'Overzicht'], ['bewoners', 'Bewoners'], ['vragen', 'Vragen'], ['team', 'Tablets & team']];
+const TABS = [['overzicht', 'Overzicht'], ['bewoners', 'Bewoners'], ['vragen', 'Vragen'], ['team', 'Tablets & team'], ['methode', 'Methode']];
 function shell() {
   ROOT.innerHTML = `<header class="bar"><div class="wrap">
     <a class="mark" href="#overzicht">${MARK}Memor <span>Beheer</span></a>
@@ -452,6 +481,18 @@ function shell() {
   $('#out').onclick = async () => { if (DEMO) { location.search = ''; return; } try { await fetch(`${SB}/auth/v1/logout`, { method: 'POST', headers: { apikey: PK, Authorization: `Bearer ${sess.at}` } }); } catch (e) {} drop(); boot(); };
   $('#home')?.addEventListener('change', async e => { H = HOMES.find(h => h.id === e.target.value); localStorage.setItem(HKEY, H.id); await refresh(); });
 }
+/* In een praktijk heten bewoners patiënten en tablets gsm's. In plaats van elke
+   tekst twee keer te schrijven, vervangen we die woorden in de getoonde tekst
+   (alleen tekstknopen en placeholders, nooit ingevulde waarden). */
+const SWAP = [[/\bBewoners\b/g, 'Patiënten'], [/\bbewoners\b/g, 'patiënten'], [/\bBewoner\b/g, 'Patiënt'], [/\bbewoner\b/g, 'patiënt'], [/\bbewonerslijst\b/g, 'patiëntenlijst'],
+  [/\brusthuis\b/g, 'praktijk'], [/\bRusthuis\b/g, 'Praktijk'], [/\bhuis\b/g, 'praktijk'], [/\bHuis\b/g, 'Praktijk'], [/\bTablets\b/g, 'Gsm’s'], [/\btablets\b/g, 'gsm’s'], [/\bTablet\b/g, 'Gsm'], [/\btablet\b/g, 'gsm'],
+  [/\bKamer of code\b/g, 'Code'], [/\bKamer\b/g, 'Code'], [/\bkamernummer\b/g, 'code'], [/\bzorgpersoneel\b/gi, 'collega’s']];
+function wording(el) {
+  if (!PR() || !el) return;
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) { if (n.parentElement.closest('input,textarea,select option[value],.nowrap-data')) continue; let t = n.nodeValue; for (const [re, b] of SWAP) t = t.replace(re, b); if (t !== n.nodeValue) n.nodeValue = t; }
+  el.querySelectorAll('[placeholder]').forEach(i => { let t = i.placeholder; for (const [re, b] of SWAP) t = t.replace(re, b); i.placeholder = t.replace('Zonnebloem', 'Maandag').replace('K12', 'P101'); });
+}
 async function refresh() { $('#main').innerHTML = '<p class="soft">Gegevens laden…</p>'; await load(); shell(); route(); }
 function go(tab, res = null) { location.hash = res ? `${tab}/${res}` : tab; }
 addEventListener('hashchange', () => { if (D) route(); });
@@ -461,7 +502,8 @@ function route() {
   $$('[data-tab]').forEach(b => b.setAttribute('aria-current', b.dataset.tab === VIEW.tab ? 'page' : 'false'));
   hideTip();
   const main = $('#main');
-  ({ overzicht, bewoners, vragen, team })[VIEW.tab](main);
+  ({ overzicht, bewoners, vragen, team, methode })[VIEW.tab](main);
+  wording(main); wording($('header.bar')); wording($('.demo'));
   main.focus({ preventScroll: true });
 }
 function unitFilter() {
@@ -485,12 +527,13 @@ function overzicht(main) {
   const rounds7 = res.reduce((x, r) => x + an(r).last7, 0);
   const roundsPrev = res.reduce((x, r) => x + (D.byRes.get(r.id) || []).filter(s => { const a = daysAgo(s.day); return a >= 7 && a < 14; }).length, 0);
 
-  // Signaal per Katz-profiel
-  const kRows = [...KATZ, null].map(k => {
-    const rs = res.filter(r => (r.katz || null) === k);
+  // Signaal per Katz-profiel (rusthuis) of per doel (praktijk)
+  const gOf = r => GOALS[r.settings?.goal] ? r.settings.goal : null;
+  const kRows = (PR() ? [...Object.keys(GOALS), null] : [...KATZ, null]).map(k => {
+    const rs = res.filter(r => (PR() ? gOf(r) : (r.katz || null)) === k);
     const v = {}, names = {};
     LEVEL_ORDER.forEach(lv => { const who = rs.filter(r => an(r).level === lv); v[lv] = who.length; names[lv] = who.map(r => r.label); });
-    return { id: k || 'geen', label: k ? KATZ_INFO[k] : 'Geen profiel', v, names, n: rs.length };
+    return { id: k || 'geen', label: k ? (PR() ? GOALS[k].t : KATZ_INFO[k]) : (PR() ? 'Geen doel' : 'Geen profiel'), v, names, n: rs.length };
   }).filter(r => r.n);
   const segs = [
     { id: 'aandacht', label: 'Aandacht', cls: 'crit', ink: 'ink-w' },
@@ -502,8 +545,10 @@ function overzicht(main) {
 
   // Weekgemiddelde per zorgzwaarte
   const weeks = lastWeeks(12);
-  const gSeries = GROUPS.map(g => {
-    const rs = res.filter(r => g.has(r.katz));
+  const groups = PR() ? Object.keys(GOALS).map(k => ({ k, n: res.filter(r => gOf(r) === k).length })).filter(x => x.n).sort((a, b) => b.n - a.n).slice(0, 3)
+      .map((x, i) => ({ id: x.k, label: GOALS[x.k].t, cls: 's' + (i + 1), has: (_, r) => gOf(r) === x.k })) : GROUPS;
+  const gSeries = groups.map(g => {
+    const rs = res.filter(r => g.has(r.katz, r));
     return { label: g.label, cls: g.cls, n: rs.length, values: weeks.map(w => { const v = rs.flatMap(r => (D.byRes.get(r.id) || []).filter(s => s.day >= w.from && s.day <= w.to).map(s => s.score)); return v.length ? Math.round(avg(v)) : null; }) };
   }).filter(s => s.n && s.values.some(v => v != null));
 
@@ -524,17 +569,17 @@ function overzicht(main) {
     <div class="tile"><div class="k"><i class="chip-i">${LEVELS.opvolgen.icon}</i>Opvolgen</div><div class="v num">${count('opvolgen')}</div><div class="d">één signaal</div></div>
   </div>
   <div class="grid g2 mt16">
-    <section class="panel"><h3>Signaal per zorgprofiel</h3><p class="sub">Katz-profiel van de bewoner, en hoe het verloop ten opzichte van het eigen begin is.</p>
+    <section class="panel"><h3>${PR() ? 'Signaal per doel' : 'Signaal per zorgprofiel'}</h3><p class="sub">${PR() ? 'Het doel dat je per patiënt koos, en hoe het verloop ten opzichte van het eigen begin is.' : 'Katz-profiel van de bewoner, en hoe het verloop ten opzichte van het eigen begin is.'}</p>
       ${legend(segs.map(s => ({ label: s.label, icon: LEVELS[s.id].icon })))}
       ${stackBars(kRows, segs, { names })}
-      ${tableView(['Zorgprofiel', ...segs.map(s => s.label)], kRows.map(r => [r.label, ...segs.map(s => String(r.v[s.id] || 0))]))}
+      ${tableView([PR() ? 'Doel' : 'Zorgprofiel', ...segs.map(s => s.label)], kRows.map(r => [r.label, ...segs.map(s => String(r.v[s.id] || 0))]))}
     </section>
     <section class="panel"><h3>Wie vraagt aandacht</h3><p class="sub">Geen diagnose: een reden om even langs te gaan, de zorgnotities te bekijken of het met het team te bespreken.</p>
-      ${watch.length ? `<ul class="alerts">${watch.map(r => `<li><button data-res="${r.id}">${esc(r.label)}</button>${chip(an(r).level)}<span class="why">Kamer ${esc(r.code)}${r.katz ? ` · Katz ${esc(r.katz)}` : ''} — ${esc(an(r).reasons.join(' '))}</span></li>`).join('')}</ul>` : '<p class="empty">Niemand op dit moment.</p>'}
+      ${watch.length ? `<ul class="alerts">${watch.map(r => `<li><button data-res="${r.id}">${esc(r.label)}</button>${chip(an(r).level)}<span class="why">Kamer ${esc(r.code)}${PR() && gOf(r) ? ` · ${esc(GOALS[gOf(r)].t)}` : r.katz ? ` · Katz ${esc(r.katz)}` : ''} — ${esc(an(r).reasons.join(' '))}</span></li>`).join('')}</ul>` : '<p class="empty">Niemand op dit moment.</p>'}
     </section>
-    <section class="panel"><h3>Gemiddelde dagscore per week, per zorgzwaarte</h3><p class="sub">Laatste 12 weken. Elke groep is het gemiddelde van haar bewoners; vergelijk een groep met zichzelf, niet met de andere.</p>
+    <section class="panel"><h3>Gemiddelde dagscore per week, per ${PR() ? 'doel' : 'zorgzwaarte'}</h3><p class="sub">Laatste 12 weken${PR() ? ', de drie doelen met de meeste patiënten' : ''}. Elke groep is het gemiddelde van haar bewoners; vergelijk een groep met zichzelf, niet met de andere.</p>
       ${gSeries.length ? `${legend(gSeries.map(s => ({ label: `${s.label} · ${s.n}`, cls: s.cls, line: true })))}${lineChart(weeks.map(w => w.label), gSeries, { min: 0, max: 100 })}
-      ${tableView(['Week', ...gSeries.map(s => s.label)], weeks.map((w, i) => [w.label, ...gSeries.map(s => s.values[i] == null ? '–' : String(s.values[i]))]))}` : '<p class="empty">Nog geen bewoners met een Katz-profiel en rondes. Vul het profiel in bij Bewoners.</p>'}
+      ${tableView(['Week', ...gSeries.map(s => s.label)], weeks.map((w, i) => [w.label, ...gSeries.map(s => s.values[i] == null ? '–' : String(s.values[i]))]))}` : `<p class="empty">${PR() ? 'Nog geen patiënten met een doel en rondes. Kies het doel bij Patiënten.' : 'Nog geen bewoners met een Katz-profiel en rondes. Vul het profiel in bij Bewoners.'}</p>`}
     </section>
     <section class="panel"><h3>Dagvraag</h3><p class="sub">Hoe bewoners de dagvraag beantwoordden, per week.</p>
       ${dq.length ? `<div class="filters"><div><label for="dq">Vraag</label><select id="dq">${dq.map(q => `<option value="${q.id}">${esc(q.prompt)}${q.active ? '' : ' (uit)'}</option>`).join('')}</select></div></div><div id="dqc"></div>` : `<p class="empty">Nog geen dagvragen. ${isAdmin() ? 'Voeg ze toe bij Vragen.' : ''}</p>`}
@@ -552,6 +597,58 @@ function overzicht(main) {
   if (dq.length) { $('#dq').addEventListener('change', paintDQ); paintDQ(); }
 }
 
+/* ── Methode ──────────────────────────────────────────────────────────────
+   Hoe het dashboard een bewoner inschat, en waarop elke regel steunt. De uitleg
+   per spel en per ontwerpkeuze staat één keer, in de app zelf (../#waarom).
+   Bronnen nagekeken op 8 december 2026; de zin bij een bron zegt wat die studie
+   vond, niet meer. */
+const SRC = {
+  goldberg: ['Goldberg e.a., 2015', 'Alzheimer’s & Dementia: Diagnosis, Assessment & Disease Monitoring', 'Wie een test herhaalt, scoort de eerste keren beter door oefening alleen. Daarom tellen de eerste 3 rondes niet mee.'],
+  jt: ['Jacobson & Truax, 1991', 'Journal of Consulting and Clinical Psychology', 'Een verandering telt pas als ze groter is dan wat meetruis kan verklaren. Daarom een strenge drempel (1,5 standaardafwijking) op een gemiddelde over 7 rondes, niet op één dag.'],
+  bielak: ['Bielak e.a., 2010', 'Neuropsychology', 'Wisselvalligheid in reactietijd was een vroege aanwijzing voor cognitieve achteruitgang vijf jaar later. Daarom volgen we ook hoeveel de vijf reactietijden van een ronde onderling verschillen.'],
+  katz: ['Katz e.a., 1963', 'JAMA', 'De Katz-index meet zelfstandigheid in dagelijkse activiteiten. De Belgische zorgprofielen O tot D bouwen erop voort; we groeperen ze in licht, matig en zwaar.'],
+  woods: ['Woods e.a., 2023', 'Cochrane Database of Systematic Reviews', 'Cognitieve stimulatie, met oriëntatie als vast onderdeel, geeft bij milde tot matige dementie waarschijnlijk een kleine winst in denken en welzijn.'],
+  birch: ['Birch, 2012', 'Journal of the Optical Society of America A', 'Ongeveer 8% van de mannen van Europese afkomst ziet rood en groen moeilijk uit elkaar. Daarom staat bij elke status ook een teken en een woord.'],
+};
+const goalSrc = g => GOALS[g] ? `<b>${esc(GOALS[g].t)}</b><span class="soft small">voor ${esc(GOALS[g].who)}</span><p>${esc(GOALS[g].src)}</p>` : '<p class="soft">Zonder doel speelt de patiënt de vaste ronde: de lamp, getallen op volgorde en Wie is het?.</p>';
+const srcHTML = k => { const [a, j, d] = SRC[k]; return `<div class="src"><b>${a}</b><span class="soft small">${j}</span><p>${d}</p></div>`; };
+function methode(main) {
+  main.innerHTML = `<div class="head"><div><h2>Methode</h2><p class="soft">Hoe het dashboard een bewoner inschat, en waarom zo.</p></div></div>
+  <div class="grid g2">
+    <section class="panel"><h3>Vier niveaus</h3><p class="sub">Elke bewoner wordt alleen met zichzelf vergeleken, nooit met een norm of met andere bewoners.</p>
+      <dl class="levels">
+        <dt>${chip('aandacht')}</dt><dd>Twee of meer metingen aanhoudend lager dan het eigen begin, of één daarvan samen met twee zorgwekkende antwoorden op de dagvraag of minder spelen. Ook: drie of meer zorgwekkende antwoorden op de laatste vijf dagvragen, of een week niet gespeeld na een periode van regelmatig spelen.</dd>
+        <dt>${chip('opvolgen')}</dt><dd>Eén meting aanhoudend lager, twee zorgwekkende antwoorden op de laatste vijf dagvragen, duidelijk minder spelen, of minder dan de helft van de oriëntatievragen meteen juist in 14 dagen.</dd>
+        <dt>${chip('stabiel')}</dt><dd>Minstens 15 rondes en geen van de signalen hierboven.</dd>
+        <dt>${chip('weinig')}</dt><dd>Minder dan 15 rondes: nog geen eigen basislijn.</dd>
+      </dl>
+    </section>
+    <section class="panel"><h3>Hoe “lager dan het eigen begin” werkt</h3>
+      <ol class="steps">
+        <li>Rondes 1 tot 3 zijn oefening en tellen niet mee.</li>
+        <li>De basislijn is het gemiddelde van ronde 4 tot 13.</li>
+        <li>Recent is het gemiddelde van de laatste 7 rondes.</li>
+        <li>Een meting zakt als dat recente gemiddelde minstens 1,5 standaardafwijking slechter is dan de basislijn.</li>
+      </ol>
+      <p class="sub">Gemeten: dagscore, reactietijd, wisselvalligheid van de reactie, tijd per getal, langste rij onthouden en “Wie is het?” meteen juist.</p>
+      ${srcHTML('goldberg')}${srcHTML('jt')}${srcHTML('bielak')}
+    </section>
+    <section class="panel"><h3>Zorgprofiel en oriëntatie</h3>
+      ${srcHTML('katz')}${srcHTML('woods')}
+    </section>
+    <section class="panel"><h3>Kleur in de grafieken</h3><p class="sub">De kleuren zijn getest op kleurenblindheid. Een status staat nooit alleen in kleur: er is altijd een teken en een woord, en elke grafiek kan als tabel.</p>
+      ${srcHTML('birch')}
+    </section>
+  </div>
+  <section class="panel mt16"><h3>Programma per doel</h3><p class="sub">In een praktijk kies je per patiënt een doel. Dat zet de spelletjes waarvoor bij die groep het meeste bewijs is. Het onderzoek zegt soms ook dat het effect klein of onbewezen is; dat staat er eerlijk bij.</p>
+    <div class="grid g2">${Object.values(GOALS).map(G => `<div class="src"><b>${esc(G.t)}</b><span class="soft small">voor ${esc(G.who)} · ${G.orient ? 'oriëntatie, ' : ''}${G.games.map(g => GAMES.find(x => x[0] === g)[1]).join(', ')}</span><p>${esc(G.src)}</p></div>`).join('')}</div>
+  </section>
+  <section class="panel mt16"><h3>Waarom de spelletjes zo zijn</h3><p class="sub">Wat elk spel traint, waarom het zo ontworpen is (kleur, letters, knoppen, foutloos leren) en de studies erachter staan in de app zelf.</p>
+    <p><a class="btn" href="../#waarom" target="_blank" rel="noopener">Open de onderbouwing</a></p>
+  </section>
+  <section class="note mt16"><b>Wat dit dashboard niet is.</b> Memor is geen medisch hulpmiddel en stelt geen diagnose. Een signaal is een reden om even langs te gaan, de zorgnotities te bekijken of het met het team en de huisarts te bespreken. Slaap, pijn, een infectie of nieuwe medicatie verklaren vaak een mindere week.</section>`;
+}
+
 /* ── Bewoners ────────────────────────────────────────────────────────────── */
 function bewoners(main) {
   if (VIEW.res) return bewoner(main, VIEW.res);
@@ -562,32 +659,34 @@ function bewoners(main) {
     ${isAdmin() ? '<button class="btn" id="addr">Bewoner toevoegen</button>' : ''}</div>
   ${unitFilter()}
   <div id="newres"></div>
-  ${res.length ? `<div class="panel tablewrap"><table><thead><tr><th>Bewoner</th><th>Kamer</th><th>Afdeling</th><th>Katz</th><th>Signaal</th><th class="r">Deze week</th><th class="r">Dagscore 7 d</th><th class="r">Laatst</th></tr></thead><tbody>
-    ${res.map(r => { const a = an(r); return `<tr class="link" data-res="${r.id}" tabindex="0"><td><b>${esc(r.label)}</b>${r.active ? '' : ' <span class="soft small">(niet actief)</span>'}</td><td>${esc(r.code)}</td><td>${esc(r.unit || '–')}</td><td>${esc(r.katz || '–')}</td><td>${chip(a.level)}</td><td class="r num">${a.last7} / 7</td><td class="r num">${a.recent == null ? '–' : Math.round(a.recent)}</td><td class="r">${a.last ? short(a.last) : '–'}</td></tr>`; }).join('')}
+  ${res.length ? `<div class="panel tablewrap"><table><thead><tr><th>Bewoner</th><th>Kamer</th>${PR() ? '<th>Doel</th>' : '<th>Afdeling</th><th>Katz</th>'}<th>Signaal</th><th class="r">Deze week</th><th class="r">Dagscore 7 d</th><th class="r">Laatst</th></tr></thead><tbody>
+    ${res.map(r => { const a = an(r); return `<tr class="link" data-res="${r.id}" tabindex="0"><td><b>${esc(r.label)}</b>${r.active ? '' : ' <span class="soft small">(niet actief)</span>'}</td><td>${esc(r.code)}</td>${PR() ? `<td>${esc(GOALS[r.settings?.goal]?.t || '–')}</td>` : `<td>${esc(r.unit || '–')}</td><td>${esc(r.katz || '–')}</td>`}<td>${chip(a.level)}</td><td class="r num">${a.last7} / 7</td><td class="r num">${a.recent == null ? '–' : Math.round(a.recent)}</td><td class="r">${a.last ? short(a.last) : '–'}</td></tr>`; }).join('')}
   </tbody></table></div>` : '<p class="empty">Nog geen bewoners.</p>'}`;
   bindUnit();
   $$('[data-res]', main).forEach(tr => { tr.addEventListener('click', () => go('bewoners', tr.dataset.res)); tr.addEventListener('keydown', e => { if (e.key === 'Enter') go('bewoners', tr.dataset.res); }); });
   $('#addr')?.addEventListener('click', () => {
     $('#newres').innerHTML = `<div class="panel mb16"><h3>Nieuwe bewoner</h3>
       <p class="sub">Gebruik een roepnaam en een kamernummer, geen volledige naam. De roepnaam verschijnt in de begroeting op de tablet.</p>
-      ${resFields({})}<div class="msg" id="nrmsg"></div>
+      ${resFields({})}${PR() ? `<label for="f-goal">Doel</label><select id="f-goal">${goalOptions(null)}</select>` : ''}<div class="msg" id="nrmsg"></div>
       <div class="acts mt12"><button class="btn" id="nrsave">Bewaren</button><button class="btn sec" id="nrcancel">Annuleren</button></div></div>`;
     $('#nrcancel').onclick = () => { $('#newres').innerHTML = ''; };
     $('#nrsave').onclick = async () => {
       const v = readRes(); if (!v) return;
-      try { const [row] = await api('residents', { method: 'POST', body: { ...v, home_id: H.id, settings: DEFAULT_SETTINGS }, prefer: 'return=representation' }); await load(); go('bewoners', row.id); }
+      const settings = PR() && $('#f-goal').value ? goalSettings($('#f-goal').value, DEFAULT_SETTINGS) : DEFAULT_SETTINGS;
+      try { const [row] = await api('residents', { method: 'POST', body: { ...v, home_id: H.id, settings }, prefer: 'return=representation' }); await load(); go('bewoners', row.id); }
       catch (e) { $('#nrmsg').className = 'msg err'; $('#nrmsg').textContent = e.message; }
     };
     $('#f-label').focus();
   });
 }
-const DEFAULT_SETTINGS = { games: { lamp: true, volgorde: true, wie: true }, level: 'auto', length: 'normaal', orient: true, voice: false, big: false, msg: { text: '', from: '' } };
+const goalOptions = cur => `<option value="">Geen doel: vaste ronde</option>${Object.entries(GOALS).map(([k, G]) => `<option value="${k}"${cur === k ? ' selected' : ''}>${G.t} · ${G.who}</option>`).join('')}`;
+const DEFAULT_SETTINGS = { goal: null, games: { lamp: true, volgorde: true, rij: false, wie: true }, level: 'auto', length: 'normaal', orient: true, voice: false, big: false, msg: { text: '', from: '' } };
 function resFields(r) {
   return `<div class="field-row">
     <div><label for="f-label">Roepnaam</label><input id="f-label" maxlength="40" value="${esc(r.label)}" placeholder="Maria"></div>
     <div><label for="f-code">Kamer of code</label><input id="f-code" maxlength="20" value="${esc(r.code)}" placeholder="K12"></div>
-    <div><label for="f-unit">Afdeling</label><input id="f-unit" maxlength="40" value="${esc(r.unit)}" placeholder="Zonnebloem" list="units"><datalist id="units">${units().map(u => `<option value="${esc(u)}">`).join('')}</datalist></div>
-    <div><label for="f-katz">Katz-profiel</label><select id="f-katz"><option value="">Onbekend</option>${KATZ.map(k => `<option value="${k}"${r.katz === k ? ' selected' : ''}>${KATZ_INFO[k]}</option>`).join('')}</select></div>
+    <div${PR() ? ' class="hidden"' : ''}><label for="f-unit">Afdeling</label><input id="f-unit" maxlength="40" value="${esc(r.unit)}" placeholder="Zonnebloem" list="units"><datalist id="units">${units().map(u => `<option value="${esc(u)}">`).join('')}</datalist></div>
+    <div${PR() ? ' class="hidden"' : ''}><label for="f-katz">Katz-profiel</label><select id="f-katz"><option value="">Onbekend</option>${KATZ.map(k => `<option value="${k}"${r.katz === k ? ' selected' : ''}>${KATZ_INFO[k]}</option>`).join('')}</select></div>
   </div>`;
 }
 function readRes() {
@@ -612,21 +711,25 @@ function bewoner(main, id) {
   const rts = last.filter(s => s.rt);
   const rtMax = rts.length ? Math.ceil(Math.max(...rts.map(s => s.rt)) / 100) * 100 + 100 : 1000;
   const rtChart = rts.length ? lineChart(rts.map(s => short(s.day)), [{ label: 'Reactietijd', cls: 's2', values: rts.map(s => s.rt) }], { min: 0, max: rtMax, unit: ' ms', height: 200 }) : '';
+  const spans = list.filter(s => s.spanN);
+  const spanChart = spans.length >= 2 ? lineChart(spans.slice(-60).map(s => short(s.day)), [{ label: 'Langste rij', cls: 's3', values: spans.slice(-60).map(s => s.span) }], { min: 0, max: 9, unit: ' vakjes', height: 180 }) : '';
   const answers = [];
   for (const s of list.slice(-30)) for (const x of s.ans || []) { const q = D.qById.get(x.q); if (q) answers.push({ day: s.day, q, a: x.a }); }
   main.innerHTML = `<button class="crumb" id="back">← Alle bewoners</button>
-  <div class="head"><div><h2>${esc(r.label)} ${chip(a.level)}</h2><p class="soft">Kamer ${esc(r.code)}${r.unit ? ` · ${esc(r.unit)}` : ''}${r.katz ? ` · Katz ${esc(KATZ_INFO[r.katz])}` : ''} · ${list.length} rondes (180 dagen)</p></div></div>
+  <div class="head"><div><h2>${esc(r.label)} ${chip(a.level)}</h2><p class="soft">Kamer ${esc(r.code)}${r.unit ? ` · ${esc(r.unit)}` : ''}${r.katz ? ` · Katz ${esc(KATZ_INFO[r.katz])}` : ''}${GOALS[st.goal] ? ` · doel: ${esc(GOALS[st.goal].t)}` : ''} · ${list.length} rondes (180 dagen)</p></div></div>
   ${a.reasons.length ? `<div class="note mb16 m0t">${esc(a.reasons.join(' '))} Dit is een spelresultaat, geen diagnose: slaap, pijn, een infectie of nieuwe medicatie spelen vaak mee.</div>` : ''}
   <div class="grid g4">
     <div class="tile"><div class="k">Deze week</div><div class="v num">${a.last7} <small>/ 7 dagen</small></div><div class="d">2 weken ervoor ${a.prev14} keer</div></div>
     <div class="tile"><div class="k">Dagscore 7 dagen</div><div class="v num">${a.recent == null ? '–' : Math.round(a.recent)}</div><div class="d">${band ? `eigen begin ${Math.round(avg(base))}` : 'basislijn na 15 rondes'}</div></div>
-    <div class="tile"><div class="k">Oriëntatie 14 dagen</div><div class="v num">${a.or == null ? '–' : Math.round(a.or * 100) + '%'}</div><div class="d">${a.orN ? `${a.orOK} van ${a.orN} meteen juist` : 'nog geen vragen beantwoord'}</div></div>
+    ${spans.length || !a.orN ? `<div class="tile"><div class="k">Langste rij 7 rondes</div><div class="v num">${spans.length ? nl(avg(spans.slice(-7).map(s => s.span)), 1) : '–'}</div><div class="d">${spans.length >= 10 ? `eigen begin ${nl(avg(spans.slice(3, 13).map(s => s.span)), 1)}` : 'werkgeheugen · vakjes'}</div></div>`
+      : `<div class="tile"><div class="k">Oriëntatie 14 dagen</div><div class="v num">${a.or == null ? '–' : Math.round(a.or * 100) + '%'}</div><div class="d">${a.orN ? `${a.orOK} van ${a.orN} meteen juist` : 'nog geen vragen beantwoord'}</div></div>`}
     <div class="tile"><div class="k">Laatst gespeeld</div><div class="v">${a.last ? short(a.last) : '–'}</div><div class="d">${a.last ? (daysAgo(a.last) === 0 ? 'vandaag' : daysAgo(a.last) === 1 ? 'gisteren' : `${daysAgo(a.last)} dagen geleden`) : ''}</div></div>
   </div>
   <div class="grid g2 mt16">
     <section class="panel"><h3>Dagscore</h3><p class="sub">Laatste ${last.length} rondes. De band is het eigen begin; een rode stip = er is die dag een zorgnotitie.</p>${scoreChart}
       ${last.length ? tableView(['Dag', 'Dagscore', 'Reactietijd (ms)', 'Wisselvalligheid (%)'], last.map(s => [short(s.day), String(s.score), s.rt ? String(s.rt) : '–', s.cv != null ? nl(s.cv * 100) : '–'])) : ''}</section>
-    <section class="panel"><h3>Reactietijd</h3><p class="sub">Mediaan van de lamp per ronde, in milliseconden. Lager is sneller.</p>${rtChart || '<p class="empty">Nog geen rondes.</p>'}
+    <section class="panel"><h3>Reactietijd</h3><p class="sub">Mediaan van de lamp per ronde, in milliseconden. Lager is sneller.${st.goal === 'parkinson' ? ' Bij Parkinson meet dit ook de motoriek.' : ''}</p>${rtChart || '<p class="empty">Nog geen rondes.</p>'}
+      ${spanChart ? `<h3 class="mt16">Onthoud de rij</h3><p class="sub">Langste rij die helemaal juist was (werkgeheugen, zoals de Corsi-taak). Hoger is beter.</p>${spanChart}` : ''}
       <h3 class="mt16">Antwoorden op vragen</h3>
       ${answers.length ? `<div class="tablewrap"><table><thead><tr><th>Dag</th><th>Vraag</th><th>Antwoord</th></tr></thead><tbody>${answers.slice(-12).reverse().map(x => `<tr><td>${short(x.day)}</td><td>${esc(x.q.prompt)}</td><td>${esc(x.q.options[x.a] ?? '?')}${x.q.kind === 'dag' && x.q.alert === x.a ? ' <span class="chip aandacht"><i>' + LEVELS.aandacht.icon + '</i>aandacht</span>' : ''}${x.q.kind === 'orientatie' ? (x.q.answer === x.a ? ' ✓' : ' ✗') : ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="soft small">Nog geen antwoorden.</p>'}
     </section>
@@ -643,9 +746,12 @@ function bewoner(main, id) {
       <label for="c-photo">Foto (mag leeg)</label><input id="c-photo" type="file" accept="image/*">
       <div class="msg" id="cmsg"></div><button class="btn sec sm" id="cadd">Herinnering toevoegen</button>
     </section>
-    <section class="panel"><h3>Instellingen op de tablet</h3><p class="sub">${isAdmin() ? 'Geldt vanaf de volgende keer dat de tablet bijwerkt.' : 'Alleen een beheerder kan dit wijzigen; het familiebericht mag iedereen aanpassen.'}</p>
+    <section class="panel"><h3>${PR() ? 'Programma' : 'Instellingen op de tablet'}</h3><p class="sub">${isAdmin() ? 'Geldt vanaf de volgende keer dat de tablet bijwerkt.' : 'Alleen een beheerder kan dit wijzigen; het familiebericht mag iedereen aanpassen.'}</p>
       <fieldset ${isAdmin() ? '' : 'disabled'} class="bare">
-      <div class="games">${[['lamp', 'De lamp'], ['volgorde', 'Getallen op volgorde'], ['wie', 'Wie is het?']].map(([k, t]) => `<label class="check"><input type="checkbox" data-game="${k}"${st.games[k] ? ' checked' : ''}>${t}</label>`).join('')}</div>
+      <label for="s-goal">Doel of aandoening</label><select id="s-goal">${goalOptions(st.goal)}</select>
+      <div class="src mt8" id="goalsrc">${goalSrc(st.goal)}</div>
+      <p class="small soft mt8">Een doel kiest de spelletjes waarvoor bij die groep het meeste bewijs is. Je kunt ze daarna nog aan- of uitzetten.</p>
+      <div class="games">${GAMES.map(([k, t, d]) => `<label class="check"><input type="checkbox" data-game="${k}"${st.games[k] ? ' checked' : ''}>${t} <span class="soft small">· ${d}</span></label>`).join('')}</div>
       <div class="field-row">
         <div><label for="s-level">Moeilijkheid</label><select id="s-level">${[['auto', 'Past zich aan (aanbevolen)'], ['makkelijk', 'Makkelijk'], ['normaal', 'Normaal'], ['moeilijk', 'Moeilijker']].map(([v, t]) => `<option value="${v}"${st.level === v ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
         <div><label for="s-length">Lengte</label><select id="s-length">${[['kort', 'Kort (±2 min)'], ['normaal', 'Normaal (±3 min)']].map(([v, t]) => `<option value="${v}"${st.length === v ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
@@ -656,6 +762,8 @@ function bewoner(main, id) {
       <h3 class="mt16">Bewoner</h3>${resFields(r)}
       <label class="check"><input type="checkbox" id="s-active"${r.active ? ' checked' : ''}>Actief (verschijnt op de tablet)</label>
       </fieldset>
+      ${isAdmin() && PR() ? `<h3 class="mt16">Gsm van deze patiënt</h3><p class="sub">De patiënt speelt op de eigen gsm. Die ziet alleen het eigen programma, en jij ziet de rondes hier.</p>
+      <div id="resdev" class="small soft">Laden…</div><button class="btn sec sm mt8" id="rpair">Koppelcode maken</button><div id="rcode"></div>` : ''}
       <h3 class="mt16">Bericht na de ochtendronde</h3>
       <div class="field-row"><div><label for="m-text">Bericht</label><input id="m-text" maxlength="200" value="${esc(st.msg.text)}" placeholder="Zondag kom ik langs met de kleinkinderen."></div><div><label for="m-from">Van</label><input id="m-from" maxlength="40" value="${esc(st.msg.from)}" placeholder="Marc"></div></div>
       <div class="msg" id="rmsg"></div>
@@ -664,6 +772,25 @@ function bewoner(main, id) {
     </section>
   </div>`;
   $('#back').onclick = () => go('bewoners');
+  // doel: zet spelletjes, oriëntatie en lengte op de standaard van dat doel
+  $('#s-goal').addEventListener('change', e => { const g = e.target.value, S2 = goalSettings(g, st); $('#goalsrc').innerHTML = goalSrc(g);
+    if (GOALS[g]) { $$('[data-game]').forEach(c => { c.checked = !!S2.games[c.dataset.game]; }); $('#s-orient').checked = S2.orient; $('#s-length').value = S2.length; } });
+  // gsm van de patiënt
+  const paintDev = async () => {
+    if (!$('#resdev')) return;
+    try { const ts = await api(`tablets?resident_id=eq.${r.id}&select=id,name,pair_code,pair_expires,last_seen&order=created_at`);
+      $('#resdev').innerHTML = ts.length ? `<ul class="notes">${ts.map(t => `<li><b>${esc(t.name)}</b> · ${t.pair_code ? (new Date(t.pair_expires) > new Date() ? `wacht op code ${esc(t.pair_code)}` : 'code verlopen') : `gekoppeld, laatst gezien ${t.last_seen ? short(dk(new Date(t.last_seen))) : 'nog nooit'}`} <button class="btn ghost sm" data-deldev="${t.id}">${t.pair_code ? 'Verwijder' : 'Ontkoppel'}</button></li>`).join('')}</ul>` : 'Nog geen gsm gekoppeld.';
+      $$('[data-deldev]').forEach(b => b.onclick = async () => { if (!confirm('Deze gsm ontkoppelen? Hij kan daarna niets meer insturen of ophalen.')) return; await api(`tablets?id=eq.${b.dataset.deldev}`, { method: 'DELETE' }); paintDev(); });
+      wording($('#resdev'));
+    } catch (e) { $('#resdev').textContent = e.message; }
+  };
+  paintDev();
+  $('#rpair')?.addEventListener('click', async () => {
+    try { const code = await rpc('create_pair_code', { p_home: H.id, p_name: 'Gsm ' + r.label, p_resident: r.id });
+      $('#rcode').innerHTML = `<div class="code num" aria-label="Koppelcode">${esc(code.slice(0, 4))} ${esc(code.slice(4))}</div><p class="small">De patiënt installeert Memor, kiest <b>Met mijn arts of therapeut</b> en typt deze code. Ze is 15 minuten geldig en werkt één keer.</p>`;
+      paintDev();
+    } catch (e) { $('#rcode').innerHTML = `<p class="msg err">${esc(e.message)}</p>`; }
+  });
   // kaarten
   const paintCards = async () => {
     try {
@@ -698,7 +825,7 @@ function bewoner(main, id) {
         const v = readRes(); if (!v) return;
         const games = Object.fromEntries($$('[data-game]').map(c => [c.dataset.game, c.checked]));
         if (!Object.values(games).some(Boolean)) { $('#rmsg').className = 'msg err'; $('#rmsg').textContent = 'Laat minstens één spel aan staan.'; return; }
-        const settings = { games, level: $('#s-level').value, length: $('#s-length').value, orient: $('#s-orient').checked, voice: $('#s-voice').checked, big: $('#s-big').checked, msg };
+        const settings = { goal: $('#s-goal').value || null, games, level: $('#s-level').value, length: $('#s-length').value, orient: $('#s-orient').checked, voice: $('#s-voice').checked, big: $('#s-big').checked, msg };
         await api(`residents?id=eq.${r.id}`, { method: 'PATCH', body: { ...v, active: $('#s-active').checked, settings } });
       } else {
         // Zorg mag het bericht niet via residents wijzigen (RLS). Dat loopt via een beheerder.
@@ -715,8 +842,8 @@ function bewoner(main, id) {
   $('#rcsv').onclick = async () => {
     const rows = await all(`sessions?resident_id=eq.${r.id}&select=day,played_at,score,data&order=played_at.asc`);
     const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-    const head = 'code,datum,tijd,dagscore,reactie_mediaan_ms,reactie_cv,getallen,getallen_s,getallen_missers,wie_meteen_juist,wie_vragen,tips,orientatie_juist,orientatie_vragen,antwoorden';
-    const lines = rows.map(s => { const d = s.data || {}; return [q(r.code), s.day, new Date(s.played_at).toTimeString().slice(0, 5), s.score, d.rt ?? '', d.rtCV ?? '', d.ordN ?? '', d.ordT ?? '', d.ordE ?? '', d.memFirst ?? '', d.memN ?? '', d.hints ?? '', d.orOK ?? '', d.orN ?? '', q((d.answers || []).map(x => `${x.p || ''}: ${x.t || x.a}`).join(' | '))].join(','); });
+    const head = 'code,datum,tijd,doel,dagscore,reactie_mediaan_ms,reactie_cv,getallen,getallen_s,getallen_missers,rij_langste,rij_juist,rij_aantal,wie_meteen_juist,wie_vragen,tips,orientatie_juist,orientatie_vragen,antwoorden';
+    const lines = rows.map(s => { const d = s.data || {}; return [q(r.code), s.day, new Date(s.played_at).toTimeString().slice(0, 5), d.goal ?? '', s.score, d.rt ?? '', d.rtCV ?? '', d.ordN ?? '', d.ordT ?? '', d.ordE ?? '', d.spanMax ?? '', d.spanOK ?? '', d.spanN ?? '', d.memFirst ?? '', d.memN ?? '', d.hints ?? '', d.orOK ?? '', d.orN ?? '', q((d.answers || []).map(x => `${x.p || ''}: ${x.t || x.a}`).join(' | '))].join(','); });
     const blob = new Blob([[head, ...lines].join('\n')], { type: 'text/csv' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `memor-${r.code}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
@@ -799,7 +926,7 @@ async function team(main) {
   let tablets = [], people = [];
   try {
     [tablets, people] = await Promise.all([
-      isAdmin() ? api(`tablets?home_id=eq.${H.id}&select=id,name,pair_code,pair_expires,last_seen,created_at&order=created_at`) : Promise.resolve([]),
+      isAdmin() ? api(`tablets?home_id=eq.${H.id}&select=id,name,resident_id,pair_code,pair_expires,last_seen,created_at&order=created_at`) : Promise.resolve([]),
       rpc('team', { p_home: H.id }),
     ]);
   } catch (e) { main.innerHTML = `<p class="msg err">${esc(e.message)}</p>`; return; }
@@ -807,8 +934,9 @@ async function team(main) {
   main.innerHTML = `<div class="head"><div><h2>Tablets &amp; team</h2><p class="soft">${esc(H.name)}</p></div></div>
   <div class="grid g2">
     ${isAdmin() ? `<section class="panel"><h3>Tablets</h3><p class="sub">Een tablet logt niet in. Je koppelt hem één keer met een code; daarna kan hij alleen rondes en notities insturen en de bewoners van dit huis ophalen.</p>
-      <div class="tablewrap"><table><thead><tr><th>Naam</th><th>Status</th><th>Laatst gezien</th><th></th></tr></thead><tbody>
-      ${tablets.length ? tablets.map(t => `<tr><td><b>${esc(t.name)}</b></td><td>${t.pair_code ? (new Date(t.pair_expires) > new Date() ? `wacht op code <b class="num">${esc(t.pair_code)}</b>` : 'code verlopen') : 'gekoppeld'}</td><td>${ago(t.last_seen)}</td><td class="r"><button class="btn ghost sm" data-deltab="${t.id}">${t.pair_code ? 'Verwijder' : 'Ontkoppel'}</button></td></tr>`).join('') : '<tr><td colspan="4" class="soft">Nog geen tablets.</td></tr>'}
+      ${PR() ? '<p class="sub">De gsm van een patiënt koppel je bij die patiënt (Patiënten → patiënt → Gsm van deze patiënt). Hier kun je ook een gedeelde tablet voor de wachtzaal koppelen.</p>' : ''}
+      <div class="tablewrap"><table><thead><tr><th>Naam</th><th>Voor</th><th>Status</th><th>Laatst gezien</th><th></th></tr></thead><tbody>
+      ${tablets.length ? tablets.map(t => `<tr><td><b>${esc(t.name)}</b></td><td>${t.resident_id ? esc(D.residents.find(x => x.id === t.resident_id)?.label || '?') : 'iedereen'}</td><td>${t.pair_code ? (new Date(t.pair_expires) > new Date() ? `wacht op code <b class="num">${esc(t.pair_code)}</b>` : 'code verlopen') : 'gekoppeld'}</td><td>${ago(t.last_seen)}</td><td class="r"><button class="btn ghost sm" data-deltab="${t.id}">${t.pair_code ? 'Verwijder' : 'Ontkoppel'}</button></td></tr>`).join('') : '<tr><td colspan="4" class="soft">Nog geen tablets.</td></tr>'}
       </tbody></table></div>
       <div class="field-row mt6"><div><label for="t-name">Nieuwe tablet</label><input id="t-name" maxlength="40" placeholder="Tablet Zonnebloem"></div></div>
       <button class="btn mt10" id="tpair">Koppelcode maken</button><div id="tcode"></div></section>` : ''}
@@ -826,10 +954,11 @@ async function team(main) {
       <button class="btn danger sm" id="adel">Account verwijderen</button><div id="aconfirm"></div>
       <p class="small soft mt12">Privacy: <a href="/privacy-memor.html">wat Memor bewaart</a>. Spelresultaten, geen medische meting of diagnose.</p></section>
   </div>`;
+  wording(main);
   $$('[data-deltab]').forEach(b => b.onclick = async () => { if (!confirm('Deze tablet ontkoppelen? Hij kan daarna niets meer insturen of ophalen.')) return; await api(`tablets?id=eq.${b.dataset.deltab}`, { method: 'DELETE' }); team(main); });
   $('#tpair')?.addEventListener('click', async () => {
     try { const code = await rpc('create_pair_code', { p_home: H.id, p_name: $('#t-name').value.trim() });
-      $('#tcode').innerHTML = `<div class="code num" aria-label="Koppelcode">${esc(code.slice(0, 4))} ${esc(code.slice(4))}</div><p class="small">Open Memor op de tablet → <b>Familie &amp; zorg</b> → <b>Afdelingstablet koppelen</b> en typ deze code. Ze is 15 minuten geldig en werkt één keer.</p>`;
+      $('#tcode').innerHTML = `<div class="code num" aria-label="Koppelcode">${esc(code.slice(0, 4))} ${esc(code.slice(4))}</div><p class="small">Open Memor op de tablet → <b>Op een tablet in een rusthuis</b> (of <b>Familie &amp; zorg</b> → <b>Koppelen met een code</b>) en typ deze code. Ze is 15 minuten geldig en werkt één keer.</p>`;
     } catch (e) { $('#tcode').innerHTML = `<p class="msg err">${esc(e.message)}</p>`; }
   });
   $$('[data-delstaff]').forEach(b => b.onclick = async () => { try { await rpc('remove_staff', { p_home: H.id, p_user: b.dataset.delstaff }); team(main); } catch (e) { $('#smsg').className = 'msg err'; $('#smsg').textContent = e.message; } });
@@ -854,7 +983,7 @@ function authView(mode = 'in', note = '') {
   ROOT.innerHTML = `<div class="auth"><div class="panel">
     <div class="mark">${MARK}Memor <span>Beheer</span></div>
     <h1>${mode === 'in' ? 'Inloggen' : 'Account maken'}</h1>
-    <p class="soft">Voor beheerders en zorgpersoneel van een rusthuis.</p>
+    <p class="soft">Voor rusthuizen, artsen en therapeuten.</p>
     <label for="a-email">E-mailadres</label><input id="a-email" type="email" autocomplete="email" required>
     <label for="a-pw">Wachtwoord</label><input id="a-pw" type="password" autocomplete="${mode === 'in' ? 'current-password' : 'new-password'}" minlength="12" required>
     ${mode === 'up' ? '<p class="small soft mt6">Minstens 12 tekens.</p>' : ''}
@@ -898,16 +1027,19 @@ function authView(mode = 'in', note = '') {
 function newHomeView() {
   ROOT.innerHTML = `<div class="auth"><div class="panel">
     <div class="mark">${MARK}Memor <span>Beheer</span></div>
-    <h1>Je rusthuis</h1>
-    <p class="soft">Je bent nog geen lid van een team. Maak je rusthuis aan; je wordt er beheerder van. Hoor je bij een bestaand team, vraag dan een beheerder om je toe te voegen met ${esc(sess.email)}.</p>
-    <label for="h-new">Naam van het rusthuis</label><input id="h-new" maxlength="80" placeholder="WZC De Linde">
+    <h1>Je rusthuis of praktijk</h1>
+    <p class="soft">Je bent nog geen lid van een team. Maak je rusthuis of praktijk aan; je wordt er beheerder van. Hoor je bij een bestaand team, vraag dan een beheerder om je toe te voegen met ${esc(sess.email)}.</p>
+    <fieldset class="bare"><legend class="lbl">Soort</legend>
+      <label class="check"><input type="radio" name="h-kind" value="rusthuis" checked>Rusthuis: bewoners spelen op een gedeelde tablet</label>
+      <label class="check"><input type="radio" name="h-kind" value="praktijk">Praktijk (arts, therapeut, geheugenkliniek): patiënten spelen op hun eigen gsm</label></fieldset>
+    <label for="h-new">Naam</label><input id="h-new" maxlength="80" placeholder="WZC De Linde of Praktijk Dr. Peeters">
     <div class="msg" id="hmsg"></div>
     <button class="btn wfull mt12" id="hgo">Aanmaken</button>
     <div class="switch"><button id="hout">Uitloggen</button></div>
   </div></div>`;
   $('#hout').onclick = () => { drop(); boot(); };
   $('#hgo').onclick = async () => { const n = $('#h-new').value.trim(); if (n.length < 2) { $('#hmsg').className = 'msg err'; $('#hmsg').textContent = 'Geef een naam.'; return; }
-    try { await rpc('create_home', { p_name: n }); boot(); } catch (e) { $('#hmsg').className = 'msg err'; $('#hmsg').textContent = e.message; } };
+    try { await rpc('create_home', { p_name: n, p_kind: $('input[name=h-kind]:checked').value }); boot(); } catch (e) { $('#hmsg').className = 'msg err'; $('#hmsg').textContent = e.message; } };
   $('#h-new').focus();
 }
 async function boot() {
@@ -915,8 +1047,8 @@ async function boot() {
   if (DEMO) { if (!MEM.residents) demoData(); sess = { uid: 'u1', email: 'demo@voorbeeld.be', at: 'demo' }; }
   if (!sess) return authView();
   try {
-    const rows = await api(`staff?user_id=eq.${sess.uid}&select=role,home_id,homes(name)`);
-    HOMES = rows.map(r => ({ id: r.home_id, name: r.homes?.name || 'Rusthuis', role: r.role })).sort((a, b) => a.name.localeCompare(b.name));
+    const rows = await api(`staff?user_id=eq.${sess.uid}&select=role,home_id,homes(name,kind)`);
+    HOMES = rows.map(r => ({ id: r.home_id, name: r.homes?.name || 'Rusthuis', kind: r.homes?.kind || 'rusthuis', role: r.role })).sort((a, b) => a.name.localeCompare(b.name));
     if (!HOMES.length) return newHomeView();
     H = HOMES.find(h => h.id === localStorage.getItem(HKEY)) || HOMES[0];
     ROOT.innerHTML = '<p class="wrap soft pt40">Gegevens laden…</p>';
