@@ -12,10 +12,13 @@
 /* VOICE  everyday and tender: calm, warm, nothing that scolds
    IDEA   the tear-off wall calendar in a Flemish kitchen: one sheet a day, the morning ritual
    PICTURE the calendar block with today's date huge, then the games drawn as big physical objects (lamp, tiles, cards)
-   COLOUR marigold ground, white paper, black ink, calendar red as the one accent
+   COLOUR pale marigold ground, warm off-white paper, soft black ink, brick red as the one accent.
+          Older eyes: every text pair >= 7:1 (WCAG AAA), no pure white (glare), no blue/violet,
+          good/bad never by colour alone (words + stripes)
    TYPE   Atkinson Hyperlegible (made for low vision) for everything
    LAYOUT one phone-width column: header, calendar, giant button, week ribbon; big tab bar at the bottom */
-:root{color-scheme:light dark;--bg:light-dark(#ffc83d,#17130a);--paper:light-dark(#fff,#262013);--paper2:light-dark(#fff4d6,#30281a);--ink:light-dark(#141210,#fff6df);--soft:light-dark(#574f42,#d3c7a9);--red:light-dark(#c4201a,#ff6b57);--btn:light-dark(#141210,#ffc83d);--btnink:light-dark(#fff,#141210);--ok:light-dark(#17663a,#7ee0a6);--line:light-dark(#e3d7bd,#3d3422);--lampoff:light-dark(#d9d2c3,#3a3426)}
+:root{color-scheme:light dark;--bg:light-dark(#fae5a8,#1c1912);--paper:light-dark(#fffcf4,#29241a);--paper2:light-dark(#fbf0d4,#332c20);--ink:light-dark(#1a1712,#eee5d0);--soft:light-dark(#463f33,#cdc1a2);--red:light-dark(#a3221a,#ff9a82);--onred:light-dark(#fffcf4,#1a1712);--btn:light-dark(#1a1712,#f5c451);--btnink:light-dark(#fffcf4,#1a1712);--ok:light-dark(#185c35,#8fdcac);--line:light-dark(#dccfae,#4a4030);--lampoff:light-dark(#b0a898,#4a4334)}
+@media(prefers-contrast:more){:root{--bg:light-dark(#fff,#000);--paper:light-dark(#fff,#000);--paper2:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--soft:light-dark(#000,#fff);--line:light-dark(#000,#fff)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
@@ -43,12 +46,12 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .muted{color:var(--soft)}
 .cal{position:relative;max-width:400px;margin:10px auto 26px}
 .sheet{background:var(--paper);border:3px solid var(--ink);border-radius:16px;box-shadow:0 8px 0 -3px var(--paper2),0 8px 0 0 var(--ink),0 15px 0 -3px var(--paper2),0 15px 0 0 var(--ink);overflow:hidden}
-.cal .top{background:var(--red);color:#fff;text-align:center;font-weight:700;font-size:1.15rem;padding:22px 12px 10px;position:relative}
+.cal .top{background:var(--red);color:var(--onred);text-align:center;font-weight:700;font-size:1.15rem;padding:22px 12px 10px;position:relative}
 .ring{position:absolute;top:-6px;width:18px;height:26px;border-radius:9px;background:var(--ink);border:4px solid var(--paper)}
 .day{font-size:clamp(110px,32vw,160px);font-weight:700;line-height:.95;text-align:center;letter-spacing:-.04em;padding-top:12px}
 .wd{text-align:center;font-size:1.5rem;font-weight:700;text-transform:capitalize}
 .perf{border-top:3px dashed var(--line);margin:14px 18px 0;padding:12px 0 16px;text-align:center;color:var(--soft);font-size:.95rem}
-.stamp{position:absolute;right:6%;top:46%;width:118px;height:118px;border-radius:50%;border:5px solid var(--red);color:var(--red);display:grid;place-content:center;text-align:center;transform:rotate(-12deg);font-weight:700;line-height:1;background:color-mix(in srgb,var(--paper) 80%,transparent)}
+.stamp{position:absolute;right:6%;top:46%;width:118px;height:118px;border-radius:50%;border:5px solid var(--red);color:var(--red);display:grid;place-content:center;text-align:center;transform:rotate(-12deg);font-weight:700;line-height:1;background:var(--paper)}
 .stamp b{font-size:2.3rem;display:block}
 .stamp span{font-size:.75rem}
 .ribbon{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:18px}
@@ -67,8 +70,8 @@ nav button[aria-current=page]{background:var(--ink);color:var(--paper)}
 .steps i{flex:1;height:10px;border-radius:5px;background:color-mix(in srgb,var(--ink) 20%,transparent)}
 .steps i.on{background:var(--ink)}
 .lampwrap{display:grid;place-items:center;padding:12px 0}
-.lamp{width:min(78vw,300px);aspect-ratio:1;border-radius:50%;border:6px solid var(--ink);background:var(--lampoff);display:grid;place-content:center;font-size:1.6rem;font-weight:700;color:var(--soft);touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.lamp.on{background:radial-gradient(circle at 38% 34%,#fffbe0,#ffe14a 45%,#ffb300);color:#141210;box-shadow:0 0 0 14px color-mix(in srgb,#ffe14a 45%,transparent),0 0 60px 20px #ffd400}
+.lamp{width:min(78vw,300px);aspect-ratio:1;border-radius:50%;border:6px solid var(--ink);background:var(--lampoff);display:grid;place-content:center;font-size:1.6rem;font-weight:700;color:var(--ink);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.lamp.on{background:radial-gradient(circle at 38% 34%,#fffbe0,#ffe14a 45%,#ffb300);color:#1a1712;box-shadow:0 0 0 14px color-mix(in srgb,#ffe14a 45%,transparent),0 0 60px 20px #ffd400}
 .msg{min-height:3em;text-align:center;font-size:1.25rem;font-weight:700}
 .grid{display:grid;gap:12px;margin:10px 0}
 .tile{aspect-ratio:1;border-radius:18px;border:4px solid var(--ink);background:var(--paper);font-size:clamp(34px,10vw,52px);font-weight:700;display:grid;place-content:center;touch-action:manipulation}
@@ -84,7 +87,7 @@ nav button[aria-current=page]{background:var(--ink);color:var(--paper)}
 .opt.right{background:var(--ok);color:var(--paper);border-color:var(--ok)}
 .opt.wrong{opacity:.5}
 .score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
-.score .num{width:132px;height:132px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-content:center;text-align:center;line-height:1;font-weight:700}
+.score .num{width:132px;height:132px;border-radius:50%;background:var(--red);color:var(--onred);display:grid;place-content:center;text-align:center;line-height:1;font-weight:700}
 .score .num b{font-size:3.2rem}
 .score .num span{font-size:.75rem;margin-top:4px}
 .lines{margin:16px 0 0;padding:0;list-style:none}
@@ -118,6 +121,31 @@ textarea{min-height:110px;resize:vertical}
 pre{white-space:pre-wrap;background:var(--paper2);border-radius:12px;padding:12px;font:inherit;font-size:.85rem;margin:10px 0}
 .danger{border-color:var(--red);color:var(--red)}
 .sample{display:inline-block;font-size:.8rem;background:var(--paper2);border-radius:8px;padding:2px 8px;color:var(--soft)}
+.orient{font-size:1.2rem;font-weight:700;margin:-4px 0 6px}
+.face{overflow:hidden}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.tipline{font-size:1.3rem;font-weight:700;color:var(--red);margin-top:10px}
+.opt:disabled{opacity:.45;text-decoration:line-through}
+.opt.glow{outline:5px solid var(--ok);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{min-height:48px;border:3px solid var(--ink);border-radius:24px;background:var(--paper);padding:0 14px;font-weight:700;font-size:.9rem}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.trend{list-style:none;margin:8px 0 0;padding:0}
+.trend li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:2px solid var(--line)}
+.trend .meta{grid-column:1/-1;font-size:.85rem;color:var(--soft)}
+.dev{grid-column:1/-1;position:relative;height:14px;border-radius:7px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.dev::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.dev i{position:absolute;top:0;bottom:0;border-radius:7px;background:var(--ink)}
+.dev i.bad{background:repeating-linear-gradient(135deg,var(--red) 0 6px,color-mix(in srgb,var(--red) 45%,var(--paper)) 6px 10px)}
+.dev i.good{background:var(--ok)}
+.flagtxt{color:var(--red);font-weight:700}
+.daynote{font-size:.8rem;color:var(--soft);grid-column:1/-1;margin-top:-4px}
+#app.picking nav{display:none}
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin:10px 0 18px}
+.pickr{justify-content:space-between;text-align:left;min-height:88px}
+.pickr span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+.pickr small{font-size:.85rem;font-weight:500;color:var(--soft);margin-top:4px}
+.pickr .done{width:40px;height:40px;border-radius:50%;background:var(--ok);color:var(--paper);display:grid;place-content:center;font-size:1.3rem;flex:none}
 @media(max-width:400px){#voice span{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -152,6 +180,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
 const nl=(v,dg=1)=>Number(v).toFixed(dg).replace('.',',');
+const sd=a=>{if(a.length<2)return null;const m=avg(a);return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1))};
+const TAGS=['Goed geslapen','Slecht geslapen','Vrolijk','Onrustig','Moe','Pijn','Ziek','Bezoek gehad','Nieuwe medicatie'];
 const uid=()=>Math.random().toString(36).slice(2,9);
 let timers=[];
 const later=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t);return t};
@@ -164,6 +194,9 @@ const memScore=s=>s.memN?s.mem/s.memN*100:null;
 function finalize(s){const p=[rtScore(s),ordScore(s),memScore(s)].filter(x=>x!=null);s.score=Math.round(avg(p)??0);return s}
 
 /* ---------- storage ---------- */
+/* Uit de vijf reactietijden: mediaan (rt), spreiding (rtSD) en wisselvalligheid (rtCV = SD / gemiddelde).
+   Wisselvalligheid binnen één persoon hangt in onderzoek samen met cognitieve achteruitgang. */
+function withRT(s){if(!s.rts||!s.rts.length){s.rt=0;s.rtSD=null;s.rtCV=null;return finalize(s)}const a=[...s.rts].sort((x,y)=>x-y);s.rt=a[Math.floor(a.length/2)]||0;const d=sd(s.rts);s.rtSD=d==null?null:Math.round(d);s.rtCV=d==null?null:+(d/avg(s.rts)).toFixed(3);return finalize(s)}
 function seed(){
   const st={v:1,name:'',voice:false,big:false,sessions:{},cards:[
     {id:uid(),name:'Lies',rel:'Je kleindochter',hint:'Ze rijdt elke zaterdag paard.',sample:true},
@@ -173,28 +206,92 @@ function seed(){
     {id:uid(),name:'Jef',rel:'Je buurman op de gang',hint:'Hij kaart met je op woensdag.',sample:true}],
     msg:{text:'Goed gedaan! Zondag kom ik langs met de kleinkinderen.',from:'Marc',sample:true}};
   let r=11;const rnd=()=>(r=r*16807%2147483647)/2147483647;
-  const now=new Date();
-  for(let i=13;i>=1;i--){
-    if(i===4||i===10)continue;
-    const p=(13-i)/12;
-    const ordN=6+Math.round(p*2);
-    st.sessions[dk(addDays(now,-i))]=finalize({rt:Math.round(580-110*p+rnd()*70-35),ordN,ordT:+(ordN*(2.7-.8*p)+rnd()*3).toFixed(1),ordE:Math.round(rnd()*2.4*(1-p)),mem:rnd()<.35+p*.5?3:2,memN:3,memO:p>.45?3:2,sample:true});
+  const now=new Date();let n=0;
+  for(let i=28;i>=1;i--){
+    if(i%6===4)continue;
+    const p=Math.min(1,n/5);n++;
+    const base=600-90*p,ordN=6+Math.round(p*2);
+    const rts=[...Array(5)].map(()=>Math.round(base+(rnd()-.5)*150));
+    const mem=rnd()<.4+p*.45?3:2;
+    st.sessions[dk(addDays(now,-i))]=withRT({rts,ordN,ordT:+(ordN*(2.6-.6*p)+rnd()*3).toFixed(1),ordE:Math.round(rnd()*2.2*(1-p*.6)),mem,memFirst:mem,memN:3,memO:p>.6?3:2,hints:rnd()<.3?1:0,hour:9+Math.round(rnd()*2),sample:true});
   }
+  st.notes={[dk(addDays(now,-3))]:{tags:['Slecht geslapen'],text:'',sample:true},[dk(addDays(now,-2))]:{tags:['Bezoek gehad','Vrolijk'],text:'Kleindochter op bezoek.',sample:true}};
+  st.cardStats={};
   return st;
 }
-let S;
+/* Twee standen:
+   - thuis (standaard): één speler, alles op het toestel;
+   - afdeling: de tablet is gekoppeld aan een rusthuis (ROOT.afd). Er zijn meerdere
+     bewoners; S wijst dan naar de bewoner die nu speelt. Rondes gaan in een
+     wachtrij en worden naar de server gestuurd zodra er verbinding is. */
+let S,ROOT;
 const NAT=window.memorNative;
-try{S=JSON.parse(NAT?NAT.data:localStorage.getItem(KEY))}catch(e){S=null}
-if(!S||!S.sessions)S=seed();
-const save=()=>{const j=JSON.stringify(S);try{NAT?NAT.save(j):localStorage.setItem(KEY,j)}catch(e){}};
+try{ROOT=JSON.parse(NAT?NAT.data:localStorage.getItem(KEY))}catch(e){ROOT=null}
+if(!ROOT||!ROOT.sessions)ROOT=seed();
+ROOT.notes=ROOT.notes||{};ROOT.cardStats=ROOT.cardStats||{};
+S=ROOT;
+const save=()=>{const j=JSON.stringify(ROOT);try{NAT?NAT.save(j):localStorage.setItem(KEY,j)}catch(e){}};
 save();
+const AFD=()=>ROOT.afd&&ROOT.afd.token?ROOT.afd:null;
 const keys=()=>Object.keys(S.sessions).sort();
 const todayKey=()=>dk(new Date());
 function prevSession(before){const k=keys().filter(x=>x<before);return k.length?{k:k[k.length-1],s:S.sessions[k[k.length-1]]}:null}
 function inRange(endKey,days){const end=fromKey(endKey),out=[];for(let i=days-1;i>=0;i--){const k=dk(addDays(end,-i));if(S.sessions[k])out.push(S.sessions[k])}return out}
 
+/* ---------- afdeling: server ----------
+   Alleen in de afdelingsstand. De tablet heeft geen inlog, maar een geheim dat hij
+   bij het koppelen kreeg; daarmee kan hij alleen deze vier functies aanroepen. */
+const SBURL='https://lpcyhwsxqrcxvttjscrd.supabase.co',SBKEY='sb_publishable_fDP00HnZ-cU_t8eziCAzkA_8n0g0DCX';
+async function srv(fn,args){
+  const r=await fetch(`${SBURL}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:SBKEY,'Content-Type':'application/json','Content-Profile':'memor','Accept-Profile':'memor'},body:JSON.stringify(args)});
+  const j=await r.json().catch(()=>null);
+  if(!r.ok){const m=(j&&j.message)||'';const e=new Error(/gekoppeld/.test(m)?'gone':/code klopt niet/.test(m)?'Deze code klopt niet of is verlopen.':'Geen verbinding met de server.');throw e}
+  return j;
+}
+function player(id){const A=AFD();A.players=A.players||{};return A.players[id]||(A.players[id]={sessions:{},cardStats:{},notes:{},voice:null,big:null})}
+function usePlayer(id){
+  const A=AFD(),r=A.residents.find(x=>x.id===id);if(!r)return false;
+  const P=player(id),st=r.settings||{};
+  A.cur=id;
+  S={rid:id,name:r.label,code:r.code,sessions:P.sessions,cardStats:P.cardStats,notes:P.notes,cards:r.cards||[],
+     msg:st.msg&&st.msg.text?st.msg:null,settings:st,
+     get voice(){return P.voice??!!st.voice},set voice(v){P.voice=v},
+     get big(){return P.big??!!st.big},set big(v){P.big=v}};
+  document.documentElement.classList.toggle('big',!!S.big);paintVoice();save();return true;
+}
+let syncing=null;
+async function sync(){
+  const A=AFD();if(!A)return;if(syncing)return syncing;
+  syncing=(async()=>{
+    try{
+      await flush();
+      const j=await srv('tablet_sync',{p_token:A.token});
+      A.home=j.home;A.tablet=j.tablet;A.questions=j.questions||[];
+      A.residents=(j.residents||[]).map(r=>{const P=player(r.id);
+        for(const s of r.sessions||[]){const d=s.data||{};if(!P.sessions[s.day]||(P.sessions[s.day].at||0)<=new Date(s.at).getTime())P.sessions[s.day]={...d,at:new Date(s.at).getTime()}}
+        return{id:r.id,code:r.code,label:r.label,unit:r.unit,settings:r.settings||{},cards:r.cards||[]}});
+      A.synced=Date.now();A.error=null;A.gone=false;save();
+      if(S.rid&&!A.residents.some(r=>r.id===S.rid)){S=ROOT;if(view!=='pick')go('pick')}
+      else if(S.rid)usePlayer(S.rid);
+    }catch(e){A.error=e.message;if(e.message==='gone'){A.gone=true}save()}
+    finally{syncing=null}
+  })();
+  return syncing;
+}
+async function flush(){
+  const A=AFD();if(!A)return;A.queue=A.queue||[];
+  while(A.queue.length){const q=A.queue[0];
+    if(q.type==='note')await srv('tablet_note',{p_token:A.token,p_resident:q.rid,p_day:q.day,p_tags:q.tags,p_body:q.body});
+    else await srv('tablet_submit',{p_token:A.token,p_resident:q.rid,p_played_at:q.at,p_score:q.score,p_data:q.data});
+    A.queue.shift();save()}
+}
+addEventListener('online',()=>sync());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+
 /* ---------- adaptive levels ---------- */
+const FIXED={makkelijk:{ordN:4,memO:2},normaal:{ordN:6,memO:3},moeilijk:{ordN:9,memO:4}};
 function levels(){
+  const fx=S.settings&&FIXED[S.settings.level];if(fx)return{...fx};
   const p=prevSession('9999');const L={ordN:6,memO:3};
   if(!p)return L;const s=p.s;
   L.ordN=s.ordN||6;
@@ -214,18 +311,37 @@ document.documentElement.classList.toggle('big',!!S.big);
 
 /* ---------- navigation ---------- */
 let view='home';
-function go(v){stopTimers();view=v;APP.classList.remove('playing');document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v?'page':'false'));({home,week,fam})[v]();V.scrollTop=0;V.focus({preventScroll:true})}
+function go(v){if(AFD()&&!S.rid&&v!=='pick'&&v!=='fam')v='pick';stopTimers();view=v;APP.classList.remove('playing');APP.classList.toggle('picking',v==='pick');document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v?'page':'false'));({home,week,fam,pick})[v]();V.scrollTop=0;V.focus({preventScroll:true})}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 V.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&V.contains(g))go(g.dataset.go)});
 
+/* ---------- afdeling: wie speelt er? ---------- */
+function pick(){
+  const A=AFD();S=ROOT;APP.classList.add('picking');
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current','false'));
+  const tk=todayKey(),list=A.residents||[];
+  const units=[...new Set(list.map(r=>r.unit||''))];
+  const status=A.gone?'<div class="note"><b>Deze tablet is ontkoppeld.</b><p style="margin:6px 0 0">Een beheerder heeft hem losgekoppeld. Koppel hem opnieuw bij Instellingen.</p></div>'
+    :`<p class="small" style="text-align:center">${A.synced?`Bijgewerkt om ${new Date(A.synced).toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'})}`:'Nog niet bijgewerkt'}${(A.queue||[]).length?` · ${A.queue.length} ${A.queue.length===1?'ronde wacht':'rondes wachten'} op verbinding`:''}${A.error&&!A.gone?' · geen verbinding':''}</p>`;
+  V.innerHTML=`<h2>Wie speelt er?</h2><p class="orient">${esc(A.home||'')}</p>
+  ${list.length?units.map(u=>`${units.length>1?`<h3>${esc(u||'Andere')}</h3>`:''}<div class="who">${list.filter(r=>(r.unit||'')===u).map(r=>{const done=!!player(r.id).sessions[tk];
+    return `<button class="big sec pickr" data-r="${esc(r.id)}"><span>${esc(r.label)}<small>Kamer ${esc(r.code)}</small></span>${done?'<b class="done" aria-label="vandaag gespeeld">✓</b>':''}</button>`}).join('')}</div>`).join('')
+    :'<div class="card">Er staan nog geen bewoners klaar. Een beheerder voegt ze toe in het dashboard.</div>'}
+  ${status}
+  <div class="row"><button class="big sec" id="psync">Bijwerken</button><button class="big sec" id="pset">Instellingen van de tablet</button></div>`;
+  V.querySelectorAll('.pickr').forEach(b=>b.onclick=()=>{if(usePlayer(b.dataset.r)){APP.classList.remove('picking');go('home')}});
+  $('#psync').onclick=async()=>{$('#psync').textContent='Bijwerken…';await sync();pick()};
+  $('#pset').onclick=()=>{APP.classList.remove('picking');go('fam')};
+  say('Wie speelt er?');
+}
 function greet(){const h=new Date().getHours();const g=h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond';return S.name?`${g}, ${esc(S.name)}`:g}
-function hasSample(){return Object.values(S.sessions).some(s=>s.sample)||S.cards.some(c=>c.sample)||S.msg?.sample}
+function hasSample(){if(S.rid)return false;return Object.values(S.sessions).some(s=>s.sample)||S.cards.some(c=>c.sample)||Object.values(S.notes||{}).some(n=>n.sample)||S.msg?.sample}
 
 /* ---------- home ---------- */
 function home(){
   const now=new Date(),tk=todayKey(),t=S.sessions[tk];
   const rib=[];for(let i=6;i>=0;i--){const d=addDays(now,-i),k=dk(d);rib.push(`<div>${WDS[d.getDay()]}<span class="dot ${S.sessions[k]?'on':''} ${i===0?'today':''}" title="${S.sessions[k]?'gespeeld':'niet gespeeld'}"></span></div>`)}
-  V.innerHTML=`<h2>${greet()}</h2>
+  V.innerHTML=`<h2>${greet()}</h2><p class="orient">${orient()}</p>
   <div class="cal"><div class="sheet">
     <div class="top"><span class="ring" style="left:22%"></span><span class="ring" style="right:22%"></span>${MO[now.getMonth()]} ${now.getFullYear()}</div>
     <div class="day">${now.getDate()}</div><div class="wd">${WD[now.getDay()]}</div>
@@ -235,30 +351,47 @@ function home(){
      :`<button class="big" id="start"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>Begin de ochtendronde</button>`}
   <div class="ribbon" aria-label="Gespeeld deze week">${rib.join('')}</div>
   <p class="small" style="margin-top:14px;text-align:center">Geen vragenlijst. Gewoon spelen: een lamp, een puzzel en je familie.</p>
-  ${hasSample()?'<p class="small" style="text-align:center"><span class="sample">Voorbeeldgegevens</span> Wis ze bij Familie &amp; zorg.</p>':''}`;
+  ${hasSample()?'<p class="small" style="text-align:center"><span class="sample">Voorbeeldgegevens</span> Wis ze bij Familie &amp; zorg.</p>':''}
+  ${AFD()?`<button class="toolbtn" id="swap" style="margin:16px auto 0">Iemand anders speelt</button>`:''}`;
+  if($('#swap'))$('#swap').onclick=()=>go('pick');
   $('#start').onclick=startRound;
   if($('#res'))$('#res').onclick=()=>result(tk);
-  say(`${greet().replace(/,.*/,'')}. Het is ${WD[now.getDay()]} ${now.getDate()} ${MO[now.getMonth()]}.`);
+  say(`${greet().replace(/,.*/,'')}. Het is ${WD[now.getDay()]} ${now.getDate()} ${MO[now.getMonth()]}. ${orient()}`);
 }
+/* Realiteitsoriëntatie (zoals in cognitieve stimulatie): seizoen en dagdeel, elke dag. */
+function orient(){const d=new Date(),m=d.getMonth(),h=d.getHours();
+  const season=m<2||m===11?'winter':m<5?'lente':m<8?'zomer':'herfst';
+  const part=h<12?'ochtend':h<18?'middag':'avond';
+  return `Het is ${season}. Het is ${part}.`}
 
 /* ---------- round ---------- */
 let R;
 function startRound(){
   const L=levels();
-  R={rt:[],ordN:L.ordN,memO:L.memO,step:0};
+  const st=S.settings||{},kort=st.length==='kort',on=st.games||{};
+  const seq=[];
+  const OQ=orientQuestions();if(OQ.length)seq.push('orient');
+  ['lamp','volgorde','wie'].forEach(k=>{if(on[k]!==false)seq.push(k)});
+  if(!seq.some(k=>k!=='orient'))seq.push('lamp');
+  R={rt:[],ordN:L.ordN,memO:L.memO,step:0,t0:Date.now(),hour:new Date().getHours(),hints:0,memRT:[],
+     seq,tries:kort?3:5,memQ:kort?2:3,OQ,DQ:dayQuestions(),orient:[],answers:[]};
   APP.classList.add('playing');
   intro(0);
 }
-const GAMES=[
-  {t:'De lamp',d:'Wacht tot de lamp geel oplicht. Druk er dan zo snel mogelijk op. Vijf keer.',run:()=>reaction()},
-  {t:'Getallen op volgorde',d:'',run:()=>order()},
-  {t:'Wie is het?',d:'Je familie vertelt iets over zichzelf. Kies wie het is.',run:()=>memory()}];
-function steps(i){return `<div class="steps" aria-label="Spel ${i+1} van 3">${[0,1,2].map(j=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div>`}
-function topbar(i){return `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="small" style="font-weight:700">Spel ${i+1} van 3</span><button class="toolbtn" id="quit">Stoppen</button></div>${steps(i)}`}
+const GAMES={
+  orient:{t:'Even kijken',d:'Een paar korte vragen over vandaag. Neem je tijd.',run:()=>orientGame()},
+  lamp:{t:'De lamp',d:'',run:()=>reaction()},
+  volgorde:{t:'Getallen op volgorde',d:'',run:()=>order()},
+  wie:{t:'Wie is het?',d:'Je familie vertelt iets over zichzelf. Kies wie het is.',run:()=>memory()}};
+const TELW=['nul','een','twee','drie','vier','vijf'];
+function steps(i){const n=R.seq.length;return `<div class="steps" aria-label="Stap ${i+1} van ${n}">${R.seq.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div>`}
+function topbar(i){return `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="small" style="font-weight:700">Stap ${i+1} van ${R.seq.length}</span><button class="toolbtn" id="quit">Stoppen</button></div>${steps(i)}`}
 function bindQuit(){$('#quit').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}go('home')}}
+function nextStep(){const i=R.step+1;if(i<R.seq.length)intro(i);else afterGames()}
 function intro(i){
-  stopTimers();R.step=i;const g=GAMES[i];
-  const d=i===1?`Tik de getallen aan van 1 tot ${R.ordN}. Rustig aan, juist is belangrijker dan snel.`:g.d;
+  stopTimers();R.step=i;const k=R.seq[i],g=GAMES[k];
+  const d=k==='volgorde'?`Tik de getallen aan van 1 tot ${R.ordN}. Rustig aan, juist is belangrijker dan snel.`
+    :k==='lamp'?`Wacht tot de lamp geel oplicht. Druk er dan zo snel mogelijk op. ${TELW[R.tries][0].toUpperCase()+TELW[R.tries].slice(1)} keer.`:g.d;
   V.innerHTML=`${topbar(i)}<h2>${g.t}</h2><div class="card" style="font-size:1.25rem">${d}</div>
   <div class="row"><button class="big" id="go">Ik ben klaar</button></div>`;
   bindQuit();$('#go').onclick=g.run;say(`${g.t}. ${d}`);V.scrollTop=0;
@@ -267,16 +400,16 @@ function intro(i){
 /* game 1: reaction lamp */
 function reaction(){
   let state='wait',t0=0;
-  V.innerHTML=`${topbar(0)}<h2>De lamp</h2><div class="lampwrap"><button class="lamp" id="lamp" aria-live="polite">Wacht…</button></div><p class="msg" id="m">Poging 1 van 5</p>`;
+  V.innerHTML=`${topbar(R.step)}<h2>De lamp</h2><div class="lampwrap"><button class="lamp" id="lamp" aria-live="polite">Wacht…</button></div><p class="msg" id="m">Poging 1 van ${R.tries}</p>`;
   bindQuit();const lamp=$('#lamp'),m=$('#m');
-  const arm=()=>{state='wait';lamp.classList.remove('on');lamp.textContent='Wacht…';m.textContent=`Poging ${R.rt.length+1} van 5`;later(()=>{state='go';lamp.classList.add('on');lamp.textContent='Druk!';t0=performance.now()},1300+Math.random()*2200)};
+  const arm=()=>{state='wait';lamp.classList.remove('on');lamp.textContent='Wacht…';m.textContent=`Poging ${R.rt.length+1} van ${R.tries}`;later(()=>{state='go';lamp.classList.add('on');lamp.textContent='Druk!';t0=performance.now()},1300+Math.random()*2200)};
   const hit=e=>{if(e)e.preventDefault();
     if(state==='wait'){stopTimers();state='pause';lamp.textContent='Even wachten';m.textContent='Iets te vroeg. Geen probleem, we proberen opnieuw.';later(arm,1600);return}
     if(state!=='go')return;
     const ms=Math.round(performance.now()-t0);state='pause';R.rt.push(ms);lamp.classList.remove('on');lamp.textContent=`${ms} ms`;
     m.textContent=ms<450?'Bliksemsnel!':ms<650?'Goed zo!':'Gevangen!';
     try{navigator.vibrate&&navigator.vibrate(40)}catch(err){}
-    if(R.rt.length<5)later(arm,1300);else later(()=>intro(1),1500);
+    if(R.rt.length<R.tries)later(arm,1300);else later(nextStep,1500);
   };
   lamp.addEventListener('pointerdown',hit);
   lamp.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')hit(e)});
@@ -288,53 +421,133 @@ function order(){
   const N=R.ordN,cols=N<=6?3:N<=9?3:4;
   const nums=[...Array(N)].map((_,i)=>i+1).sort(()=>Math.random()-.5);
   let next=1,err=0;const t0=performance.now();
-  V.innerHTML=`${topbar(1)}<div class="next" aria-live="polite">Zoek <b id="nx">1</b></div>
+  V.innerHTML=`${topbar(R.step)}<div class="next" aria-live="polite">Zoek <b id="nx">1</b></div>
   <div class="grid" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${nums.map(n=>`<button class="tile" data-n="${n}">${n}</button>`).join('')}</div>
   <p class="msg" id="m"></p>`;
   bindQuit();
   V.querySelector('.grid').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b||b.classList.contains('done'))return;
     const n=+b.dataset.n;
     if(n===next){b.classList.add('done');next++;$('#m').textContent='';
-      if(next>N){R.ordT=+((performance.now()-t0)/1000).toFixed(1);R.ordE=err;$('#nx').textContent='✓';$('#m').textContent=`Klaar in ${nl(R.ordT)} seconden!`;later(()=>intro(2),1500);return}
+      if(next>N){R.ordT=+((performance.now()-t0)/1000).toFixed(1);R.ordE=err;$('#nx').textContent='✓';$('#m').textContent=`Klaar in ${nl(R.ordT)} seconden!`;later(nextStep,1500);return}
       $('#nx').textContent=next;
     }else{err++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('#m').textContent=`Dat is ${n}. We zoeken ${next}.`}
   });
 }
 
-/* game 3: family memory */
+/* game 3: family memory
+   Gezicht-naam leren zoals in geheugentraining bij dementie:
+   - spaced retrieval: kaarten die moeilijk gingen of lang niet gezien zijn komen eerst terug;
+   - foutloos leren: een fout wordt niet afgestraft, de keuze valt weg en er komt een tip,
+     na twee keer mis licht het juiste antwoord op, zodat elke vraag eindigt met succes;
+   - de score telt alleen 'meteen juist, zonder tip', zodat ze vergelijkbaar blijft. */
+function pickCards(cards,n){
+  const today=fromKey(todayKey());
+  return cards.map(c=>{const st=S.cardStats[c.id]||{seen:0,ok:0,last:null};
+    const rate=(st.ok+1)/(st.seen+2);const days=st.last?(today-fromKey(st.last))/864e5:14;
+    return{c,p:(1-rate)*2+Math.min(days,14)/7+Math.random()*.4}}).sort((a,b)=>b.p-a.p).slice(0,n).map(x=>x.c);
+}
+function faceHTML(c,reveal){return c.photo?`<img src="${esc(c.photo)}" alt="">`:(reveal?esc(c.name[0].toUpperCase()):'?')}
 function memory(){
-  const cards=S.cards.filter(c=>c.name&&(c.rel||c.hint));
-  if(cards.length<2){R.mem=0;R.memN=0;R.memO=0;
-    V.innerHTML=`${topbar(2)}<h2>Wie is het?</h2><div class="card">Er zijn nog geen herinneringen van familie. Vraag iemand om ze toe te voegen bij <b>Familie &amp; zorg</b>.</div><div class="row"><button class="big" id="go">Naar mijn dagkaart</button></div>`;
-    bindQuit();$('#go').onclick=finishRound;return}
-  const pool=[...cards].sort(()=>Math.random()-.5).slice(0,3);
+  const cards=S.cards.filter(c=>c.name&&(c.rel||c.hint||c.photo));
+  if(cards.length<2){R.mem=0;R.memFirst=0;R.memN=0;R.memO=0;
+    V.innerHTML=`${topbar(R.step)}<h2>Wie is het?</h2><div class="card">Er zijn nog geen herinneringen van familie. Vraag iemand om ze toe te voegen bij <b>Familie &amp; zorg</b>.</div><div class="row"><button class="big" id="go">Verder</button></div>`;
+    bindQuit();$('#go').onclick=nextStep;return}
+  const pool=pickCards(cards,R.memQ);
   const opts=Math.min(R.memO,cards.length);
-  R.mem=0;R.memN=pool.length;let q=0;
-  const ask=()=>{const c=pool[q];
+  R.mem=0;R.memFirst=0;R.memN=pool.length;let q=0;
+  const ask=()=>{const c=pool[q];let tries=0,tip=false;const t0=performance.now();
     const others=cards.filter(x=>x.id!==c.id).sort(()=>Math.random()-.5).slice(0,opts-1);
     const choices=[c,...others].sort(()=>Math.random()-.5);
-    V.innerHTML=`${topbar(2)}<p class="small" style="font-weight:700">Vraag ${q+1} van ${pool.length}</p>
-    <div class="clue"><div class="face" aria-hidden="true">?</div><div class="rel">${esc(c.rel)}</div><div class="hint">${esc(c.hint)}</div></div>
+    V.innerHTML=`${topbar(R.step)}<p class="small" style="font-weight:700">Vraag ${q+1} van ${pool.length}</p>
+    <div class="clue"><div class="face" aria-hidden="true">${faceHTML(c,false)}</div><div class="rel">${esc(c.rel)}</div><div class="hint">${esc(c.hint)}</div><div class="tipline" id="tl" aria-live="polite"></div></div>
     <div class="row" id="ch">${choices.map(x=>`<button class="big sec opt" data-id="${esc(x.id)}">${esc(x.name)}</button>`).join('')}</div>
+    <button class="toolbtn" id="tip" style="margin:14px auto 0">Geef een tip</button>
     <p class="msg" id="m" style="margin-top:14px"></p>`;
     bindQuit();say(`${c.rel}. ${c.hint} Wie is het?`);
-    $('#ch').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||$('#ch').dataset.done)return;$('#ch').dataset.done=1;
-      const ok=b.dataset.id===c.id;if(ok)R.mem++;
-      V.querySelectorAll('.opt').forEach(o=>o.classList.add(o.dataset.id===c.id?'right':'wrong'));
-      $('#m').textContent=ok?`Juist! Het is ${c.name}.`:`Het was ${c.name}. Volgende keer beter!`;
-      V.querySelector('.face').textContent=c.name[0].toUpperCase();
+    const showTip=()=>{if(!tip){tip=true;R.hints++}$('#tl').textContent=`Begint met een ${c.name[0].toUpperCase()}`;say($('#tl').textContent)};
+    $('#tip').onclick=showTip;
+    $('#ch').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled||$('#ch').dataset.done)return;
+      if(b.dataset.id!==c.id){tries++;b.disabled=true;b.classList.add('wrong');
+        if(tries>=2){V.querySelector(`.opt[data-id="${CSS.escape(c.id)}"]`).classList.add('glow');$('#m').textContent=`Het is ${c.name}. Tik op ${c.name}.`}
+        else{showTip();$('#m').textContent='Nog niet. Probeer nog eens.'}
+        say($('#m').textContent);return}
+      $('#ch').dataset.done=1;R.memRT.push((performance.now()-t0)/1000);
+      const first=tries===0&&!tip;if(first)R.memFirst++;if(tries===0)R.mem++;
+      const st=S.cardStats[c.id]||{seen:0,ok:0,last:null};st.seen++;if(first)st.ok++;st.last=todayKey();S.cardStats[c.id]=st;
+      b.classList.add('right');$('#tip').remove();
+      $('#m').textContent=first?`Juist! Het is ${c.name}.`:`Ja, het is ${c.name}. Goed gedaan.`;
+      V.querySelector('.face').innerHTML=faceHTML(c,true);
       say($('#m').textContent);
-      const nb=document.createElement('button');nb.className='big';nb.textContent=q<pool.length-1?'Volgende vraag':'Naar mijn dagkaart';nb.style.marginTop='8px';
-      nb.onclick=()=>{q++;q<pool.length?ask():finishRound()};$('#m').after(nb);nb.focus();
+      const nb=document.createElement('button');nb.className='big';nb.textContent=q<pool.length-1?'Volgende vraag':R.step<R.seq.length-1||R.DQ.length?'Verder':'Naar mijn dagkaart';nb.style.marginTop='8px';
+      nb.onclick=()=>{q++;q<pool.length?ask():nextStep()};$('#m').after(nb);nb.focus();
     });
   };
   ask();
 }
 
+/* ---------- oriëntatie en dagvraag ----------
+   Oriëntatie zoals bij realiteitsoriëntatie: seizoen en weekdag (automatisch) en
+   vragen van het rusthuis met één juist antwoord. Foutloos leren: een fout
+   antwoord valt weg, na twee keer mis licht het juiste op. Telt als "meteen
+   juist" alleen bij de eerste keer. De dagvraag heeft geen juist of fout. */
+const SEASONS=['Lente','Zomer','Herfst','Winter'];
+function orientQuestions(){
+  const A=AFD();if(!A||!S.rid)return[];
+  const out=[],st=S.settings||{},d=new Date(),m=d.getMonth();
+  if(st.orient!==false){
+    const season=m<2||m===11?3:m<5?0:m<8?1:2;
+    out.push({id:'auto-seizoen',prompt:'Welk seizoen is het nu?',options:SEASONS,answer:season});
+    const wd=d.getDay(),others=[1,2,3,4,5,6,0].filter(x=>x!==wd).sort(()=>Math.random()-.5).slice(0,2);
+    const opts=[wd,...others].sort((a,b)=>((a+6)%7)-((b+6)%7));
+    out.push({id:'auto-weekdag',prompt:'Welke dag is het vandaag?',options:opts.map(x=>WD[x][0].toUpperCase()+WD[x].slice(1)),answer:opts.indexOf(wd)});
+  }
+  (A.questions||[]).filter(q=>q.kind==='orientatie'&&(!q.resident||q.resident===S.rid)).slice(0,3).forEach(q=>out.push(q));
+  return out.slice(0,4);
+}
+function dayQuestions(){const A=AFD();if(!A||!S.rid)return[];return(A.questions||[]).filter(q=>q.kind==='dag'&&(!q.resident||q.resident===S.rid)).slice(0,3)}
+function orientGame(){
+  let qi=0;
+  const ask=()=>{const q=R.OQ[qi];let tries=0;
+    V.innerHTML=`${topbar(R.step)}<p class="small" style="font-weight:700">Vraag ${qi+1} van ${R.OQ.length}</p>
+    <div class="clue"><div class="rel">${esc(q.prompt)}</div></div>
+    <div class="row" id="ch">${q.options.map((o,j)=>`<button class="big sec opt" data-j="${j}">${esc(o)}</button>`).join('')}</div>
+    <p class="msg" id="m" style="margin-top:14px"></p>`;
+    bindQuit();say(`${q.prompt} ${q.options.join(', ')}.`);
+    $('#ch').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled||$('#ch').dataset.done)return;
+      const j=+b.dataset.j;
+      if(j!==q.answer){tries++;b.disabled=true;b.classList.add('wrong');
+        if(tries>=2){V.querySelector(`.opt[data-j="${q.answer}"]`).classList.add('glow');$('#m').textContent=`Het is ${q.options[q.answer]}.`}
+        else $('#m').textContent='Nog niet. Probeer nog eens.';
+        say($('#m').textContent);return}
+      $('#ch').dataset.done=1;b.classList.add('right');
+      R.orient.push({q:q.id,first:tries===0});
+      $('#m').textContent=tries===0?'Juist!':`Ja, ${q.options[q.answer]}. Goed zo.`;say($('#m').textContent);
+      const nb=document.createElement('button');nb.className='big';nb.textContent=qi<R.OQ.length-1?'Volgende vraag':'Verder';nb.style.marginTop='8px';
+      nb.onclick=()=>{qi++;qi<R.OQ.length?ask():nextStep()};$('#m').after(nb);nb.focus();
+    });
+  };
+  ask();
+}
+function afterGames(){
+  if(!R.DQ.length)return finishRound();
+  let qi=0;APP.classList.add('playing');
+  const ask=()=>{const q=R.DQ[qi];stopTimers();
+    V.innerHTML=`<h2>${R.DQ.length>1?`Nog ${R.DQ.length-qi===1?'één vraag':R.DQ.length-qi+' vragen'}`:'Nog één vraag'}</h2>
+    <div class="clue"><div class="rel">${esc(q.prompt)}</div><div class="hint">Er is geen goed of fout antwoord.</div></div>
+    <div class="row" id="ch">${q.options.map((o,j)=>`<button class="big sec opt" data-j="${j}">${esc(o)}</button>`).join('')}</div>`;
+    say(`${q.prompt} ${q.options.join(', ')}.`);
+    $('#ch').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const j=+b.dataset.j;
+      R.answers.push({q:q.id,a:j,p:q.prompt,t:q.options[j]});qi++;qi<R.DQ.length?ask():finishRound()});
+  };
+  ask();
+}
 function finishRound(){
-  const sorted=[...R.rt].sort((a,b)=>a-b);
-  const s=finalize({rt:sorted[Math.floor(sorted.length/2)]||0,ordN:R.ordN,ordT:R.ordT,ordE:R.ordE,mem:R.mem,memN:R.memN,memO:R.memO,at:Date.now()});
-  const tk=todayKey();S.sessions[tk]=s;save();result(tk);
+  const s=withRT({rts:R.rt,ordN:R.seq.includes('volgorde')?R.ordN:0,ordT:R.ordT,ordE:R.ordE,mem:R.memFirst,memFirst:R.memFirst,memAny:R.mem,memN:R.memN,memO:R.memO,hints:R.hints,
+    memRT:R.memRT.length?+avg(R.memRT).toFixed(1):null,hour:R.hour,dur:Math.round((Date.now()-R.t0)/1000),at:Date.now(),
+    ...(R.orient.length?{orient:R.orient,orN:R.orient.length,orOK:R.orient.filter(x=>x.first).length}:{}),...(R.answers.length?{answers:R.answers}:{})});
+  const tk=todayKey();S.sessions[tk]=s;
+  const A=AFD();if(A&&S.rid){A.queue=A.queue||[];A.queue.push({rid:S.rid,at:new Date(s.at).toISOString(),score:s.score,data:s});sync()}
+  save();result(tk);
 }
 
 /* ---------- day card ---------- */
@@ -359,13 +572,13 @@ function result(k){
    <div><p style="font-size:1.15rem;font-weight:700;margin:0 0 6px">${verdict}</p>
    <p class="small" style="margin:0">${ps?cmpLine(s.score,ps.score,false,'pt',label):''}${wAvg!=null?`<br>Gemiddelde vorige 7 dagen: <b>${Math.round(wAvg)}</b>`:''}</p></div></div>
    <ul class="lines">
-    <li><span>De lamp<br><span class="small">reactietijd</span></span><span class="val">${s.rt?s.rt+' ms':'–'}</span><span class="cmp">${cmpLine(s.rt||null,ps?.rt||null,true,'ms',label||'vorige keer')}</span></li>
-    <li><span>Getallen op volgorde<br><span class="small">${s.ordN} getallen, ${s.ordE} ${s.ordE===1?'misser':'missers'}</span></span><span class="val">${s.ordT!=null?nl(s.ordT):'–'} s</span><span class="cmp">${ps&&ps.ordN&&ps.ordN!==s.ordN?`<span class="muted">Andere moeilijkheid dan ${label}: ${nl(perTile(s))} s per getal, toen ${nl(perTile(ps))} s.</span>`:cmpLine(s.ordT,ps?.ordT,true,'s',label||'vorige keer')}</span></li>
-    <li><span>Wie is het?<br><span class="small">${s.memN?`met ${s.memO} keuzes`:'overgeslagen'}</span></span><span class="val">${s.memN?`${s.mem} van ${s.memN}`:'–'}</span><span class="cmp">${s.memN?(s.mem===s.memN?'<span class="up">Allemaal juist!</span>':'<span class="muted">Mooi geprobeerd.</span>'):''}</span></li>
+    ${s.rt?`<li><span>De lamp<br><span class="small">reactietijd</span></span><span class="val">${s.rt?s.rt+' ms':'–'}</span><span class="cmp">${cmpLine(s.rt||null,ps?.rt||null,true,'ms',label||'vorige keer')}</span></li>`:''}
+    ${s.ordN?`<li><span>Getallen op volgorde<br><span class="small">${s.ordN} getallen, ${s.ordE} ${s.ordE===1?'misser':'missers'}</span></span><span class="val">${s.ordT!=null?nl(s.ordT):'–'} s</span><span class="cmp">${ps&&ps.ordN&&ps.ordN!==s.ordN?`<span class="muted">Andere moeilijkheid dan ${label}: ${nl(perTile(s))} s per getal, toen ${nl(perTile(ps))} s.</span>`:cmpLine(s.ordT,ps?.ordT,true,'s',label||'vorige keer')}</span></li>`:''}
+    ${s.memN||!S.rid?`<li><span>Wie is het?<br><span class="small">${s.memN?`met ${s.memO} keuzes`:'overgeslagen'}</span></span><span class="val">${s.memN?`${s.mem} van ${s.memN}`:'–'}</span><span class="cmp">${s.memN?(s.mem===s.memN?'<span class="up">Allemaal meteen juist!</span>':'<span class="muted">Meteen juist, zonder tip. De rest lukte met een tip.</span>'):''}</span></li>`:''}
    </ul></div>
   ${S.msg&&S.msg.text?`<div class="note"><b>Bericht van ${esc(S.msg.from||'je familie')}</b><p style="margin:6px 0 0;font-size:1.15rem">${esc(S.msg.text)}</p></div>`:''}
   <p class="small" style="margin-top:14px">Volgende keer past de app zich aan: <b>${L.ordN} getallen</b> en <b>${L.memO} keuzes</b> bij Wie is het?</p>
-  <div class="row"><button class="big" data-go="week">Bekijk mijn week</button><button class="big sec" data-go="home">Klaar voor vandaag</button></div>`;
+  <div class="row"><button class="big" data-go="week">Bekijk mijn week</button><button class="big sec" data-go="${AFD()?'pick':'home'}">Klaar voor vandaag</button></div>`;
   V.scrollTop=0;say(`Je dagscore is ${s.score}. ${verdict} ${S.msg?.text?'Er is een bericht van '+(S.msg.from||'je familie')+'. '+S.msg.text:''}`);
 }
 
@@ -375,7 +588,7 @@ function week(){
   const now=new Date(),tk=todayKey();
   const cur=stats(inRange(tk,7)),prv=stats(inRange(dk(addDays(now,-7)),7));
   const rows=[];for(let i=6;i>=0;i--){const d=addDays(now,-i),k=dk(d),s=S.sessions[k];
-    rows.push(`<li class="${i===0?'today':''}"><span class="lab">${WDS[d.getDay()]} ${d.getDate()}</span>${s?`<span class="tr"><span class="fill" style="display:block;width:${clamp(s.score)}%"></span></span><span class="n">${s.score}</span>`:'<span class="tr"><span class="miss">niet gespeeld</span></span><span class="n"></span>'}</li>`)}
+    rows.push(`<li class="${i===0?'today':''}"><span class="lab">${WDS[d.getDay()]} ${d.getDate()}</span>${s?`<span class="tr"><span class="fill" style="display:block;width:${clamp(s.score)}%"></span></span><span class="n">${s.score}</span>`:'<span class="tr"><span class="miss">niet gespeeld</span></span><span class="n"></span>'}${S.notes[k]?.tags?.length?`<span class="daynote">${esc(S.notes[k].tags.join(' · '))}</span>`:''}</li>`)}
   const diff=cur.score!=null&&prv.score!=null?cur.score-prv.score:null;
   const head=cur.n===0?'Deze week nog niet gespeeld':diff==null?`${cur.n} van 7 dagen gespeeld`:diff>=3?'Je bent deze week scherper dan vorige week':diff<=-3?'Deze week iets minder vlot dan vorige week':'Deze week even sterk als vorige week';
   const flag=cur.n>=4&&prv.n>=4&&diff!=null&&diff<=-12;
@@ -395,6 +608,48 @@ function week(){
   say(head);
 }
 
+/* ---------- verloop t.o.v. het eigen begin ----------
+   Iedereen wordt met zichzelf vergeleken, niet met een norm. De eerste 3 rondes zijn oefening
+   (leereffect) en tellen niet mee. Basislijn = ronde 4 tot 13. Recent = laatste 7 rondes.
+   Een signaal = recent gemiddelde minstens 1,5 standaardafwijking slechter dan de basislijn. */
+const METRICS=[
+  {id:'score',label:'Dagscore',get:s=>s.score,hi:true,unit:'',dg:0},
+  {id:'rt',label:'Reactietijd',get:s=>s.rt||null,hi:false,unit:' ms',dg:0},
+  {id:'cv',label:'Wisselvalligheid van de reactie',get:s=>s.rtCV!=null?s.rtCV*100:null,hi:false,unit:' %',dg:0},
+  {id:'per',label:'Tijd per getal',get:s=>s.ordN?s.ordT/s.ordN:null,hi:false,unit:' s',dg:1},
+  {id:'mem',label:'Wie is het? meteen juist',get:s=>s.memN?(s.memFirst??s.mem)/s.memN*100:null,hi:true,unit:' %',dg:0}];
+function trend(){
+  const all=keys().map(k=>S.sessions[k]);
+  const need=15;if(all.length<need)return{ready:false,left:need-all.length,n:all.length};
+  const base=all.slice(3,Math.min(13,all.length-7)),recent=all.slice(-7);
+  const rows=METRICS.map(m=>{const b=base.map(m.get).filter(v=>v!=null),r=recent.map(m.get).filter(v=>v!=null);
+    if(b.length<4||r.length<4)return null;
+    const bm=avg(b),rm=avg(r),bs=Math.max(sd(b)||0,Math.abs(bm)*.05,.0001);
+    const z=(rm-bm)/bs,worse=m.hi?z<0:z>0;
+    return{...m,bm,rm,z,worse,flag:worse&&Math.abs(z)>=1.5,better:!worse&&Math.abs(z)>=1}}).filter(Boolean);
+  const now=new Date();let played=0;for(let i=0;i<14;i++)if(S.sessions[dk(addDays(now,-i))])played++;
+  const parts={ochtend:[],middag:[],avond:[]};all.forEach(s=>{if(s.hour==null)return;parts[s.hour<12?'ochtend':s.hour<18?'middag':'avond'].push(s.score)});
+  return{ready:true,rows,played,parts,n:all.length,flags:rows.filter(r=>r.flag)};
+}
+function trendHTML(){
+  const t=trend(),f=(v,dg)=>nl(v,dg);
+  if(!t.ready)return `<p>Na 15 rondes verschijnt hier het verloop ten opzichte van het eigen begin. Nog ${t.left} ${t.left===1?'ronde':'rondes'}.</p>`;
+  const rows=t.rows.map(r=>{const w=Math.min(Math.abs(r.z),3)/3*50,left=r.z<0?50-w:50,cls=r.flag?'bad':r.better?'good':'';
+    return `<li><span>${r.label}</span><span class="val ${r.flag?'flagtxt':''}">${r.flag?'lager dan begin':r.better?'beter dan begin':'stabiel'}</span>
+    <span class="dev" aria-hidden="true"><i class="${cls}" style="left:${left}%;width:${Math.max(w,1)}%"></i></span>
+    <span class="meta">Begin ${f(r.bm,r.dg)}${r.unit} · laatste 7 rondes ${f(r.rm,r.dg)}${r.unit}</span></li>`}).join('');
+  const pa=Object.entries(t.parts).filter(([,v])=>v.length>=3);
+  const tod=pa.length>=2?`<p class="small" style="margin-top:10px">Gemiddelde dagscore per dagdeel: ${pa.map(([k,v])=>`${k} ${Math.round(avg(v))}`).join(' · ')}.</p>`:'';
+  const flag=t.flags.length?`<div class="note"><b>Aanhoudend lager dan het eigen begin: ${t.flags.map(r=>r.label.toLowerCase()).join(', ')}.</b><p style="margin:6px 0 0">Dit is geen diagnose. Slaap, pijn, een infectie of nieuwe medicatie spelen vaak mee: kijk naar de zorgnotities. Blijft het zo, bespreek het dan met de huisarts of het zorgteam.</p></div>`:'';
+  return `<ul class="trend">${rows}</ul><p class="small" style="margin-top:10px">Gespeeld in de laatste 14 dagen: <b>${t.played} van 14</b>. Minder gaan spelen kan ook iets zeggen.</p>${tod}${flag}`;
+}
+function csv(){
+  const head='datum,uur,dagscore,reactie_mediaan_ms,reactie_sd_ms,reactie_cv,reacties_ms,getallen,getallen_s,getallen_missers,wie_meteen_juist,wie_vragen,wie_keuzes,tips,wie_s_per_vraag,duur_s,notities';
+  const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+  return [head,...keys().map(k=>{const s=S.sessions[k],n=S.notes[k];
+    return [k,s.hour??'',s.score,s.rt||'',s.rtSD??'',s.rtCV??'',q((s.rts||[]).join(' ')),s.ordN??'',s.ordT??'',s.ordE??'',s.memFirst??s.mem??'',s.memN??'',s.memO??'',s.hints??'',s.memRT??'',s.dur??'',q(n?[...(n.tags||[]),n.text].filter(Boolean).join(' | '):'')].join(',')})].join('\n');
+}
+
 /* ---------- family & care ---------- */
 function report(){
   const now=new Date(),tk=todayKey(),cur=stats(inRange(tk,7)),prv=stats(inRange(dk(addDays(now,-7)),7));
@@ -405,10 +660,56 @@ Gespeeld: ${cur.n} van 7 dagen
 Dagscore: ${f(cur.score)} (vorige week ${f(prv.score)})
 Reactietijd: ${f(cur.rt)} ms (vorige week ${f(prv.rt)} ms)
 Volgorde: ${f(cur.per,1)} s per getal (vorige week ${f(prv.per,1)} s)
-Wie is het?: ${f(cur.mem)}% juist (vorige week ${f(prv.mem)}%)
-Spelresultaten, geen medische meting.`;
+Wie is het?: ${f(cur.mem)}% meteen juist (vorige week ${f(prv.mem)}%)
+Wisselvalligheid reactie: ${f(avg(inRange(tk,7).filter(x=>x.rtCV!=null).map(x=>x.rtCV*100)))}% (vorige week ${f(avg(inRange(dk(addDays(now,-7)),7).filter(x=>x.rtCV!=null).map(x=>x.rtCV*100)))}%)
+${(()=>{const t=trend();return t.ready?(t.flags.length?'Aanhoudend lager dan het eigen begin: '+t.flags.map(r=>r.label.toLowerCase()).join(', '):'Ten opzichte van het eigen begin: geen aanhoudende daling'):'Eigen basislijn: nog te weinig rondes'})()}
+Zorgnotities: ${(()=>{const o=[];for(let i=6;i>=0;i--){const k=dk(addDays(now,-i)),n=S.notes[k];if(n&&(n.tags?.length||n.text))o.push(`${WDS[addDays(now,-i).getDay()]} ${[...(n.tags||[]),n.text].filter(Boolean).join(', ')}`)}return o.join('; ')||'geen'})()}
+Spelresultaten, geen medische meting of diagnose.`;
+}
+function famAfd(){
+  const A=AFD();
+  if(!S.rid){
+    V.innerHTML=`<h2>Instellingen van de tablet</h2>
+    <div class="card"><h3 style="margin-top:0">Gekoppeld</h3><p>Deze tablet hoort bij <b>${esc(A.home||'')}</b> als <b>${esc(A.tablet||'')}</b>.</p>
+     <p class="small">Bewoners, vragen, herinneringen en berichten beheert het team in het dashboard op javacsoftware.be/memor/beheer.</p>
+     ${(A.queue||[]).length?`<p><b>${A.queue.length} ${A.queue.length===1?'ronde wacht':'rondes wachten'} op verbinding.</b></p>`:''}
+     <div class="row"><button class="big sec" id="fsync">Nu bijwerken</button><button class="big sec" id="fpick">Naar de bewoners</button><button class="big sec danger" id="funpair">Tablet ontkoppelen</button></div><div id="confirm"></div></div>
+    <p class="small" style="margin-top:14px">Rondes, antwoorden en notities gaan naar de server van het rusthuis (EU, Parijs). Memor is geen medisch hulpmiddel en stelt geen diagnose.</p>`;
+    $('#fsync').onclick=async()=>{$('#fsync').textContent='Bijwerken…';await sync();famAfd()};
+    $('#fpick').onclick=()=>go('pick');
+    $('#funpair').onclick=()=>{$('#confirm').innerHTML=`<div class="note"><b>Tablet ontkoppelen?</b><p style="margin:6px 0 12px">${(A.queue||[]).length?`<b>${A.queue.length} rondes zijn nog niet verstuurd en gaan verloren.</b> `:''}De resultaten op de server blijven bewaard. Daarna werkt Memor weer als gewone app.</p><div class="row"><button class="big danger sec" id="yes">Ja, ontkoppelen</button><button class="big sec" id="no">Nee</button></div></div>`;
+      $('#no').onclick=()=>{$('#confirm').innerHTML=''};
+      $('#yes').onclick=()=>{delete ROOT.afd;S=ROOT;save();APP.classList.remove('picking');document.documentElement.classList.toggle('big',!!S.big);paintVoice();go('home')};$('#yes').scrollIntoView({block:'center'})};
+    return;
+  }
+  V.innerHTML=`<h2>Zorg · ${esc(S.name)}</h2>
+  <div class="card"><h3 style="margin-top:0">Zorgnotitie van vandaag</h3>
+   <p class="small">Helpt om een mindere dag te begrijpen. Gaat naar het dashboard van het team.</p>
+   <div class="chips" id="tags"></div>
+   <label for="ntext">Notitie</label><input id="ntext" maxlength="120" placeholder="Bijvoorbeeld: koorts, andere kamer">
+   <div class="row"><button class="big sec" id="nsend">Notitie bewaren</button></div><p class="small" id="nmsg" aria-live="polite"></p></div>
+  <div class="card" style="margin-top:16px"><h3 style="margin-top:0">Verloop ten opzichte van het eigen begin</h3>
+   <p class="small">Elke speler wordt alleen met zichzelf vergeleken. De eerste 3 rondes zijn oefening.</p><div id="trend"></div></div>
+  <div class="card" style="margin-top:16px"><h3 style="margin-top:0">Op deze tablet</h3>
+   <div class="switch"><span>Grotere letters</span><button id="tbig" aria-pressed="${!!S.big}">${S.big?'Aan':'Uit'}</button></div>
+   <div class="switch"><span>Voorlezen</span><button id="tvoice" aria-pressed="${!!S.voice}">${S.voice?'Aan':'Uit'}</button></div>
+   <div class="row"><button class="big sec" id="fpick">Iemand anders speelt</button><button class="big sec" id="ftab">Instellingen van de tablet</button></div></div>
+  <p class="small" style="margin-top:14px">Memor is een spel om scherp te blijven en contact te houden. Het is geen medisch hulpmiddel en stelt geen diagnose.</p>`;
+  $('#trend').innerHTML=trendHTML();
+  const tags=new Set();
+  const paint=()=>{$('#tags').innerHTML=TAGS.map(t=>`<button class="chip" aria-pressed="${tags.has(t)}">${t}</button>`).join('')};paint();
+  $('#tags').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const t=b.textContent;tags.has(t)?tags.delete(t):tags.add(t);paint()});
+  $('#nsend').onclick=()=>{const body=$('#ntext').value.trim();if(!tags.size&&!body){$('#nmsg').textContent='Kies een label of schrijf iets.';return}
+    const tk=todayKey(),n=S.notes[tk]||(S.notes[tk]={tags:[],text:''});n.tags=[...new Set([...n.tags,...tags])];n.text=[n.text,body].filter(Boolean).join(' · ');
+    A.queue=A.queue||[];A.queue.push({type:'note',rid:S.rid,day:tk,tags:[...tags],body});save();sync();
+    tags.clear();paint();$('#ntext').value='';$('#nmsg').textContent='Bewaard. Het team ziet het in het dashboard.'};
+  $('#tbig').onclick=e=>{S.big=!S.big;save();document.documentElement.classList.toggle('big',S.big);e.target.setAttribute('aria-pressed',S.big);e.target.textContent=S.big?'Aan':'Uit'};
+  $('#tvoice').onclick=e=>{$('#voice').click();e.target.setAttribute('aria-pressed',S.voice);e.target.textContent=S.voice?'Aan':'Uit'};
+  $('#fpick').onclick=()=>go('pick');
+  $('#ftab').onclick=()=>{S=ROOT;famAfd()};
 }
 function fam(){
+  if(AFD())return famAfd();
   V.innerHTML=`<h2>Familie &amp; zorg</h2>
   <div class="card"><h3 style="margin-top:0">Bericht voor na de ochtendronde</h3>
    <p class="small">Verschijnt op de dagkaart, na het spelen.</p>
@@ -416,50 +717,87 @@ function fam(){
    <label for="mfrom">Van</label><input id="mfrom" maxlength="40" value="${esc(S.msg?.from)}">
    <div class="row"><button class="big" id="msave">Bericht bewaren</button></div></div>
 
+  <div class="card" style="margin-top:16px"><h3 style="margin-top:0">Zorgnotitie van vandaag</h3>
+   <p class="small">Voor personeel of familie. Helpt om een mindere dag te begrijpen.</p>
+   <div class="chips" id="tags"></div>
+   <label for="ntext">Notitie</label><input id="ntext" maxlength="120" placeholder="Bijvoorbeeld: koorts, andere kamer">
+   </div>
+
+  <div class="card" style="margin-top:16px"><h3 style="margin-top:0">Verloop ten opzichte van het eigen begin</h3>
+   <p class="small">Elke speler wordt alleen met zichzelf vergeleken. De eerste 3 rondes zijn oefening.</p>
+   <div id="trend"></div></div>
+
   <div class="card" style="margin-top:16px"><h3 style="margin-top:0">Herinneringen voor “Wie is het?”</h3>
-   <p class="small">Een naam, wie die persoon is en iets herkenbaars. Hoe persoonlijker, hoe beter.</p>
+   <p class="small">Een naam, wie die persoon is en iets herkenbaars. Een foto maakt het sterker. Hoe persoonlijker, hoe beter.</p>
    <ul class="fam" id="cards"></ul>
    <label for="cname">Naam</label><input id="cname" maxlength="30" placeholder="Bijvoorbeeld Lies">
    <label for="crel">Wie is het?</label><input id="crel" maxlength="40" placeholder="Je kleindochter">
    <label for="chint">Iets herkenbaars</label><input id="chint" maxlength="80" placeholder="Ze rijdt elke zaterdag paard.">
+   <label for="cphoto">Foto (mag ook leeg)</label><input id="cphoto" type="file" accept="image/*">
    <p class="msg" id="cerr" style="min-height:0;font-size:1rem;color:var(--red)"></p>
    <button class="big" id="cadd">Herinnering toevoegen</button></div>
 
   <div class="card" style="margin-top:16px"><h3 style="margin-top:0">Weekverslag voor de zorgverlener</h3>
-   <pre id="rep"></pre><button class="big sec" id="copy">Kopieer verslag</button><p class="small" id="cmsg" aria-live="polite"></p></div>
+   <pre id="rep"></pre><button class="big sec" id="copy">Kopieer verslag</button><p class="small" id="cmsg" aria-live="polite"></p>
+   <h3>Alle rondes als tabel</h3>
+   <p class="small">Zonder naam, voor het zorgdossier of een onderzoek. Deel dit alleen met toestemming van de bewoner of diens vertegenwoordiger.</p>
+   <button class="big sec" id="csv">Kopieer als CSV</button><p class="small" id="csvmsg" aria-live="polite"></p></div>
 
   <div class="card" style="margin-top:16px"><h3 style="margin-top:0">Instellingen</h3>
    <label for="pname">Naam van de speler</label><input id="pname" maxlength="30" value="${esc(S.name)}" placeholder="Voor de begroeting">
    <div class="switch" style="margin-top:14px"><span>Grotere letters</span><button id="tbig" aria-pressed="${!!S.big}">${S.big?'Aan':'Uit'}</button></div>
    <div class="switch"><span>Voorlezen</span><button id="tvoice" aria-pressed="${!!S.voice}">${S.voice?'Aan':'Uit'}</button></div></div>
 
+  <div class="card" style="margin-top:16px"><h3 style="margin-top:0">Afdelingstablet koppelen</h3>
+   <p class="small">Voor een rusthuis: met een code uit het dashboard speelt iedere bewoner op deze tablet, en ziet het team het verloop. De gegevens op dit toestel blijven staan.</p>
+   <label for="pcode">Koppelcode</label><input id="pcode" maxlength="9" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" inputmode="text" enterkeyhint="go" placeholder="ABCD 2345">
+   <p class="msg" id="perr" style="min-height:0;font-size:1rem;color:var(--red)"></p>
+   <button class="big sec" id="pgo">Koppelen</button></div>
+
   <div class="card" style="margin-top:16px"><h3 style="margin-top:0">Privacy</h3>
-   <p>Alles blijft op dit toestel. Geen account, geen server, geen reclame en geen tracking. Er worden geen namen of resultaten verstuurd.</p>
+   <p>Alles blijft op dit toestel. Geen account, geen server, geen reclame en geen tracking. Er worden geen namen, foto's of resultaten verstuurd.</p>
    <div class="row">${hasSample()?'<button class="big sec" id="wsample">Voorbeeldgegevens wissen</button>':''}<button class="big sec danger" id="wall">Alle gegevens wissen</button></div>
    <div id="confirm"></div></div>
   <p class="small" style="margin-top:14px">Memor is een spel om scherp te blijven en contact te houden. Het is geen medisch hulpmiddel en stelt geen diagnose.</p>`;
-  const paintCards=()=>{$('#cards').innerHTML=S.cards.length?S.cards.map(c=>`<li><span class="face" aria-hidden="true">${esc((c.name||'?')[0].toUpperCase())}</span><span><b>${esc(c.name)}</b>${c.sample?' <span class="sample">voorbeeld</span>':''}<br><span class="small">${esc(c.rel)} · ${esc(c.hint)}</span></span><button data-del="${esc(c.id)}" aria-label="Verwijder ${esc(c.name)}">Verwijder</button></li>`).join(''):'<li><span></span><span class="muted">Nog geen herinneringen. Voeg er minstens twee toe.</span><span></span></li>'};
-  paintCards();$('#rep').textContent=report();
+  const paintCards=()=>{$('#cards').innerHTML=S.cards.length?S.cards.map(c=>`<li><span class="face" aria-hidden="true">${c.photo?`<img src="${esc(c.photo)}" alt="">`:esc((c.name||'?')[0].toUpperCase())}</span><span><b>${esc(c.name)}</b>${c.sample?' <span class="sample">voorbeeld</span>':''}<br><span class="small">${esc(c.rel)} · ${esc(c.hint)}</span></span><button data-del="${esc(c.id)}" aria-label="Verwijder ${esc(c.name)}">Verwijder</button></li>`).join(''):'<li><span></span><span class="muted">Nog geen herinneringen. Voeg er minstens twee toe.</span><span></span></li>'};
+  paintCards();$('#rep').textContent=report();$('#trend').innerHTML=trendHTML();
+  const tk=todayKey(),note=()=>S.notes[tk]||(S.notes[tk]={tags:[],text:''});
+  const paintTags=()=>{const n=S.notes[tk];$('#tags').innerHTML=TAGS.map(t=>`<button class="chip" aria-pressed="${!!n?.tags?.includes(t)}">${t}</button>`).join('')};
+  paintTags();$('#ntext').value=S.notes[tk]?.text||'';
+  $('#tags').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const n=note(),t=b.textContent;
+    n.tags=n.tags.includes(t)?n.tags.filter(x=>x!==t):[...n.tags,t];delete n.sample;save();paintTags();$('#rep').textContent=report()});
+  $('#ntext').addEventListener('change',e=>{const n=note();n.text=e.target.value.trim();delete n.sample;save();$('#rep').textContent=report()});
+  let photo=null;
+  $('#cphoto').addEventListener('change',e=>{const file=e.target.files[0];photo=null;if(!file)return;
+    const img=new Image(),url=URL.createObjectURL(file);
+    img.onload=()=>{const z=192,c=document.createElement('canvas'),k=Math.max(z/img.width,z/img.height);c.width=z;c.height=z;
+      c.getContext('2d').drawImage(img,(z-img.width*k)/2,(z-img.height*k)/2,img.width*k,img.height*k);photo=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(url)};
+    img.onerror=()=>{$('#cerr').textContent='Deze foto kan niet gelezen worden.'};img.src=url});
+  $('#csv').onclick=()=>{const t=csv();try{navigator.clipboard.writeText(t).then(()=>{$('#csvmsg').textContent=`Gekopieerd: ${keys().length} rondes.`},()=>{$('#csvmsg').textContent='Kopiëren lukte niet op dit toestel.'})}catch(e){$('#csvmsg').textContent='Kopiëren lukte niet op dit toestel.'}};
   $('#cards').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;S.cards=S.cards.filter(c=>c.id!==b.dataset.del);save();paintCards()});
   $('#cadd').onclick=()=>{const n=$('#cname').value.trim(),r=$('#crel').value.trim(),h=$('#chint').value.trim();
     if(!n||!r){$('#cerr').textContent='Vul minstens een naam en wie het is in.';return}
-    S.cards.push({id:uid(),name:n,rel:r,hint:h});save();['#cname','#crel','#chint'].forEach(s=>$(s).value='');$('#cerr').textContent='';paintCards()};
+    S.cards.push({id:uid(),name:n,rel:r,hint:h,...(photo?{photo}:{})});photo=null;save();['#cname','#crel','#chint','#cphoto'].forEach(s=>$(s).value='');$('#cerr').textContent='';paintCards()};
   $('#msave').onclick=()=>{S.msg={text:$('#mtext').value.trim(),from:$('#mfrom').value.trim()};save();$('#msave').textContent='Bewaard ✓';later(()=>{$('#msave').textContent='Bericht bewaren'},1800)};
+  $('#pgo').onclick=async()=>{const code=$('#pcode').value.replace(/\s/g,'').toUpperCase();if(code.length!==8){$('#perr').textContent='De code heeft 8 tekens.';return}
+    $('#pgo').textContent='Koppelen…';$('#pgo').disabled=true;
+    try{const j=await srv('pair_tablet',{p_code:code});ROOT.afd={token:j.token,home:j.home,tablet:j.tablet,residents:[],questions:[],queue:[],players:{}};save();await sync();go('pick')}
+    catch(e){$('#perr').textContent=e.message==='gone'?'Deze code klopt niet of is verlopen.':e.message;$('#pgo').textContent='Koppelen';$('#pgo').disabled=false}};
   $('#pname').addEventListener('change',e=>{S.name=e.target.value.trim();save();$('#rep').textContent=report()});
   $('#tbig').onclick=e=>{S.big=!S.big;save();document.documentElement.classList.toggle('big',S.big);e.target.setAttribute('aria-pressed',S.big);e.target.textContent=S.big?'Aan':'Uit'};
   $('#tvoice').onclick=e=>{$('#voice').click();e.target.setAttribute('aria-pressed',S.voice);e.target.textContent=S.voice?'Aan':'Uit'};
   $('#copy').onclick=()=>{const t=report();const ok=()=>{$('#cmsg').textContent='Gekopieerd. Plak het in een bericht of het zorgdossier.'};
     try{navigator.clipboard.writeText(t).then(ok,()=>{selectRep()})}catch(e){selectRep()}};
   const selectRep=()=>{const r=document.createRange();r.selectNodeContents($('#rep'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#cmsg').textContent='Tekst geselecteerd: kopieer met je toestel.'};
-  if($('#wsample'))$('#wsample').onclick=()=>{for(const k in S.sessions)if(S.sessions[k].sample)delete S.sessions[k];S.cards=S.cards.filter(c=>!c.sample);if(S.msg?.sample)S.msg={text:'',from:''};save();fam()};
+  if($('#wsample'))$('#wsample').onclick=()=>{for(const k in S.sessions)if(S.sessions[k].sample)delete S.sessions[k];S.cards=S.cards.filter(c=>!c.sample);for(const k in S.notes)if(S.notes[k].sample)delete S.notes[k];if(S.msg?.sample)S.msg={text:'',from:''};save();fam()};
   $('#wall').onclick=()=>{$('#confirm').innerHTML=`<div class="note"><b>Alles wissen?</b><p style="margin:6px 0 12px">Alle resultaten, herinneringen en berichten op dit toestel verdwijnen. Dit kan niet ongedaan worden.</p><div class="row"><button class="big danger sec" id="yes">Ja, alles wissen</button><button class="big sec" id="no">Nee, toch niet</button></div></div>`;
     $('#no').onclick=()=>{$('#confirm').innerHTML=''};
-    $('#yes').onclick=()=>{S={v:1,name:'',voice:false,big:false,sessions:{},cards:[],msg:{text:'',from:''}};save();document.documentElement.classList.remove('big');paintVoice();go('home')};
+    $('#yes').onclick=()=>{S={v:1,name:'',voice:false,big:false,sessions:{},cards:[],msg:{text:'',from:''},notes:{},cardStats:{}};save();document.documentElement.classList.remove('big');paintVoice();go('home')};
     $('#yes').scrollIntoView({block:'center'})};
 }
 
 paintVoice();
-go('home');
+if(AFD()){go('pick');sync().then(()=>{if(view==='pick')pick()})}else go('home');
 }
 </script>
 </body>
