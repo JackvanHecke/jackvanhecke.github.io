@@ -36,7 +36,7 @@ export async function render({ app, name }) {
         <li><span>Lees meteen in je browser of download als PDF/Word</span></li><li><span>Klopt het niet? Vraag binnen 7 dagen je geld terug</span></li></ul></div>
       <div class="card stack"><h3 class="card-title">Verkopen</h3><ul class="signal-list human">
         <li><span>Upload PDF of Word (max. ${s.uploads_per_day ?? 5} per dag)</span></li><li><span>Kies je prijs (${euro(s.min_price_cents ?? 199)} – ${euro(s.max_price_cents ?? 4999)}) of maak het gratis</span></li>
-        <li><span>Je houdt ${100 - pct}% van elke verkoop; kortingen betaalt Lectio</span></li>
+        <li><span>Je houdt ${100 - pct}% van elke verkoop; enkel een vriendenkorting gaat van jouw deel af</span></li>
         <li><span>Verdiensten komen vrij na ${s.hold_days ?? 14} dagen; uitbetaling vanaf ${euro(s.payout_min_cents ?? 1000)}</span></li>
         <li><span>Jij blijft eigenaar van je werk; kopers krijgen enkel persoonlijk gebruiksrecht</span></li></ul></div>
     </div>

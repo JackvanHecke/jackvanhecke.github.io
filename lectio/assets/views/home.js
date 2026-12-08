@@ -1,6 +1,6 @@
 import { $, euro, gauge, html, icon, mount, setTitle } from "../lib.js";
 import { CARD_COLS, loadSettings, sb } from "../api.js";
-import { docCard, skeletonGrid } from "../components.js";
+import { bindEarnCalc, docCard, earnCalc, skeletonGrid } from "../components.js";
 import { go } from "../app.js";
 
 export async function render({ app }) {
@@ -8,7 +8,6 @@ export async function render({ app }) {
   const s = await loadSettings();
   const pct = s.commission_pct ?? 20;
   const fee = s.service_fee_cents ?? 49;
-  const seller = Math.round(800 * (100 - pct) / 100);
 
   mount(app, html`
   <section class="hero"><div class="blob one"></div><div class="blob two"></div>
@@ -26,6 +25,7 @@ export async function render({ app }) {
         <div class="hero-trust">
           <span>${icon("shield")}AI-score op elk document</span>
           <span>${icon("check")}Je krijgt ${100 - pct}% van elke verkoop</span>
+          <span>${icon("check")}Geen abonnement</span>
           <span>${icon("check")}Niet goed? Geld terug</span>
         </div>
       </div>
@@ -53,6 +53,13 @@ export async function render({ app }) {
   </div></section>
 
   <section class="section" style="padding-top:0"><div class="wrap">
+    <div class="section-head"><div><p class="eyebrow">Gezocht-bord</p><h2 style="margin-top:10px">Vak niet gevonden? <span class="hl">Vraag het aan.</span></h2>
+      <p class="muted" style="margin-top:10px;max-width:56ch">Verkopers zien waar vraag naar is. Jij ziet in je account zodra er iets online staat.</p></div>
+      <a class="btn" href="#/gezocht">Hele bord ${icon("back", "flip")}</a></div>
+    <div id="wanted"></div>
+  </div></section>
+
+  <section class="section" style="padding-top:0"><div class="wrap">
     <div class="section-head"><div><p class="eyebrow">Waarom Lectio</p><h2 style="margin-top:10px">Alles wat je verwacht.<br><span class="hl">En wat je nergens anders vindt.</span></h2></div></div>
     <div class="bento">
       <div class="feature dark big"><div><div class="ic">${icon("shield")}</div><h3>AI-transparantiescore op elk document</h3>
@@ -61,7 +68,7 @@ export async function render({ app }) {
         <div class="viz">${gauge(81, "hoog")}<div style="width:100%"><div class="tiny" style="opacity:.7">Score per deel van het document</div><div class="segbar">${[18, 22, 15, 72, 88, 91, 76, 20].map((v) => html`<i class="${v >= 70 ? "h" : v >= 60 ? "m" : ""}"></i>`)}</div></div></div></div>
       <div class="feature"><div class="ic">${icon("eye")}</div><h3>Gratis voorproefje</h3><p>Bekijk de eerste pagina's, de inhoudstafel en de onderwerpen. Geen kat in een zak.</p></div>
       <div class="feature"><div class="ic">${icon("euro")}</div><h3>Je houdt ${100 - pct}%</h3><p>Jij kiest de prijs. Uitbetaling op je rekening vanaf ${euro(s.payout_min_cents ?? 1000)}.</p></div>
-      <div class="feature"><div class="ic">${icon("gift")}</div><h3>Vriendencodes</h3><p>Je vriend krijgt ${s.referral_discount_pct ?? 15}% korting, jij ${euro(s.referral_reward_cents ?? 100)} tegoed.</p></div>
+      <div class="feature"><div class="ic">${icon("gift")}</div><h3>Vriendencodes</h3><p>Je vriend krijgt ${s.referral_discount_pct ?? 15}% korting op de eerste aankoop.</p></div>
       <div class="feature"><div class="ic">${icon("book")}</div><h3>Lezen op elk toestel</h3><p>PDF én Word, meteen op je iPhone, iPad of laptop.</p></div>
       <div class="feature"><div class="ic">${icon("lock")}</div><h3>Privé en zonder reclame</h3><p>Google-login, Bancontact via Mollie, geen tracking.</p></div>
     </div>
@@ -79,14 +86,16 @@ export async function render({ app }) {
   <section class="section" style="padding-top:0"><div class="wrap">
     <div class="section-head"><div><p class="eyebrow">Vergelijking</p><h2 style="margin-top:10px">Lectio naast andere platformen</h2></div></div>
     <div class="table-scroll"><table class="compare">
-      <thead><tr><th></th><th>Lectio</th><th>Typische platformen</th></tr></thead>
+      <thead><tr><th></th><th>Lectio</th><th>Platformen met abonnement</th></tr></thead>
       <tbody>
+        <tr><td>Hoe je betaalt</td><td class="y">✓ Per document, enkel wat je nodig hebt</td><td class="n">Maand- of jaarabonnement</td></tr>
+        <tr><td>Opzeggen</td><td class="y">✓ Niets op te zeggen</td><td class="n">Verlengt tot je opzegt</td></tr>
+        <tr><td>Wat je kocht</td><td class="y">✓ Blijft voor altijd in je bibliotheek</td><td class="n">Weg als je abonnement stopt</td></tr>
+        <tr><td>Wat je krijgt voor je uploads</td><td class="y">✓ ${100 - pct}% van de prijs, in euro</td><td class="n">Vaak enkel premiumtoegang</td></tr>
+        <tr><td>Vóór je koopt</td><td class="y">✓ Voorproefje, inhoudstafel en AI-score</td><td class="n">Vaak wazige pagina's</td></tr>
         <tr><td>AI-score per document</td><td class="y">✓ Ja, met uitleg per sectie</td><td class="n">Nee</td></tr>
-        <tr><td>Wat de verkoper ontvangt</td><td>${100 - pct}% van de prijs</td><td class="n">Vaak minder, of enkel via abonnement</td></tr>
-        <tr><td>Abonnement nodig</td><td class="y">✓ Nee, je betaalt per document</td><td class="n">Vaak wel</td></tr>
-        <tr><td>Vriendenkorting & tegoed</td><td class="y">✓ Ja</td><td class="n">Zelden</td></tr>
+        <tr><td>Vak niet gevonden?</td><td class="y">✓ Gezocht-bord: verkopers zien de vraag</td><td class="n">Zelden</td></tr>
         <tr><td>Advertenties & tracking</td><td class="y">✓ Geen</td><td class="n">Vaak</td></tr>
-        <tr><td>Lezen op iPhone/iPad</td><td class="y">✓ PDF én Word</td><td>Meestal PDF</td></tr>
       </tbody></table></div>
   </div></section>
 
@@ -94,16 +103,17 @@ export async function render({ app }) {
     <div class="cta-band">
       <div><p class="eyebrow" style="color:var(--mark)">Verkopen op Lectio</p>
         <h2 style="margin-top:12px">Je samenvatting is geld waard.</h2>
-        <p>Upload in een minuut. Jij kiest de prijs, wij regelen betaling, AI-check en uitbetaling.</p>
+        <p>Upload in een minuut. Jij kiest de prijs, wij regelen betaling, AI-check en uitbetaling. Je krijgt euro's op je rekening, geen premiumdagen.</p>
         <a class="btn btn-primary btn-lg" style="margin-top:22px" href="#/verkopen">${icon("upload")}Begin met verkopen</a></div>
-      <div class="earn"><div class="small" style="opacity:.7">Voorbeeld: samenvatting van € 8,00</div>
-        <b class="num">${euro(seller)}</b><div class="small" style="opacity:.7;margin-top:6px">voor jou per verkoop · 25 verkopen = ${euro(seller * 25)}</div></div>
+      ${earnCalc(pct)}
     </div>
   </div></section>
 
   <section class="section" style="padding-top:0"><div class="wrap" style="max-width:900px">
     <p class="eyebrow">Veelgestelde vragen</p><h2 style="margin:10px 0 18px">Goed om te weten</h2>
     <div class="faq">
+      <details><summary>Wat is het verschil met Studocu?</summary><p>Studocu werkt met een abonnement en beloont wie uploadt met premiumtoegang. Op Lectio betaal je per document, zonder abonnement, en wat je koopt blijft voor altijd in je bibliotheek. Verkopers krijgen ${100 - pct}% van de prijs in euro op hun rekening. En elk document krijgt een AI-score, zodat je weet wat je koopt.</p></details>
+      <details><summary>Moet ik een abonnement afsluiten of opzeggen?</summary><p>Nee. Lectio heeft geen abonnement en geen proefperiode. Je betaalt enkel voor het document dat je koopt, één keer.</p></details>
       <details><summary>Mag ik samenvattingen verkopen die ik met AI maakte?</summary><p>Ja. Lectio verbiedt AI niet, maar is er eerlijk over. Elk document krijgt automatisch een AI-score en bij een hoge score tonen we een duidelijke waarschuwing aan kopers. Vink bij het uploaden aan dat je AI gebruikte, dan zien kopers dat ook.</p></details>
       <details><summary>Hoe betrouwbaar is de AI-score?</summary><p>De score is een inschatting op basis van schrijfstijl: zinsritme, typische AI-formuleringen, chatbot-opmaak en persoonlijke notities. Ze is nuttig als signaal, maar nooit een bewijs. Daarom tonen we altijd de uitleg en de zekerheid erbij.</p></details>
       <details><summary>Wat kost het?</summary><p>Verkopers betalen ${pct}% commissie per verkoop. Kopers betalen ${euro(fee)} servicekost per bestelling (niet per document). Gratis documenten zijn volledig gratis.</p></details>
@@ -113,6 +123,8 @@ export async function render({ app }) {
     </div>
   </div></section>`);
 
+  bindEarnCalc(app, pct);
+  loadWanted();
   $("#hero-search").addEventListener("submit", (e) => {
     e.preventDefault();
     const q = new FormData(e.target).get("q")?.toString().trim();
@@ -130,4 +142,17 @@ export async function render({ app }) {
   } else {
     mount(box, html`<div class="doc-grid">${data.map(docCard)}</div>`);
   }
+}
+
+async function loadWanted() {
+  const { data } = await sb.rpc("wanted_courses", { p_school: null, p_limit: 6 });
+  const box = $("#wanted");
+  if (!box) return;
+  mount(box, data?.length ? html`<ul class="want-list compact">${data.map((c) => html`<li class="want-row">
+      <div class="want-count"><b class="num">${c.wanted}</b><span>${c.wanted === 1 ? "student" : "studenten"}</span></div>
+      <div class="want-main"><a class="want-name" href="#/vak/${c.course_id}" translate="no">${c.name}</a><div class="faint small" translate="no">${c.school}</div></div>
+      <div class="want-actions">${c.doc_count ? html`<a class="badge badge-ok" href="#/vak/${c.course_id}">${icon("check")}Nu online</a>`
+        : html`<a class="btn btn-sm btn-ink" href="#/verkopen?school=${c.school_id}&vak=${encodeURIComponent(c.name)}${c.code ? "&code=" + encodeURIComponent(c.code) : ""}">${icon("upload")}Ik heb dit</a>`}</div></li>`)}</ul>`
+    : html`<div class="card flat row between" style="gap:16px"><p class="muted" style="margin:0">Nog niemand vroeg een vak aan. Zoek je iets dat er nog niet is? Zet het op het bord.</p>
+      <a class="btn btn-primary" href="#/gezocht">${icon("search")}Vraag een vak aan</a></div>`);
 }

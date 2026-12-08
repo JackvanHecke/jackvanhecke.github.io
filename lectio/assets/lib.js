@@ -87,6 +87,13 @@ export function errMsg(e) {
   if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return "Geen verbinding. Controleer je internet en probeer opnieuw.";
   if (/duplicate key.*username/i.test(m)) return "Die gebruikersnaam is al bezet.";
   if (/violates check constraint/i.test(m)) return "Een van de velden is ongeldig of te lang.";
+  // Supabase Auth (inloglink per e-mail)
+  if (/Email address .* is invalid|Unable to validate email/i.test(m)) return "Dit e-mailadres lijkt niet te kloppen. Controleer het en probeer opnieuw.";
+  if (/rate limit|only request this after|too many/i.test(m)) return "Je vroeg net al een inloglink aan. Wacht een minuut en probeer opnieuw.";
+  if (/Signups not allowed/i.test(m)) return "Nieuwe accounts maken kan even niet. Probeer het later opnieuw.";
+  if (/Error sending|not authorized/i.test(m)) return "We konden geen e-mail sturen. Probeer het later opnieuw of log in met Google.";
+  if (/link is invalid or has expired|otp_expired|token has expired/i.test(m)) return "Deze inloglink is verlopen of al gebruikt. Vraag een nieuwe aan.";
+  if (/code verifier|flow state/i.test(m)) return "Inloggen lukte niet. Open de inloglink in dezelfde browser waarin je hem aanvroeg, of vraag een nieuwe aan.";
   return m.replace(/^.*?ERROR:\s*/, "").slice(0, 220) || "Er ging iets mis.";
 }
 /** Toont een dialoog en geeft een promise terug met de waarde van de gekozen knop. */

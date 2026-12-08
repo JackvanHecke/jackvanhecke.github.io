@@ -532,3 +532,38 @@ dialog.modal[open] { animation: toast-in .25s var(--ease); }
 .lang-switch button { background: none; border: 0; padding: 4px 2px; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: transparent; }
 .lang-switch button:hover { text-decoration-color: currentColor; }
 .lang-switch button[aria-pressed="true"] { color: var(--ink); font-weight: 700; }
+
+/* ---------- Gezocht-bord ---------- */
+.want-head { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--s6); align-items: start; }
+@media (max-width: 860px) { .want-head { grid-template-columns: 1fr; } }
+.want-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.want-row { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.want-list.compact .want-row { padding: 12px 14px; }
+#my-wants .want-row { grid-template-columns: 1fr auto; background: var(--surface-2); border-color: transparent; }
+.want-count { display: grid; justify-items: center; min-width: 64px; padding: 6px 8px; border-radius: var(--r); background: var(--brand-soft); color: var(--brand-ink); line-height: 1.1; }
+.want-count b { font: 600 24px/1 var(--display); }
+.want-count span { font-size: 11.5px; }
+.want-main { min-width: 0; display: grid; justify-items: start; gap: 2px; }
+.want-name { font-weight: 600; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.want-name:hover { text-decoration: underline; }
+.want-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.want-hint { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13.5px; font-weight: 600; color: var(--brand-ink); }
+.want-hint svg { width: 16px; height: 16px; }
+@media (max-width: 600px) {
+  .want-row { grid-template-columns: auto 1fr; }
+  .want-actions { grid-column: 1 / -1; justify-content: flex-start; }
+  #my-wants .want-row { grid-template-columns: 1fr; }
+}
+
+/* ---------- verdiencalculator ---------- */
+.calc { display: grid; gap: 16px; }
+.calc-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; }
+.cta-band .calc-row b { font: 600 20px/1 var(--display); color: var(--bg); }
+.calc-row input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--mark); }
+.calc-total { display: grid; gap: 4px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--bg) 18%, transparent); }
+.cta-band .calc-total b { font: 600 46px/1 var(--display); color: var(--mark); }
+/* In donkere modus is de band licht: geel is daar niet leesbaar, dus het bedrag krijgt de diepe merkkleur. */
+:root[data-theme="dark"] .cta-band .calc-total b, :root[data-theme="dark"] .cta-band .calc-row input { color: #3D3BF3; accent-color: #3D3BF3; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cta-band .calc-total b, :root:not([data-theme="light"]) .cta-band .calc-row input { color: #3D3BF3; accent-color: #3D3BF3; }
+}

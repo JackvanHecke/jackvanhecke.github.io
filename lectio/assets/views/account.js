@@ -7,10 +7,12 @@ export async function render({ app }) {
   setTitle("Mijn account");
   await loadAccount();
   const a = state.account, p = a.profile, s = await loadSettings();
-  const [{ data: schools }, { data: credits }] = await Promise.all([
+  const [{ data: schools }, { data: credits }, { data: wants }] = await Promise.all([
     sb.from("schools").select("id,name").order("name"),
     sb.from("credit_events").select("amount_cents,reason,created_at").eq("user_id", state.user.id).order("created_at", { ascending: false }).limit(10),
+    sb.from("wants").select("course_id,created_at,courses(name,doc_count,schools(name))").order("created_at", { ascending: false }),
   ]);
+  const found = (wants || []).filter((w) => w.courses?.doc_count > 0).length;
   const refLink = `${siteBase()}#/?ref=${a.referral_code}`;
 
   mount(app, html`<div class="wrap page"><div class="dash">
@@ -28,9 +30,19 @@ export async function render({ app }) {
 
       <div class="ref-box" style="margin-top:22px">
         <div class="row" style="gap:10px">${icon("gift")}<b style="font:600 22px var(--display)">Geef je vrienden ${s.referral_discount_pct ?? 15}% korting</b></div>
-        <p style="opacity:.85;margin-top:6px">Je vriend krijgt korting op de eerste aankoop, jij krijgt ${euro(s.referral_reward_cents ?? 100)} tegoed per vriend die koopt.</p>
+        <p style="opacity:.85;margin-top:6px">Je vriend krijgt korting op de eerste aankoop met jouw link of code.</p>
         <div class="ref-code">${a.referral_code}</div>
         <div class="row"><button class="btn" id="copy-ref">${icon("copy")}Kopieer link</button><button class="btn btn-ghost" style="color:#fff" id="share-ref">${icon("share")}Delen</button></div>
+      </div>
+
+      <div class="card stack" style="margin-top:22px" id="my-wants">
+        <div class="row between"><h3 class="card-title" style="margin:0">Gezochte vakken${found ? html` <span class="badge badge-ok">${found} nu online</span>` : ""}</h3>
+          <a class="btn btn-sm" href="#/gezocht">${icon("plus")}Vak aanvragen</a></div>
+        ${wants?.length ? html`<ul class="want-list compact">${wants.map((w) => html`<li class="want-row">
+            <div class="want-main"><a class="want-name" href="#/vak/${w.course_id}" translate="no">${w.courses?.name}</a><div class="faint small" translate="no">${w.courses?.schools?.name || ""}</div></div>
+            <div class="want-actions">${w.courses?.doc_count ? html`<a class="btn btn-sm btn-primary" href="#/vak/${w.course_id}">${icon("check")}${w.courses.doc_count} online, bekijk</a>` : html`<span class="badge">Nog niets online</span>`}
+              <button class="btn btn-sm btn-ghost" data-unwant="${w.course_id}" aria-label="Niet meer zoeken">${icon("close")}</button></div></li>`)}</ul>`
+          : html`<p class="muted small">Zoek je een samenvatting die er nog niet is? Vraag het vak aan op het <a href="#/gezocht">Gezocht-bord</a>. Hier zie je zodra er iets online staat.</p>`}
       </div>
 
       <div class="grid cols-2" style="margin-top:22px">
@@ -57,6 +69,11 @@ export async function render({ app }) {
   $("#logout").addEventListener("click", async () => { await signOut(); renderShell(); go("#/"); });
   $("#copy-ref").addEventListener("click", async () => { await navigator.clipboard.writeText(refLink).catch(() => {}); toast("Link gekopieerd"); });
   $("#share-ref").addEventListener("click", () => navigator.share ? navigator.share({ title: "Lectio", text: `Krijg ${s.referral_discount_pct ?? 15}% korting op je eerste samenvatting met mijn code ${a.referral_code}`, url: refLink }).catch(() => {}) : navigator.clipboard.writeText(refLink).then(() => toast("Link gekopieerd")));
+  app.querySelectorAll("[data-unwant]").forEach((b) => b.addEventListener("click", async () => {
+    const r = await sb.from("wants").delete().eq("course_id", Number(b.dataset.unwant)).eq("user_id", state.user.id);
+    if (r.error) return toast(errMsg(r.error), "error");
+    b.closest(".want-row").remove(); toast("Je zoekt dit vak niet meer");
+  }));
   $("#mk").addEventListener("change", async (e) => { await sb.rpc("set_marketing", { p_ok: e.target.checked }); toast("Voorkeur opgeslagen"); });
   $("#prof").addEventListener("submit", async (e) => {
     e.preventDefault();

@@ -1,5 +1,5 @@
-import { $, AI_LABEL, aiChip, cart, dialog, DOC_TYPES, errMsg, fmtDate, gauge, html, icon, initials, LANGS, mount, priceLabel, setTitle, timeAgo, toast, fmtDec, fmtNum } from "../lib.js";
-import { CARD_COLS, previewUrl, sb, state } from "../api.js";
+import { $, t, AI_LABEL, aiChip, cart, dialog, DOC_TYPES, errMsg, fmtDate, gauge, html, icon, initials, LANGS, mount, priceLabel, setTitle, timeAgo, toast, fmtDec, fmtNum } from "../lib.js";
+import { CARD_COLS, loadSettings, previewUrl, sb, state } from "../api.js";
 import { aiExplainer, docCard, stars } from "../components.js";
 import { go } from "../app.js";
 
@@ -111,7 +111,7 @@ export async function render({ app, params }) {
           <hr class="divider" style="margin:6px 0">
           ${seller ? html`<a class="seller-card" href="#/verkoper/${seller.username}"><span class="avatar">${initials(seller.display_name)}</span><span><b translate="no">${seller.display_name}</b><br><span class="faint small">@${seller.username} · lid sinds ${fmtDate(seller.created_at, { month: "long", year: "numeric" })}</span></span></a>` : ""}
           <div class="row" style="gap:6px">
-            <button class="btn btn-ghost btn-sm" id="share">${icon("share")}Delen</button>
+            <button class="btn btn-ghost btn-sm" id="share" title="${state.account?.referral_code && !isSeller ? "Je vriend krijgt korting via jouw link" : "Delen"}">${icon("share")}Delen</button>
             ${uid && !isSeller ? html`<button class="btn btn-ghost btn-sm" id="report">${icon("flag")}Melden</button>` : ""}
           </div>
         </div>
@@ -131,10 +131,15 @@ export async function render({ app, params }) {
     btn.setAttribute("aria-pressed", String(!on)); btn.innerHTML = String(icon(on ? "heart" : "heartFill"));
     toast(on ? "Verwijderd uit favorieten" : "Bewaard bij je favorieten");
   });
+  // Delen met je eigen vriendencode: je vriend krijgt korting op de eerste aankoop. Op je eigen document niet,
+  // want die korting gaat van het deel van de verkoper af.
   $("#share")?.addEventListener("click", async () => {
-    const url = location.href.split("?")[0];
-    if (navigator.share) { navigator.share({ title: d.title, text: `${d.title} op Lectio`, url }).catch(() => {}); }
-    else { await navigator.clipboard.writeText(url).catch(() => {}); toast("Link gekopieerd"); }
+    const code = !isSeller ? state.account?.referral_code : null;
+    const pct = (await loadSettings()).referral_discount_pct ?? 15;
+    const url = location.href.split("?")[0] + (code ? `?ref=${code}` : "");
+    const text = code ? `${d.title} ${t(`op Lectio. Met mijn link krijg je ${pct}% korting op je eerste aankoop.`)}` : `${d.title} · Lectio`;
+    if (navigator.share) { navigator.share({ title: d.title, text, url }).catch(() => {}); }
+    else { await navigator.clipboard.writeText(url).catch(() => {}); toast(code ? `Link gekopieerd, met jouw vriendencode (${pct}% korting voor je vriend)` : "Link gekopieerd"); }
   });
   $("#report")?.addEventListener("click", () => reportDialog(id));
   $("#write-review")?.addEventListener("click", () => reviewDialog(id, myReview));

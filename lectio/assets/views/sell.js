@@ -1,10 +1,11 @@
 import { $, currentYear, debounce, DOC_TYPES, errMsg, euro, gauge, html, icon, LANGS, mount, raw, setTitle, toast, AI_LABEL, fmtDec } from "../lib.js";
 import { fn, loadSettings, sb, state } from "../api.js";
 import { docxInfo, pdfPreviews, sniff } from "../files.js";
+import { bindEarnCalc, earnCalc } from "../components.js";
 
 const MAX = 50 * 1024 * 1024;
 
-export async function render({ app }) {
+export async function render({ app, query }) {
   setTitle("Verkopen");
   const s = await loadSettings();
   const pct = s.commission_pct ?? 20;
@@ -18,7 +19,13 @@ export async function render({ app }) {
         <li><span>Zelfgemaakte oefen- en examenvragen, flashcards, schema's</span></li>
         <li><span>Met AI geholpen? Mag, maar vink het aan: transparantie is onze regel</span></li></ul>
         <ul class="signal-list" style="margin-top:14px"><li><span>Geen slides of cursussen van docenten, gescande handboeken, echte niet-vrijgegeven examens of werk van anderen</span></li></ul></div>
-    </div></div>`);
+    </div>
+    <section class="section" style="padding-bottom:0"><div class="cta-band">
+      <div><p class="eyebrow" style="color:var(--mark)">Rekenvoorbeeld</p><h2 style="margin-top:12px">Echt geld, geen premiumdagen.</h2>
+        <p>Op Lectio krijg je ${100 - pct}% van elke verkoop op je rekening. Geen punten, geen gratis maand: euro's. Je kiest zelf de prijs, en je document blijft verkopen zolang het online staat.</p>
+        <a class="btn btn-primary btn-lg" style="margin-top:22px" href="#/gezocht">${icon("search")}Bekijk wat studenten zoeken</a></div>
+      ${earnCalc(pct)}</div></section></div>`);
+    bindEarnCalc(app, pct);
     return;
   }
 
@@ -27,6 +34,8 @@ export async function render({ app }) {
     sb.rpc("uploads_left_today"),
   ]);
   const prof = state.account?.profile || {};
+  const preSchool = Number(query.get("school")) || prof.school_id || null;
+  const preCourse = (query.get("vak") || "").slice(0, 100), preCode = (query.get("code") || "").slice(0, 20);
   const years = Array.from({ length: 6 }, (_, i) => { const y = Number(currentYear().slice(0, 4)) - i; return `${y}-${y + 1}`; });
 
   mount(app, html`<div class="wrap page" style="max-width:980px">
@@ -43,6 +52,7 @@ export async function render({ app }) {
         <span class="muted">of tik om te kiezen · PDF of Word (.docx) · max. 50 MB</span>
       </label>
       <div id="file-info" style="margin-top:16px"></div>
+      <div id="demand" style="margin-top:22px"></div>
     </section>
 
     <form id="form" class="card stack" style="margin-top:22px" hidden novalidate>
@@ -50,12 +60,12 @@ export async function render({ app }) {
       <div class="field"><label for="title">Titel</label><input class="input" id="title" required minlength="5" maxlength="120" placeholder="Bv. Volledige samenvatting Micro-economie H1–H8"><span class="hint">Tip: vermeld hoofdstukken of het jaar, kopers zoeken daarop.</span></div>
       <div class="form-grid">
         <div class="field"><label for="school">School</label><select class="select" id="school" required><option value="">Kies je school…</option>
-          ${["universiteit", "hogeschool", "secundair", "andere"].map((k) => html`<optgroup label="${k[0].toUpperCase() + k.slice(1)}">${(schools || []).filter((x) => x.kind === k).map((x) => html`<option value="${x.id}" ${prof.school_id === x.id ? "selected" : ""}>${x.name}</option>`)}</optgroup>`)}</select></div>
+          ${["universiteit", "hogeschool", "secundair", "andere"].map((k) => html`<optgroup label="${k[0].toUpperCase() + k.slice(1)}">${(schools || []).filter((x) => x.kind === k).map((x) => html`<option value="${x.id}" ${preSchool === x.id ? "selected" : ""}>${x.name}</option>`)}</optgroup>`)}</select></div>
         <div class="field" style="position:relative"><label for="program">Opleiding</label><input class="input" id="program" autocomplete="off" maxlength="100" placeholder="Bv. Handelsingenieur" list="program-list"><datalist id="program-list"></datalist><span class="hint">Typ zelf; bestaande opleidingen worden voorgesteld.</span></div>
       </div>
       <div class="form-grid">
-        <div class="field"><label for="course">Vak</label><input class="input" id="course" required autocomplete="off" maxlength="100" placeholder="Bv. Micro-economie" list="course-list"><datalist id="course-list"></datalist><span class="hint" id="course-hint">Bestaat het vak al, dan koppelen we het automatisch (hoofdletters, spaties en streepjes tellen niet).</span></div>
-        <div class="field"><label for="code">Vakcode <span class="faint">(optioneel)</span></label><input class="input" id="code" maxlength="20" placeholder="Bv. D0H31A" autocapitalize="characters"><span class="hint">Staat in je studieprogramma; zo vinden medestudenten je document sneller.</span></div>
+        <div class="field"><label for="course">Vak</label><input class="input" id="course" required autocomplete="off" maxlength="100" value="${preCourse}" placeholder="Bv. Micro-economie" list="course-list"><datalist id="course-list"></datalist><span class="hint" id="course-hint">Bestaat het vak al, dan koppelen we het automatisch (hoofdletters, spaties en streepjes tellen niet).</span><span class="want-hint" id="course-demand" hidden></span></div>
+        <div class="field"><label for="code">Vakcode <span class="faint">(optioneel)</span></label><input class="input" id="code" maxlength="20" value="${preCode}" placeholder="Bv. D0H31A" autocapitalize="characters"><span class="hint">Staat in je studieprogramma; zo vinden medestudenten je document sneller.</span></div>
       </div>
       <div class="form-grid">
         <div class="field"><label for="type">Type</label><select class="select" id="type">${Object.entries(DOC_TYPES).map(([k, v]) => html`<option value="${k}">${k === "examenvragen" ? "Oefen-/examenvragen (zelfgemaakt)" : v}</option>`)}</select></div>
@@ -71,7 +81,7 @@ export async function render({ app }) {
         <div class="panel"><div class="label" style="margin-bottom:8px">Jij verdient per verkoop</div>
           <div class="earn-preview"><span>Prijs</span><b id="e-price">€ 5,99</b><span>Commissie Lectio (${pct}%)</span><b id="e-comm"></b>
           <span style="font-weight:700">Voor jou</span><b class="price" style="font-size:24px;color:var(--ok)" id="e-you"></b></div>
-          <p class="tiny faint" style="margin-top:8px">Kortingen en vriendencodes betaalt Lectio, niet jij.</p></div>
+          <p class="tiny faint" style="margin-top:8px">Koopt iemand met een vriendencode (${s.referral_discount_pct ?? 15}% korting), dan gaat die korting van jouw deel af. Andere kortingen betaalt Lectio.</p></div>
       </div>
       <label class="check"><input type="checkbox" id="ai-declared"><span><b>Ik heb AI gebruikt</b> (bv. ChatGPT) om dit document (deels) te maken. <span class="faint">Mag, maar kopers zien dit.</span></span></label>
       <label class="check"><input type="checkbox" id="rights" required><span>Ik heb dit document zelf gemaakt. Het bevat geen slides of cursussen van docenten, gescande handboeken, echte niet-vrijgegeven examens of werk van anderen. Ik ga akkoord met de <a href="./voorwaarden/" target="_blank" rel="noopener">voorwaarden</a>.</span></label>
@@ -124,6 +134,34 @@ export async function render({ app }) {
   $("#course").addEventListener("input", sc); $("#program").addEventListener("input", sp);
   $("#school").addEventListener("change", () => { sc(); sp(); });
   $("#code").addEventListener("input", (e) => { e.target.value = e.target.value.toUpperCase().replace(/\s/g, ""); });
+
+  // Vraag van studenten (Gezocht-bord): toon wat er aan je school gezocht wordt en hoeveel studenten dit vak zoeken.
+  let board = [];
+  const key = (v) => String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const demandHint = () => {
+    const el = $("#course-demand"), k = key($("#course").value), sc = Number($("#school").value);
+    const hit = k.length >= 2 && board.find((c) => c.school_id === sc && key(c.name) === k);
+    el.hidden = !hit;
+    if (hit) mount(el, html`${icon("users")}${hit.wanted === 1 ? "1 student zoekt dit vak" : `${hit.wanted} studenten zoeken dit vak`}${hit.doc_count ? "" : " — en er is nog niets online"}`);
+  };
+  const loadDemand = async () => {
+    const sc = Number($("#school").value) || null;
+    const { data } = await sb.rpc("wanted_courses", { p_school: sc, p_limit: 100 });
+    board = data || [];
+    const open = board.filter((c) => !c.doc_count).slice(0, 8);
+    mount($("#demand"), open.length ? html`<div class="panel"><div class="label" style="margin-bottom:10px">${icon("search")} Hier zoeken studenten nu iets voor${sc ? " aan je school" : ""}</div>
+      <div class="chips">${open.map((c) => html`<button type="button" class="chip" data-pick="${c.course_id}" translate="no">${c.name} · ${c.wanted}</button>`)}</div>
+      <p class="tiny faint" style="margin-top:10px">Tik een vak aan om het in te vullen. Studenten die het zochten, zien het meteen in hun account. <a href="#/gezocht">Hele Gezocht-bord</a></p></div>` : "");
+    $("#demand").querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("click", () => {
+      const c = board.find((x) => x.course_id === Number(b.dataset.pick));
+      $("#school").value = String(c.school_id); $("#course").value = c.name; $("#code").value = c.code || "";
+      toast(`Vak ingevuld: ${c.name}. Kies nu je bestand.`); demandHint(); if (!file) input.click();
+    }));
+    demandHint();
+  };
+  $("#course").addEventListener("input", debounce(demandHint, 200));
+  $("#school").addEventListener("change", loadDemand);
+  loadDemand();
 
   $("#form").addEventListener("submit", async (e) => {
     e.preventDefault();

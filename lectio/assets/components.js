@@ -1,5 +1,5 @@
 // Herbruikbare UI-onderdelen
-import { aiChip, DOC_TYPES, html, icon, priceLabel, raw, fmtDec } from "./lib.js";
+import { aiChip, DOC_TYPES, euro, html, icon, priceLabel, raw, fmtDec } from "./lib.js";
 import { previewUrl } from "./api.js";
 
 /** Vaste kleur per vak (zelfde vak = zelfde kleur), zoals boekruggen in een kast. */
@@ -23,6 +23,29 @@ export function docCard(d) {
                          : d.pages ? html`<span class="faint tiny">${d.pages} p.</span>` : ""}
       </div>
     </div></a>`;
+}
+
+/** Rekenvoorbeeld voor verkopers: prijs en aantal verkopen, met wat er op je rekening komt. */
+export function earnCalc(pct) {
+  return html`<div class="earn calc" data-pct="${pct}">
+    <label class="calc-row"><span class="small">Jouw prijs</span><b class="num" data-out="price">€ 6,99</b>
+      <input type="range" min="199" max="1999" step="50" value="699" data-in="price" aria-label="Jouw prijs"></label>
+    <label class="calc-row"><span class="small">Verkopen per jaar</span><b class="num" data-out="sales">40</b>
+      <input type="range" min="5" max="300" step="5" value="40" data-in="sales" aria-label="Verkopen per jaar"></label>
+    <div class="calc-total"><span class="small" style="opacity:.75">Voor jou, op je rekening</span><b class="num" data-out="total">€ 0</b>
+      <span class="tiny" style="opacity:.7" data-out="per">€ 0 per verkoop</span></div>
+  </div>`;
+}
+export function bindEarnCalc(root, pct) {
+  root.querySelectorAll(".calc").forEach((box) => {
+    const $in = (k) => box.querySelector(`[data-in="${k}"]`), out = (k) => box.querySelector(`[data-out="${k}"]`);
+    const upd = () => {
+      const price = Number($in("price").value), sales = Number($in("sales").value), you = Math.round(price * (100 - pct) / 100);
+      out("price").textContent = euro(price); out("sales").textContent = String(sales);
+      out("total").textContent = euro(you * sales); out("per").textContent = `${euro(you)} per verkoop`;
+    };
+    box.addEventListener("input", upd); upd();
+  });
 }
 
 export const skeletonGrid = (n = 8) =>

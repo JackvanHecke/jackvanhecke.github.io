@@ -16,6 +16,7 @@ const routes = [
   [/^favorieten$/, () => import("./views/library.js"), "favorites", true],
   [/^lezen\/([0-9a-f-]{36})$/, () => import("./views/reader.js"), "reader", true],
   [/^verkopen$/, () => import("./views/sell.js"), "sell"],
+  [/^gezocht$/, () => import("./views/gezocht.js"), "wanted"],
   [/^dashboard$/, () => import("./views/dashboard.js"), "dashboard", true],
   [/^account$/, () => import("./views/account.js"), "account", true],
   [/^admin$/, () => import("./views/admin.js"), "admin", true],
@@ -34,6 +35,7 @@ let renderId = 0;
 export async function route() {
   const id = ++renderId;
   const { path, query } = parseHash();
+  rememberRef(query);
   const app = $("#app");
   const match = routes.find(([re]) => re.test(path));
   if (!match) { setTitle("Niet gevonden"); mount(app, notFound()); return; }
@@ -58,6 +60,15 @@ export async function route() {
   }
 }
 
+// Vriendencode uit een gedeelde link (#/?ref=CODE of #/document/…?ref=CODE) onthouden voor de winkelmand.
+// Eigen code of een code die al bewaard is: niets tonen.
+function rememberRef(query) {
+  const ref = query.get("ref")?.toUpperCase();
+  if (!ref || !/^[A-Z0-9]{6,12}$/.test(ref) || store.get("ref") === ref || state.account?.referral_code === ref) return;
+  store.set("ref", ref);
+  toast("Vriendencode opgeslagen — je krijgt korting bij je eerste aankoop 🎉");
+}
+
 function notFound() {
   return html`<div class="wrap page"><div class="empty"><div class="art">${icon("search")}</div>
     <h1 style="font-size:40px">Deze pagina bestaat niet</h1><p>Misschien is de link verouderd of verkeerd getypt.</p>
@@ -73,6 +84,7 @@ function header() {
     <nav class="nav" aria-label="Hoofdmenu">
       <a href="#/ontdek" data-nav="browse">Ontdek</a>
       <a href="#/verkopen" data-nav="sell">Verkopen</a>
+      <a href="#/gezocht" data-nav="wanted">Gezocht</a>
       ${state.user ? html`<a href="#/bibliotheek" data-nav="library">Bibliotheek</a>` : html`<a href="#/hoe-het-werkt" data-nav="how">Hoe het werkt</a>`}
       ${state.account?.is_admin ? html`<a href="#/admin" data-nav="admin">Beheer</a>` : ""}
     </nav>
@@ -106,7 +118,7 @@ function footer() {
     <div><a class="logo" href="#/">${LOGO}<span>Lectio</span></a>
       <p style="margin-top:12px;max-width:36ch">Samenvattingen van studenten, voor studenten. Eerlijke prijzen, lage commissie en als enige met een AI-transparantiescore op elk document.</p>
       <a class="powered" href="https://javacsoftware.be/javac/" rel="noopener"><b>JAVAC</b> Powered by JAVAC Software</a></div>
-    <div><h4>Lectio</h4><ul><li><a href="#/ontdek">Ontdekken</a></li><li><a href="#/verkopen">Verkopen</a></li><li><a href="#/hoe-het-werkt">Hoe het werkt</a></li><li><a href="#/ai-check">AI-check</a></li></ul></div>
+    <div><h4>Lectio</h4><ul><li><a href="#/ontdek">Ontdekken</a></li><li><a href="#/verkopen">Verkopen</a></li><li><a href="#/gezocht">Gezocht-bord</a></li><li><a href="#/hoe-het-werkt">Hoe het werkt</a></li><li><a href="#/ai-check">AI-check</a></li></ul></div>
     <div><h4>Account</h4><ul><li><a href="#/bibliotheek">Bibliotheek</a></li><li><a href="#/dashboard">Verkopersdashboard</a></li><li><a href="#/account">Vriendencode</a></li><li><a href="#/favorieten">Favorieten</a></li></ul></div>
     <div><h4>Juridisch</h4><ul><li><a href="${legal("privacy")}">Privacybeleid</a></li><li><a href="${legal("voorwaarden")}">Algemene voorwaarden</a></li><li><a href="${legal("privacy")}#cookies">Cookies</a></li><li><a href="mailto:jackvanhecke1@gmail.com?subject=Lectio">Contact</a></li></ul></div>
   </div>
@@ -162,6 +174,10 @@ function toggleTheme() {
 async function boot() {
   applyTheme();
   await initI18n().catch((e) => console.warn(e));
+  // Terug van een inloglink of Google: ?code=… (PKCE) of een fout in ?error= en/of #error=
+  const back = new URLSearchParams(location.search);
+  const hashErr = /^#error=/.test(location.hash) ? new URLSearchParams(location.hash.slice(1)) : null;
+  const hadCode = back.has("code");
   await loadSession().catch((e) => console.warn(e));
   renderShell();
   sb.auth.onAuthStateChange(async (event, session) => {
@@ -181,18 +197,21 @@ async function boot() {
       state.session = session;
     }
   });
-  // Na OAuth staat ?code= in de URL; supabase-js wisselt die in. Ruim de URL op.
-  if (location.search.includes("code=") || location.search.includes("error=")) {
-    const err = new URLSearchParams(location.search).get("error_description");
-    if (err) toast(err, "error");
+  // Na OAuth of een inloglink staat ?code= in de URL; supabase-js wisselt die in. Ruim de URL op.
+  // Een fout staat ook in de hash (#error=…); die mag de router niet als pagina zien.
+  const authErr = back.get("error_description") || back.get("error") || hashErr?.get("error_description") || hashErr?.get("error");
+  if (authErr) {
+    toast(errMsg({ message: authErr }), "error");
+    history.replaceState(null, "", location.pathname + "#/login");
+  } else if (hadCode && !state.user) {
+    toast(errMsg({ message: "code verifier" }), "error");
+    history.replaceState(null, "", location.pathname + "#/login");
+  } else if (back.has("code")) {
     history.replaceState(null, "", location.pathname + location.hash);
   }
   window.addEventListener("hashchange", route);
   window.addEventListener("cart", updateCartCount);
   window.addEventListener("scroll", () => $("#topbar")?.classList.toggle("scrolled", scrollY > 8), { passive: true });
-  // Referral-link: #/?ref=CODE → onthouden voor de winkelmand
-  const ref = parseHash().query.get("ref");
-  if (ref && /^[A-Z0-9]{6,12}$/i.test(ref)) { store.set("ref", ref.toUpperCase()); toast("Vriendencode opgeslagen — je krijgt korting bij je eerste aankoop 🎉"); }
   await route();
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     navigator.serviceWorker.register("./sw.js").catch(() => {});

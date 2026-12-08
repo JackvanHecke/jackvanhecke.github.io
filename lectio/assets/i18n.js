@@ -143,7 +143,7 @@ const obs = new MutationObserver((recs) => {
 
 export async function initI18n() {
   if (lang !== "en") return;
-  const m = await import("./i18n-en.js?v=3");
+  const m = await import("./i18n-en.js?v=4");
   D = new Map(m.TEXT); P = m.PATTERNS;
   for (const v of D.values()) EN.add(norm(v));
   window.__i18nMisses = misses;

@@ -28,7 +28,7 @@ const PANES = {
     mount(pane, html`<h1 style="font-size:40px;margin-bottom:20px">Overzicht</h1>
       <div class="kpis">
         <div class="kpi accent"><span>Omzet (30 dagen)</span><b>${euro(o.revenue_30d_cents)}</b></div>
-        <div class="kpi"><span>Jouw inkomsten (commissie + servicekost)</span><b>${euro((o.commission_cents || 0) + (o.service_fees_cents || 0))}</b></div>
+        <div class="kpi"><span>Jouw inkomsten (commissie + servicekost – jouw kortingen)</span><b>${euro((o.commission_cents || 0) + (o.service_fees_cents || 0) - (o.lectio_discounts_cents || 0))}</b></div>
         <div class="kpi"><span>Betaalde bestellingen</span><b>${o.orders_paid || 0}</b></div>
         <div class="kpi"><span>Gebruikers (+7 dagen)</span><b>${o.users || 0} <small class="faint" style="font-size:16px">+${o.users_7d || 0}</small></b></div>
         <div class="kpi"><span>Te betalen aan verkopers</span><b>${euro(o.seller_liability_cents)}</b></div>
@@ -186,7 +186,7 @@ const PANES = {
   async instellingen(pane, _o, reload) {
     const { data } = await sb.from("settings").select("key,value,updated_at").order("key");
     const LABELS = { commission_pct: ["Commissie verkoper (%)", 1], service_fee_cents: ["Servicekost koper (€)", 100], referral_discount_pct: ["Vriendenkorting (%)", 1],
-      referral_reward_cents: ["Beloning per vriend (€)", 100], min_price_cents: ["Minimumprijs (€)", 100], max_price_cents: ["Maximumprijs (€)", 100],
+      min_price_cents: ["Minimumprijs (€)", 100], max_price_cents: ["Maximumprijs (€)", 100],
       payout_min_cents: ["Minimum uitbetaling (€)", 100], hold_days: ["Wachttijd verdiensten (dagen)", 1], uploads_per_day: ["Uploads per gebruiker per dag", 1],
       ai_mixed_threshold: ["AI-score 'deels AI' vanaf", 1], ai_warn_threshold: ["AI-score waarschuwing vanaf", 1] };
     mount(pane, html`<h1 style="font-size:40px;margin-bottom:18px">Instellingen</h1><form class="card stack" id="set"><div class="form-grid">

@@ -65,7 +65,7 @@ export async function render({ app, query }) {
   if (tab === "verkopen") {
     mount(box, sales?.length ? html`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Datum</th><th>Document</th><th class="r">Prijs</th><th class="r hide-m">Commissie</th><th class="r">Voor jou</th></tr></thead><tbody>
       ${sales.map((s) => html`<tr><td class="small">${fmtDate(s.order_day)}</td><td>${s.title}${s.status === "terugbetaald" ? html` <span class="badge badge-danger">terugbetaald</span>` : ""}</td>
-        <td class="r num">${euro(s.price_cents)}</td><td class="r num hide-m faint">– ${euro(s.commission_cents)}</td><td class="r num"><b>${euro(s.seller_cents)}</b></td></tr>`)}
+        <td class="r num">${euro(s.price_cents)}</td><td class="r num hide-m faint">– ${euro(s.commission_cents)}${s.discount_cents ? html`<br><span class="tiny">– ${euro(s.discount_cents)} vriendenkorting</span>` : ""}</td><td class="r num"><b>${euro(s.seller_cents)}</b></td></tr>`)}
       </tbody></table></div>` : empty("chart", "Nog geen verkopen", "Deel je documentlink met medestudenten of in je klasgroep om je eerste verkoop te krijgen."));
   }
 

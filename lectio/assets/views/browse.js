@@ -27,7 +27,8 @@ export async function render({ app, query, params, name }) {
   mount(app, html`<div class="wrap page">
     <div class="row between" style="margin-bottom:22px;align-items:end">
       ${course ? html`<div><p class="eyebrow">Vak${course.code ? " · " + course.code : ""} · ${course.schools?.name || ""}</p><h1 style="font-size:clamp(32px,5vw,54px);margin-top:8px"><span class="hl">${course.name}</span></h1>
-          <p class="muted" style="margin-top:8px">${course.doc_count} document${course.doc_count === 1 ? "" : "en"} van studenten. <a href="#/verkopen">Heb jij een samenvatting voor dit vak? Verkoop ze.</a></p></div>`
+          <p class="muted" style="margin-top:8px">${course.doc_count} document${course.doc_count === 1 ? "" : "en"} van studenten. <a href="#/verkopen?school=${course.school_id}&vak=${encodeURIComponent(course.name)}${course.code ? "&code=" + encodeURIComponent(course.code) : ""}">Heb jij een samenvatting voor dit vak? Verkoop ze.</a></p>
+          <div class="row want-here" id="want-here-box" style="margin-top:14px;gap:12px"></div></div>`
         : html`<div><p class="eyebrow">Ontdekken</p><h1 style="font-size:clamp(32px,5vw,54px);margin-top:8px">${f.q ? html`Resultaten voor <span class="hl">${f.q}</span>` : html`Vind je <span class="hl">samenvatting</span>`}</h1></div>`}
     </div>
     <form class="hero-search" id="bsearch" role="search" style="margin:0 0 24px;max-width:none">
@@ -114,8 +115,12 @@ export async function render({ app, query, params, name }) {
     if (error) throw error;
     $("#count").textContent = `${count ?? 0} ${count === 1 ? "document" : "documenten"}`;
     if (!append && !data.length) {
-      mount(results, empty("search", "Nog niets gevonden", f.q ? "Probeer een ander zoekwoord of minder filters. Of verkoop zelf de eerste samenvatting voor dit vak!" : "Er zijn nog geen documenten met deze filters.",
-        html`<a class="btn btn-primary" href="#/verkopen">${icon("upload")}Verkoop jouw samenvatting</a>`));
+      const ask = !courseId && f.q;
+      const why = courseId ? "Duid hierboven aan dat je iets zoekt voor dit vak. Verkopers zien dan dat er vraag naar is, en jij ziet het in je account zodra er iets online staat."
+        : ask ? "Zet het vak op het Gezocht-bord: verkopers zien dan dat er vraag naar is, en jij ziet het in je account zodra er iets online staat." : "Er zijn nog geen documenten met deze filters.";
+      mount(results, empty("search", "Nog niets gevonden", why,
+        html`<div class="row" style="justify-content:center">${ask ? html`<a class="btn btn-primary" href="#/gezocht?q=${encodeURIComponent(f.q)}">${icon("search")}Vraag dit vak aan</a>` : ""}
+          <a class="btn" href="#/verkopen">${icon("upload")}Verkoop jouw samenvatting</a></div>`));
     } else if (append) {
       results.querySelector(".doc-grid").insertAdjacentHTML("beforeend", data.map(docCard).join(""));
     } else {
@@ -125,4 +130,5 @@ export async function render({ app, query, params, name }) {
   }
   more.addEventListener("click", async () => { more.classList.add("is-loading"); page++; await load(true).finally(() => more.classList.remove("is-loading")); });
   await load(false);
+  if (course) { const { wantButton } = await import("./gezocht.js"); const box = $("#want-here-box"); if (box) await wantButton(box, course.id); }
 }
