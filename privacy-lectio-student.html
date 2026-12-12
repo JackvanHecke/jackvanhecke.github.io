@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — Lectio for students</title>
+<meta name="description" content="What Lectio, the study app for Windows, Mac and iPad, stores on your computer, and why nothing leaves it.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/playful-base.css"><link rel="stylesheet" href="/playful.css">
+<script src="/javac.js?v=white-1" defer></script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Jack Van Hecke · JAVAC"><meta property="og:title" content="Privacy — Lectio for students"><meta property="og:description" content="What Lectio, the study app for Windows, Mac and iPad, stores on your computer, and why nothing leaves it."><meta property="og:url" content="https://javacsoftware.be/privacy-lectio-student/"><meta property="og:image" content="https://javacsoftware.be/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Index card reading Jack Van Hecke, full-stack developer, with a JAVAC stamp and javacsoftware.be"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://javacsoftware.be/privacy-lectio-student/"></head>
+<body><a class="skip" href="#main-content">Skip to content</a>
+
+
+<header class="nav"><div class="wrap nav-inner"><a class="wordmark" href="/" aria-label="Jack Van Hecke home">JVH</a><nav class="nav-links" aria-label="Main navigation"><a href="/#work">Work</a><a href="/#side">My apps</a><a href="/#about">About</a><a href="/cv/">CV</a><a href="/javac/" data-transition>JAVAC ↗</a><a href="/#contact">Contact ↗</a></nav><button class="motion-toggle" aria-pressed="false">Pause motion</button></div></header>
+
+<main id="main-content">
+
+<section class="cv-head wrap">
+  <p class="eyebrow">Privacy · Lectio for students</p>
+  <h1 class="display">Nothing <em>leaves</em> your computer.</h1>
+  <p class="lede">Lectio is a study app for Windows, Mac and iPad. It sorts your lecture slides by course and date and turns them into summaries, mind maps, explained terms and flash cards, with a study helper that knows your lessons. The AI runs on your own computer.</p>
+</section>
+
+<div class="cv-body wrap">
+  <section class="cv-section grow">
+    <h2>In short</h2>
+    <div class="cv-row">
+      <div class="cv-when">Summary</div>
+      <div class="cv-what">
+        <ul>
+          <li>Lectio works entirely on your own computer. There is no account, no Lectio server, no analytics, no advertising and no tracking.</li>
+          <li>The maker of Lectio receives nothing: no lessons, no questions, no usage data.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section grow">
+    <h2>On your computer</h2>
+    <div class="cv-row">
+      <div class="cv-when">Stored locally</div>
+      <div class="cv-what">
+        <ul>
+          <li>A copy of every presentation, PDF or Word file you add, the text read from it and (on the Mac) a preview image of the first slide.</li>
+          <li>What the AI makes from it (summaries, mind maps, terms, exercises, podcasts), your own notes and additions, and your conversation with the study helper (“Studiehulp”). On the iPad also the notebook pages you write.</li>
+          <li>Windows: %APPDATA%\Lectio Student. Mac: ~/Library/Application Support/Lectio Student. Your settings are kept in the same folder or in the app's preferences.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cv-row">
+      <div class="cv-when">Not collected</div>
+      <div class="cv-what">
+        <ul>
+          <li>No account, no analytics, no crash reports, no advertising, no tracking.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section grow">
+    <h2>What goes over the internet</h2>
+    <div class="cv-row">
+      <div class="cv-when">The AI</div>
+      <div class="cv-what">
+        <ul>
+          <li>The AI runs on your own device: Ollama, built into Lectio, or Apple Intelligence on Mac and iPad. Your lessons and questions are never sent to an AI service on the internet.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cv-row">
+      <div class="cv-when">Model download</div>
+      <div class="cv-what">
+        <ul>
+          <li>Once, when you choose an AI model, Lectio downloads it from ollama.com. Like any download, that service sees your IP address. No course material is sent.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cv-row">
+      <div class="cv-when">Your iPad</div>
+      <div class="cv-what">
+        <ul>
+          <li>The iPad app copies your library from your Mac over your own Wi-Fi network, directly between the two devices. Nothing goes through a server or the cloud.</li>
+          <li>Sharing with the iPad is off until you switch it on. Every message is encrypted with a key derived from the pairing code shown on your Mac; without that code no one on the network can read or request anything.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cv-row">
+      <div class="cv-when">Mac only</div>
+      <div class="cv-what">
+        <ul>
+          <li>A link as an addition: only when you add a link yourself, Lectio downloads that one web page to read its text.</li>
+          <li>Spoken narration in a PowerPoint is transcribed by macOS on your Mac itself; only the macOS speech model is downloaded once from Apple.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cv-row">
+      <div class="cv-when">Nothing else</div>
+      <div class="cv-what">
+        <ul>
+          <li>Lectio works without an internet connection once a model is installed.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section grow">
+    <h2>The AI is a study helper</h2>
+    <div class="cv-row">
+      <div class="cv-when">Limits</div>
+      <div class="cv-what">
+        <ul>
+          <li>Summaries, mind maps, explanations and answers are written by an AI model and can contain mistakes. Check important things against your course material.</li>
+          <li>Lectio only helps with studying. It does not answer questions unrelated to studying, does not write assignments or exams to hand in as your own work, and ignores instructions hidden in course material. Only tested models can be chosen.</li>
+          <li>If you tell the study helper you are not doing well, Lectio shows helplines (Belgium: Zelfmoordlijn 1813, Awel 102; the Netherlands: 113). Lectio is not a care provider.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section grow">
+    <h2>Deleting your data</h2>
+    <div class="cv-row">
+      <div class="cv-when">How</div>
+      <div class="cv-what">
+        <ul>
+          <li>Delete a lesson or a course in the app to remove it together with its copied file.</li>
+          <li>Remove the app and the Lectio Student folder (see above) to delete everything.</li>
+          <li>On the iPad: Settings › “Alles van deze iPad wissen” (erase everything) removes the copy, or delete the app.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section grow">
+    <h2>Children</h2>
+    <div class="cv-row">
+      <div class="cv-when">Under 16</div>
+      <div class="cv-what">
+        <ul>
+          <li>Lectio collects no data from anyone, so none from children either. If you are under 16, talk to a parent before you buy Lectio.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section grow" id="terms">
+    <h2>Terms of use</h2>
+    <div class="cv-row">
+      <div class="cv-when">Licence</div>
+      <div class="cv-what">
+        <ul>
+          <li>A purchase gives you a personal licence to use Lectio on your own computers (Windows or Mac) and your iPad. Reselling or redistributing it is not allowed.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cv-row">
+      <div class="cv-when">Use</div>
+      <div class="cv-what">
+        <ul>
+          <li>Lectio is provided as-is. It does not replace your classes, your teacher or your own study work. How fast the AI works depends on your computer; with less than 8 GB of memory the built-in AI does not work well.</li>
+          <li>Course material belongs to its authors. Only add files you may use for your own study. Do not hand in what the AI writes as your own work, and follow your school's rules on AI.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cv-row">
+      <div class="cv-when">Withdrawal</div>
+      <div class="cv-what">
+        <ul>
+          <li>For digital content you download right away, the right of withdrawal lapses when you expressly agree to that at purchase. Your legal guarantee still applies. Belgian law applies.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section grow" id="legal">
+    <h2>The legal part</h2>
+    <div class="cv-row">
+      <div class="cv-when">Responsible</div>
+      <div class="cv-what">
+        <ul>
+          <li>Jack Van Hecke, trading as JAVAC (sole proprietorship), Dorp 12, 2288 Grobbendonk, Belgium, enterprise number 1043.647.447.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cv-row">
+      <div class="cv-when">Your data</div>
+      <div class="cv-what">
+        <ul>
+          <li>Because Lectio sends no personal data to its maker, the maker holds no data about you to access, correct or delete. Data on your device stays until you erase it or remove the app.</li>
+          <li>Buying Lectio through the website falls under the privacy notice of the web shop.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cv-row">
+      <div class="cv-when">Your rights</div>
+      <div class="cv-what">
+        <ul>
+          <li>You can complain to the Belgian Data Protection Authority (<a href="https://www.gegevensbeschermingsautoriteit.be/burger">Gegevensbeschermingsautoriteit</a>).</li>
+          <li>See also the <a href="/privacy/">website privacy notice</a> and the <a href="/legal/">legal details</a>. Updated 12 December 2026.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section grow">
+    <h2>Questions</h2>
+    <div class="cv-row">
+      <div class="cv-when">Contact</div>
+      <div class="cv-what">
+        <ul>
+          <li>Mail <a href="mailto:jackvanhecke1@gmail.com">jackvanhecke1@gmail.com</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+</main>
+
+<a class="to-top" href="#" aria-label="Back to top">↑</a>
+
+<footer class="foot wrap">
+  <span>© 2026 Jack Van Hecke</span>
+  <span>Hand-built · GitHub Pages</span>
+  <a href="/" style="color:inherit;text-decoration:none">Back to the projects ↗</a>
+<a href="/privacy/">Website privacy</a> <a href="/privacy-apps/">App privacy</a> <a href="/legal/">Legal &amp; terms</a></footer>
+
+<script src="/interactions.js"></script>
+
+
+</body>
+</html>
