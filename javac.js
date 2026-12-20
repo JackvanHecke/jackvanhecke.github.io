@@ -4,7 +4,7 @@
   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||reduced.matches||document.body.classList.contains('paused')||document.body.classList.contains('motion-paused')) return;
   event.preventDefault();
   const panel=document.createElement('div');
-  const entering=link.getAttribute('href').includes('/javac/');
+  const entering=!link.getAttribute('href').startsWith('/about');
   Object.assign(panel.style,{position:'fixed',inset:'0',zIndex:'9999',background:entering?'#ffffff':'#f5f2e9',pointerEvents:'none',opacity:'0'});
   document.body.append(panel);
   panel.animate([{opacity:0},{opacity:1}],{duration:380,easing:'ease-in-out',fill:'forwards'}).finished.then(()=>{

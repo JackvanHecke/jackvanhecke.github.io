@@ -21,8 +21,9 @@ for name, route in routes.items():
     source = ROOT / name
     html = re.sub(r'(href|src|poster|action)=([\"\'])([^\"\']+)\2', rewrite, source.read_text())
     html = re.sub(r'<link\b[^>]*rel=[\"\']canonical[\"\'][^>]*>', '', html)
-    html = html.replace('</head>', f'<link rel="canonical" href="https://javacsoftware.be{route}"></head>')
-    if name == 'contact.html': html = html.replace('url=index.html#contact', 'url=/#contact')
+    canonical = {'javac.html': '/'}.get(name, route)  # /javac/ verwijst door naar de homepage
+    html = html.replace('</head>', f'<link rel="canonical" href="https://javacsoftware.be{canonical}"></head>')
+    if name == 'contact.html': html = html.replace('url=index.html#contact', 'url=/about/#contact')
     source.write_text(html)
     if route != '/':
         dest = ROOT / route.strip('/') / 'index.html'
