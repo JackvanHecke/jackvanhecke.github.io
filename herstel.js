@@ -154,10 +154,10 @@
       footer: (n) => `${n} · Jack Van Hecke`, privacy: 'Privacidad', pageTitle: 'Contraseña nueva', steps: ['Pide un enlace', 'Abre el correo', 'Elige una contraseña nueva'], eyebrow: 'Recuperar la cuenta',
     },
   };
-  const browser = (navigator.language || '').slice(0, 2).toLowerCase();
-  const lang = linkLang && T[linkLang] ? linkLang : T[browser] ? browser : app && T[app.language] ? app.language : 'nl';
-  // De mail bestaat in het Nederlands en het Engels.
-  const mailLang = lang === 'nl' ? 'nl' : 'en';
+  // Altijd Engels, net als de herstelmail (keuze van Jack, 21-12-2026). De andere
+  // talen blijven in T staan; `lang` in de link wordt nog gelezen maar niet gebruikt.
+  const lang = 'en';
+  const mailLang = 'en';
   const t = T[lang];
   const name = app ? app.name : 'JAVAC';
 
