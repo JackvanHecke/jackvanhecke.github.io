@@ -5,80 +5,84 @@ window.JAVAC_HERSTEL_APPS = Object.freeze({
     "name": "Culina",
     "language": "nl",
     "scheme": "culina",
-    "background": "#FAF8F3",
-    "text": "#29251F",
-    "accent": "#934B38",
-    "buttonText": "#FFFFFF",
-    "border": "#D6C8B7"
+    "web": true,
+    "privacy": "culina"
   },
   "cursa": {
     "name": "cursa",
     "language": "nl",
     "scheme": "cursa",
-    "background": "#101410",
-    "text": "#F3F5ED",
-    "accent": "#D5F37A",
-    "buttonText": "#182016",
-    "border": "#49513F"
+    "web": true,
+    "privacy": "cursa"
   },
   "dispatch": {
     "name": "Dispatch",
     "language": "en",
     "scheme": "dispatch",
-    "background": "#FAF7F0",
-    "text": "#282720",
-    "accent": "#8C432E",
-    "buttonText": "#FFFFFF",
-    "border": "#D5CEC1"
+    "web": true,
+    "privacy": "dispatch"
   },
   "agora": {
     "name": "Agora",
     "language": "nl",
     "scheme": "agora",
-    "background": "#F8F7F3",
-    "text": "#20201D",
-    "accent": "#20201D",
-    "buttonText": "#FFFFFF",
-    "border": "#C8C7BF"
+    "web": true,
+    "privacy": "agora"
   },
   "lumina": {
     "name": "Lumina",
     "language": "en",
     "scheme": "lumina",
-    "background": "#FFF7F9",
-    "text": "#36242D",
-    "accent": "#A13863",
-    "buttonText": "#FFFFFF",
-    "border": "#D9BFC9"
+    "web": true,
+    "privacy": "lumina"
   },
   "reunie": {
     "name": "Reunie",
     "language": "en",
     "scheme": "reunie",
-    "background": "#F7F8F3",
-    "text": "#26352F",
-    "accent": "#355541",
-    "buttonText": "#FFFFFF",
-    "border": "#CAD5C6"
+    "web": true,
+    "privacy": "reunie"
   },
   "snus": {
     "name": "vana",
     "language": "en",
     "scheme": "vana",
-    "background": "#F4F6F9",
-    "text": "#161A22",
-    "accent": "#2556C8",
-    "buttonText": "#FFFFFF",
-    "border": "#CCD3DF"
+    "web": true,
+    "privacy": "vana"
   },
   "vigor": {
     "name": "Vigor",
     "language": "en",
     "scheme": "vigor",
-    "background": "#F2FBF7",
-    "text": "#18352A",
-    "accent": "#23764E",
-    "buttonText": "#FFFFFF",
-    "border": "#B7D7C6"
+    "web": true,
+    "privacy": "vigor"
+  },
+  "cerebrum": {
+    "name": "Cerebrum",
+    "language": "nl",
+    "scheme": "cerebrum",
+    "web": false,
+    "privacy": "cerebrum"
+  },
+  "ravebud": {
+    "name": "Ravebud",
+    "language": "nl",
+    "scheme": "ravebud",
+    "web": true,
+    "privacy": "ravebud"
+  },
+  "forma": {
+    "name": "Forma",
+    "language": "nl",
+    "scheme": "forma",
+    "web": false,
+    "privacy": "forma"
+  },
+  "simul": {
+    "name": "Atlas",
+    "language": "nl",
+    "scheme": "simul",
+    "web": true,
+    "privacy": "simul"
   }
 });

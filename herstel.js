@@ -7,7 +7,7 @@
 //   geheugen. Daarna worden alle sessies van het account afgemeld.
 // - Geen externe scripts, geen analytics, geen cookies. De CSP in herstel.html
 //   laat alleen verkeer naar Supabase toe. In een frame toont de pagina niets.
-// - Welke app (naam, kleur, schema) komt uitsluitend uit de vaste lijst in
+// - Welke app (naam, schema) komt uitsluitend uit de vaste lijst in
 //   herstel-apps.js; tekst wordt alleen als tekst gezet, nooit als HTML.
 (() => {
   'use strict';
@@ -16,41 +16,52 @@
   const PAGE = 'https://javacsoftware.be/herstel/';
   const $ = (id) => document.getElementById(id);
 
-  // Niet in een frame (clickjacking): GitHub Pages kan geen frame-ancestors sturen.
-  if (window.top !== window.self) return;
-
-  // ── Token uit de link halen en meteen uit de adresbalk wissen ──
-  const query = new URLSearchParams(location.search);
-  const fragment = new URLSearchParams(location.hash.slice(1));
   const APPS = window.JAVAC_HERSTEL_APPS || {};
-  const appKey = query.get('app');
-  const app = appKey && Object.prototype.hasOwnProperty.call(APPS, appKey) ? APPS[appKey] : null;
-  let tokenHash = fragment.get('type') === 'recovery' ? fragment.get('token_hash') : null;
-  let accessToken = fragment.get('type') === 'recovery' ? fragment.get('access_token') : null;
-  const linkError = fragment.get('error') || query.get('error');
-  history.replaceState(null, '', location.pathname + (app ? '?app=' + encodeURIComponent(appKey) : ''));
-  if (tokenHash && !/^[A-Za-z0-9_-]{8,200}$/.test(tokenHash)) tokenHash = null;
-  if (accessToken && accessToken.length > 4096) accessToken = null;
-
-  // ── Taal: die van de telefoon als we ze spreken, anders die van de app ──
+  function readLink() {
+    const q = new URLSearchParams(location.search);
+    const f = new URLSearchParams(location.hash.slice(1));
+    const key = q.get('app');
+    const appKey = q.getAll('app').length === 1 && Object.hasOwn(APPS, key) ? key : null;
+    // De taal van de app (uit de mail of de app zelf); alleen bekende talen.
+    const wanted = q.getAll('lang').length === 1 ? q.get('lang') : null;
+    const linkLang = ['nl', 'en', 'da', 'de', 'fr', 'es'].includes(wanted) ? wanted : null;
+    history.replaceState(null, '', location.pathname + (appKey ? '?app=' + appKey + (linkLang ? '&lang=' + linkLang : '') : ''));
+    const invalid = [...q.keys()].some(k => k !== 'app' && k !== 'lang') || (q.has('app') && !appKey) || (q.has('lang') && !linkLang);
+    if (!invalid && !f.toString()) return { appKey, linkLang };
+    const hash = f.get('token_hash'), jwt = f.get('access_token');
+    const allowed = ['type','token_hash','access_token','expires_at','expires_in','refresh_token','token_type'];
+    if (invalid || (appKey && !APPS[appKey].web) ||
+        [...f.keys()].some(k => !allowed.includes(k) || f.getAll(k).length !== 1) ||
+        f.get('type') !== 'recovery' || f.has('token_hash') === f.has('access_token') ||
+        (hash !== null && (Array.from(f).length !== 2 || !/^[a-zA-Z0-9_-]{32,200}$/.test(hash))) ||
+        (jwt !== null && (jwt.length > 4096 || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(jwt))))
+      return { appKey, linkLang, linkError: true };
+    return { appKey, linkLang, tokenHash: hash, accessToken: jwt };
+  }
+  let { appKey, linkLang, tokenHash, accessToken, linkError } = readLink();
+  if (window.top !== window.self || (location.origin !== 'https://javacsoftware.be' &&
+      !['localhost','127.0.0.1','[::1]'].includes(location.hostname))) return;
+  const app = appKey ? APPS[appKey] : null;
+  document.addEventListener('DOMContentLoaded', () => {
+  // ── Taal: die uit de link (de taal van de app), anders die van de telefoon, anders die van de app ──
   const T = {
     nl: {
-      ruleLength: 'Minstens 12 tekens', ruleMatch: 'Beide velden gelijk', sentTitle: 'Kijk in je mail.', sentBody: (e) => `Als ${e} bij een account hoort, staat er nu een mail met een link. Die werkt maar één keer.`, showPw: 'Toon wachtwoord', hidePw: 'Verberg wachtwoord', titleRequest: 'Wachtwoord vergeten?', titleReset: 'Kies een nieuw wachtwoord.', titleDone: 'Klaar.',
-      introRequest: (n) => `Vul het e-mailadres van je ${n}-account in. Je krijgt een link om een nieuw wachtwoord te kiezen.`,
-      introReset: (n) => `Voor je ${n}-account. Het nieuwe wachtwoord geldt ook in de andere JAVAC-apps waar je dit e-mailadres gebruikt.`,
-      email: 'E-mailadres', send: 'Stuur de herstellink', password: 'Nieuw wachtwoord', confirm: 'Herhaal het wachtwoord',
+      ruleLength: 'Minstens 12 tekens', ruleMatch: 'De wachtwoorden komen overeen', sentTitle: 'Kijk in je mail.', sentBody: (e) => `Als ${e} bij een account hoort, ontvang je een eenmalige link. Kijk ook in je spammap.`, showPw: 'Toon wachtwoord', hidePw: 'Verberg wachtwoord', titleRequest: 'Wachtwoord vergeten?', titleReset: 'Nieuw wachtwoord', titleDone: 'Wachtwoord gewijzigd',
+      introRequest: (n) => `Vul het e-mailadres in waarmee je inlogt bij ${n}. We mailen je een eenmalige herstellink.`,
+      introReset: (n) => `Je nieuwe wachtwoord geldt voor ${n} en alle andere JAVAC-apps waarin je dit e-mailadres gebruikt.`,
+      email: 'E-mailadres', send: 'Stuur herstellink', password: 'Nieuw wachtwoord', confirm: 'Herhaal het wachtwoord',
       show: 'Toon wachtwoorden', everywhere: 'Meld me overal af (aanbevolen)',
       hint: 'Minstens 12 tekens. Een zin van een paar woorden is sterk en makkelijk te onthouden.',
       save: 'Bewaar nieuw wachtwoord', busy: 'Even geduld…',
       sent: 'Als er een account bij dit adres hoort, krijg je zo een mail. Kijk ook in je spammap.',
-      done: (n) => `Je wachtwoord is gewijzigd. Open ${n} en log in met je nieuwe wachtwoord.`,
+      done: (n) => `Je kunt nu weer inloggen bij ${n} met je nieuwe wachtwoord.`,
       open: (n) => `Open ${n}`, again: 'Nieuwe herstellink aanvragen',
-      invalidEmail: 'Vul een geldig e-mailadres in.', short: 'Gebruik minstens 12 tekens.', long: 'Gebruik hoogstens 72 tekens.',
+      invalidEmail: 'Vul een geldig e-mailadres in.', short: 'Gebruik minstens 12 tekens.', long: 'Gebruik hoogstens 72 bytes. Emoji’s en accenten kunnen meer ruimte innemen.',
       mismatch: 'De twee wachtwoorden zijn niet gelijk.', weak: 'Dit wachtwoord is te makkelijk te raden. Kies een ander.',
       expired: 'Deze link is verlopen of al gebruikt. Vraag een nieuwe aan.', rate: 'Te veel pogingen. Wacht even en probeer opnieuw.',
       wait: (s) => `Wacht nog ${s} seconden voor je een nieuwe link vraagt.`, network: 'Geen verbinding. Controleer je internet en probeer opnieuw.',
       rejected: 'Dit wachtwoord werd niet aanvaard. Kies een ander, sterker wachtwoord.', failure: 'Dit lukt nu niet. Probeer het later opnieuw.',
-      footer: (n) => `${n} · Jack Van Hecke`, privacy: 'Privacy', pageTitle: 'Nieuw wachtwoord',
+      footer: (n) => `${n} · Jack Van Hecke`, privacy: 'Privacy', pageTitle: 'Nieuw wachtwoord', steps: ['Vraag een herstellink aan', 'Open de mail op je toestel', 'Kies een nieuw wachtwoord'], eyebrow: 'Account herstellen',
     },
     en: {
       ruleLength: 'At least 12 characters', ruleMatch: 'Both fields match', sentTitle: 'Check your email.', sentBody: (e) => `If ${e} belongs to an account, an email with a link is on its way. It works only once.`, showPw: 'Show password', hidePw: 'Hide password', titleRequest: 'Forgot your password?', titleReset: 'Choose a new password.', titleDone: 'Done.',
@@ -68,7 +79,7 @@
       expired: 'This link has expired or was already used. Request a new one.', rate: 'Too many attempts. Wait a moment and try again.',
       wait: (s) => `Wait ${s} more seconds before requesting a new link.`, network: 'No connection. Check your internet and try again.',
       rejected: 'This password was not accepted. Choose a different, stronger one.', failure: "This isn't working right now. Please try again later.",
-      footer: (n) => `${n} · Jack Van Hecke`, privacy: 'Privacy', pageTitle: 'New password',
+      footer: (n) => `${n} · Jack Van Hecke`, privacy: 'Privacy', pageTitle: 'New password', steps: ['Request a reset link', 'Open the email', 'Choose a new password'], eyebrow: 'Account recovery',
     },
     da: {
       ruleLength: 'Mindst 12 tegn', ruleMatch: 'Begge felter ens', sentTitle: 'Tjek din mail.', sentBody: (e) => `Hvis ${e} hører til en konto, er en mail med et link på vej. Det virker kun én gang.`, showPw: 'Vis adgangskode', hidePw: 'Skjul adgangskode', titleRequest: 'Glemt din adgangskode?', titleReset: 'Vælg en ny adgangskode.', titleDone: 'Færdig.',
@@ -86,7 +97,7 @@
       expired: 'Dette link er udløbet eller allerede brugt. Bed om et nyt.', rate: 'For mange forsøg. Vent lidt, og prøv igen.',
       wait: (s) => `Vent ${s} sekunder mere, før du beder om et nyt link.`, network: 'Ingen forbindelse. Tjek dit internet, og prøv igen.',
       rejected: 'Denne adgangskode blev ikke godkendt. Vælg en anden, stærkere.', failure: 'Det virker ikke lige nu. Prøv igen senere.',
-      footer: (n) => `${n} · Jack Van Hecke`, privacy: 'Privatliv', pageTitle: 'Ny adgangskode',
+      footer: (n) => `${n} · Jack Van Hecke`, privacy: 'Privatliv', pageTitle: 'Ny adgangskode', steps: ['Bed om et link', 'Åbn mailen', 'Vælg en ny adgangskode'], eyebrow: 'Gendan konto',
     },
     de: {
       ruleLength: 'Mindestens 12 Zeichen', ruleMatch: 'Beide Felder gleich', sentTitle: 'Schau in deine Mails.', sentBody: (e) => `Wenn ${e} zu einem Konto gehört, ist eine Mail mit einem Link unterwegs. Er funktioniert nur einmal.`, showPw: 'Passwort zeigen', hidePw: 'Passwort verbergen', titleRequest: 'Passwort vergessen?', titleReset: 'Wähle ein neues Passwort.', titleDone: 'Fertig.',
@@ -104,7 +115,7 @@
       expired: 'Dieser Link ist abgelaufen oder wurde schon verwendet. Fordere einen neuen an.', rate: 'Zu viele Versuche. Warte kurz und versuche es erneut.',
       wait: (s) => `Warte noch ${s} Sekunden, bevor du einen neuen Link anforderst.`, network: 'Keine Verbindung. Prüfe dein Internet und versuche es erneut.',
       rejected: 'Dieses Passwort wurde nicht akzeptiert. Wähle ein anderes, stärkeres.', failure: 'Das klappt gerade nicht. Versuche es später erneut.',
-      footer: (n) => `${n} · Jack Van Hecke`, privacy: 'Datenschutz', pageTitle: 'Neues Passwort',
+      footer: (n) => `${n} · Jack Van Hecke`, privacy: 'Datenschutz', pageTitle: 'Neues Passwort', steps: ['Link anfordern', 'Mail öffnen', 'Neues Passwort wählen'], eyebrow: 'Konto wiederherstellen',
     },
     fr: {
       ruleLength: 'Au moins 12 caractères', ruleMatch: 'Les deux champs identiques', sentTitle: 'Regarde tes e-mails.', sentBody: (e) => `Si ${e} correspond à un compte, un e-mail avec un lien est en route. Il ne fonctionne qu’une fois.`, showPw: 'Afficher le mot de passe', hidePw: 'Masquer le mot de passe', titleRequest: 'Mot de passe oublié ?', titleReset: 'Choisis un nouveau mot de passe.', titleDone: "C'est fait.",
@@ -122,7 +133,7 @@
       expired: 'Ce lien a expiré ou a déjà servi. Demandes-en un nouveau.', rate: 'Trop de tentatives. Attends un peu et réessaie.',
       wait: (s) => `Attends encore ${s} secondes avant de demander un nouveau lien.`, network: 'Pas de connexion. Vérifie ton internet et réessaie.',
       rejected: "Ce mot de passe n'a pas été accepté. Choisis-en un autre, plus solide.", failure: "Ça ne marche pas pour l'instant. Réessaie plus tard.",
-      footer: (n) => `${n} · Jack Van Hecke`, privacy: 'Confidentialité', pageTitle: 'Nouveau mot de passe',
+      footer: (n) => `${n} · Jack Van Hecke`, privacy: 'Confidentialité', pageTitle: 'Nouveau mot de passe', steps: ['Demande un lien', 'Ouvre l’e-mail', 'Choisis un nouveau mot de passe'], eyebrow: 'Récupération du compte',
     },
     es: {
       ruleLength: 'Al menos 12 caracteres', ruleMatch: 'Ambos campos iguales', sentTitle: 'Revisa tu correo.', sentBody: (e) => `Si ${e} pertenece a una cuenta, te llegará un correo con un enlace. Solo funciona una vez.`, showPw: 'Mostrar contraseña', hidePw: 'Ocultar contraseña', titleRequest: '¿Has olvidado la contraseña?', titleReset: 'Elige una contraseña nueva.', titleDone: 'Listo.',
@@ -140,39 +151,40 @@
       expired: 'Este enlace ha caducado o ya se ha usado. Pide uno nuevo.', rate: 'Demasiados intentos. Espera un momento y vuelve a intentarlo.',
       wait: (s) => `Espera ${s} segundos más antes de pedir un enlace nuevo.`, network: 'Sin conexión. Comprueba tu internet y vuelve a intentarlo.',
       rejected: 'Esta contraseña no se ha aceptado. Elige otra más segura.', failure: 'Ahora mismo no funciona. Inténtalo más tarde.',
-      footer: (n) => `${n} · Jack Van Hecke`, privacy: 'Privacidad', pageTitle: 'Contraseña nueva',
+      footer: (n) => `${n} · Jack Van Hecke`, privacy: 'Privacidad', pageTitle: 'Contraseña nueva', steps: ['Pide un enlace', 'Abre el correo', 'Elige una contraseña nueva'], eyebrow: 'Recuperar la cuenta',
     },
   };
   const browser = (navigator.language || '').slice(0, 2).toLowerCase();
-  const lang = T[browser] ? browser : app && T[app.language] ? app.language : 'nl';
+  const lang = linkLang && T[linkLang] ? linkLang : T[browser] ? browser : app && T[app.language] ? app.language : 'nl';
+  // De mail bestaat in het Nederlands en het Engels.
+  const mailLang = lang === 'nl' ? 'nl' : 'en';
   const t = T[lang];
   const name = app ? app.name : 'JAVAC';
 
-  // ── Huisstijl van de app ──
+  const [choose, change, native, logoutWarning] = {
+    nl: ['Kies de app waarvoor je een nieuw wachtwoord wilt.', 'Andere app kiezen', 'Open de app op je eigen toestel en kies ‘Wachtwoord vergeten?’. Open de link uit de mail op datzelfde toestel.', 'Je wachtwoord is gewijzigd. Afmelden is niet bevestigd. Controleer je andere toestellen.'],
+    en: ['Choose the app you need a new password for.', 'Choose another app', 'Open the app and select “Forgot password?”. Open the email link on that same device.', 'Password changed. Sign-out was not confirmed. Check your other devices.'],
+    fr: ['Choisis ton application.', 'Changer d’application', 'Dans l’application, choisis « Mot de passe oublié ? ». Ouvre le lien reçu par e-mail sur le même appareil.', 'Mot de passe modifié. Déconnexion non confirmée. Vérifie tes autres appareils.'],
+    de: ['Wähle deine App aus.', 'Andere App wählen', 'Wähle in der App „Passwort vergessen?“. Öffne den Link aus der E-Mail auf demselben Gerät.', 'Passwort geändert. Abmeldung nicht bestätigt. Prüfe deine anderen Geräte.'],
+    es: ['Elige tu aplicación.', 'Cambiar de aplicación', 'Selecciona «¿Olvidaste tu contraseña?» en la aplicación. Abre el enlace del correo en el mismo dispositivo.', 'Contraseña cambiada. No se confirmó el cierre de sesión. Revisa tus otros dispositivos.'],
+    da: ['Vælg din app.', 'Vælg en anden app', 'Vælg “Glemt adgangskode?” i appen. Åbn linket i mailen på samme enhed.', 'Adgangskode ændret. Logud blev ikke bekræftet. Tjek dine andre enheder.']
+  }[lang];
   if (app) {
-    const s = document.documentElement.style;
-    s.setProperty('--bg', app.background);
-    s.setProperty('--text', app.text);
-    s.setProperty('--accent', app.accent);
-    s.setProperty('--on-accent', app.buttonText);
-    s.setProperty('--border', app.border);
-    document.documentElement.setAttribute('data-fixed', '');
-    // Vakjes en velden licht of donker, naar de achtergrond van de app.
-    const [r, g, b] = [1, 3, 5].map((i) => parseInt(app.background.slice(i, i + 2), 16));
-    s.colorScheme = 0.299 * r + 0.587 * g + 0.114 * b < 128 ? 'dark' : 'light';
+    $('privacy').href = '/privacy-' + app.privacy + '/';
   }
   document.documentElement.lang = lang;
-  document.title = `${t.pageTitle} · ${name}`;
+  document.title = `${t.pageTitle} · JAVAC Software`;
   const text = (id, value) => { $(id).textContent = value; };
-  text('brand', name);
-  text('mark', name.slice(0, 1).toUpperCase());
+  text('switchApp', change);
   text('emailLabel', t.email); text('send', t.send);
   text('passwordLabel', t.password); text('confirmLabel', t.confirm);
   text('everywhereLabel', t.everywhere); text('save', t.save);
   text('ruleLength', t.ruleLength); text('ruleMatch', t.ruleMatch);
   $('eye').setAttribute('aria-label', t.showPw);
-  text('again', t.again); text('footer', t.footer(name)); text('privacy', t.privacy);
-  $('again').href = location.pathname + (app ? '?app=' + encodeURIComponent(appKey) : '');
+  text('again', t.again); text('privacy', t.privacy);
+  text('eyebrow', app ? `${t.eyebrow} · ${name}` : t.eyebrow);
+  t.steps.forEach((step, i) => text('step' + (i + 1), step));
+  $('again').href = location.pathname + (app ? '?app=' + encodeURIComponent(appKey) + '&lang=' + lang : '');
 
   const status = (message, kind = '') => {
     $('status').textContent = message;
@@ -181,31 +193,38 @@
     $('bannerIcon').textContent = kind === 'error' ? '!' : '✓';
   };
   const show = (stage, email = '') => {
+    $('page').setAttribute('data-stage', stage);
     $('request').hidden = !(stage === 'request' || stage === 'expired');
     $('reset').hidden = stage !== 'reset';
     $('doneBox').hidden = stage !== 'done';
     $('again').hidden = !(stage === 'reset' || stage === 'sent');
     text('title', stage === 'reset' ? t.titleReset : stage === 'done' ? t.titleDone : stage === 'sent' ? t.sentTitle : t.titleRequest);
     text('intro', stage === 'reset' ? t.introReset(name) : stage === 'done' ? t.done(name) : stage === 'sent' ? t.sentBody(email) : t.introRequest(name));
-    text('mark', stage === 'done' ? '✓' : stage === 'sent' ? '✉' : name.slice(0, 1).toUpperCase());
+    $('switchApp').hidden = !app || stage !== 'request' && stage !== 'expired';
+    if (!app && stage === 'expired') { $('request').hidden = true; $('switchApp').hidden = false; }
+    if (!$('page').hidden) $('title').focus();
   };
 
   // ── Supabase ──
   class Failure extends Error { constructor(kind) { super(kind); this.kind = kind; } }
   async function api(path, { method = 'POST', body, token } = {}) {
-    let response;
+    let response, data;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
     try {
       response = await fetch(ENDPOINT + path, {
         method,
         headers: { apikey: KEY, 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
         body: body ? JSON.stringify(body) : undefined,
-        credentials: 'omit',
+        credentials: 'omit', redirect: 'error', signal: controller.signal,
         cache: 'no-store',
         referrerPolicy: 'no-referrer',
       });
+      data = await response.json().catch(() => ({}));
     } catch { throw new Failure('network'); }
-    const data = await response.json().catch(() => ({}));
+    finally { clearTimeout(timeout); }
     if (!response.ok) {
+      if (response.status >= 500) throw new Failure('failure');
       if (response.status === 429) throw new Failure('rate');
       if (path.startsWith('/verify') || response.status === 401 || response.status === 403) throw new Failure('expired');
       if (path === '/user') throw new Failure(/weak|pwned|leaked|short/i.test(JSON.stringify(data)) ? 'weak' : 'rejected');
@@ -216,13 +235,13 @@
   const say = (error) => status(t[error && error.kind] || t.failure, 'error');
 
   // ── Herstellink aanvragen ──
-  const COOLDOWN = 60_000;
+  const COOLDOWN = 90_000;
   let nextRequest = 0;
   try { nextRequest = Number(sessionStorage.getItem('herstel.next')) || 0; } catch {}
   $('request').addEventListener('submit', async (event) => {
     event.preventDefault();
     const button = $('send');
-    if (button.disabled) return;
+    if (button.disabled || $('request').hidden || !app?.web) return;
     const email = $('email').value.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254) return status(t.invalidEmail, 'error');
     if (Date.now() < nextRequest) return status(t.wait(Math.ceil((nextRequest - Date.now()) / 1000)), 'error');
@@ -231,11 +250,11 @@
     try { sessionStorage.setItem('herstel.next', String(nextRequest)); } catch {}
     try {
       // Terug naar deze pagina, voor dezelfde app. Supabase aanvaardt enkel adressen uit zijn lijst.
-      await api('/recover?redirect_to=' + encodeURIComponent(PAGE + (app ? '?app=' + appKey : '')), { body: { email } });
+      await api('/recover?redirect_to=' + encodeURIComponent(PAGE + (app ? '?app=' + appKey + '&lang=' + mailLang : '')), { body: { email } });
       status(''); show('sent', email);
     } catch (error) {
-      // Of het adres bestaat, verraden we niet: alleen netwerk- en limietfouten tonen.
-      if (error.kind === 'network' || error.kind === 'rate') say(error); else { status(''); show('sent', email); }
+      // Toon nooit een fouttekst of accountgegevens van de server.
+      say(error);
     } finally { button.disabled = false; text('send', t.send); }
   });
 
@@ -248,7 +267,7 @@
   });
   const checkRules = () => {
     const p = $('password').value, c = $('confirm').value;
-    $('ruleLength').classList.toggle('ok', p.length >= 12);
+    $('ruleLength').classList.toggle('ok', Array.from(p).length >= 12 && new TextEncoder().encode(p).length <= 72);
     $('ruleMatch').classList.toggle('ok', p.length > 0 && p === c);
   };
   $('password').addEventListener('input', checkRules);
@@ -258,9 +277,9 @@
   $('reset').addEventListener('submit', async (event) => {
     event.preventDefault();
     const button = $('save');
-    if (button.disabled) return;
+    if (button.disabled || $('reset').hidden || !(tokenHash || accessToken)) return;
     const password = $('password').value;
-    if (password.length < 12) return status(t.short, 'error');
+    if (Array.from(password).length < 12) return status(t.short, 'error');
     if (new TextEncoder().encode(password).length > 72) return status(t.long, 'error');
     if (password !== $('confirm').value) return status(t.mismatch, 'error');
     if (COMMON.test(password) || password.toLowerCase().includes(name.toLowerCase())) return status(t.weak, 'error');
@@ -281,11 +300,9 @@
       await api('/user', { method: 'PUT', body: { password }, token: accessToken });
       // De herstelsessie mag niet blijven bestaan; "overal" meldt ook andere toestellen af.
       const scope = $('everywhere').checked ? 'global' : 'local';
-      await api('/logout?scope=' + scope, { token: accessToken }).catch(() => {});
-      accessToken = null;
-      $('reset').reset();
-      checkRules();
-      status('');
+      const signedOut = await api('/logout?scope=' + scope, { token: accessToken }).then(() => true, () => false);
+      clearSecrets();
+      status(signedOut ? '' : logoutWarning, signedOut ? '' : 'error');
       show('done');
       if (app && app.scheme) {
         const open = $('openApp');
@@ -294,14 +311,45 @@
         open.hidden = false;
       }
     } catch (error) {
-      if (error.kind === 'expired') { accessToken = null; tokenHash = null; show('expired'); }
+      if (error.kind === 'expired') { clearSecrets(); show('expired'); }
       say(error);
     } finally { button.disabled = false; text('save', t.save); }
   });
 
-  // ── Start ──
+  function clearSecrets() {
+    accessToken = tokenHash = null;
+    $('reset').reset();
+    $('request').reset();
+    for (const id of ['password','confirm']) { $(id).value = ''; $(id).type = 'password'; }
+    $('eye').setAttribute('aria-pressed', 'false');
+    $('eye').setAttribute('aria-label', t.showPw);
+    checkRules();
+  }
+  window.addEventListener('pagehide', () => {
+    clearSecrets();
+    $('page').hidden = true;
+    text('intro', '');
+  });
+  window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
   if (tokenHash || accessToken) show('reset');
-  else { show(linkError ? 'expired' : 'request'); if (linkError) status(t.expired, 'error'); }
+  else if (!app) {
+    text('title', t.titleRequest);
+    text('intro', choose);
+    for (const [key, brand] of Object.entries(APPS).sort((a,b) => a[1].name.localeCompare(b[1].name, lang))) {
+      const link = document.createElement('a');
+      link.href = '/herstel/?app=' + key + '&lang=' + lang;
+      link.textContent = brand.name;
+      $('choices').append(link);
+    }
+    $('choices').hidden = false;
+  } else if (!app.web) {
+    text('title', t.titleRequest);
+    text('intro', native);
+    text('openApp', t.open(name));
+    $('openApp').href = app.scheme + '://';
+    $('openApp').hidden = $('doneBox').hidden = $('switchApp').hidden = false;
+  } else show(linkError ? 'expired' : 'request');
+  if (linkError) status(t.expired, 'error');
   $('page').hidden = false;
-  ($('reset').hidden ? $('email') : $('password')).focus({ preventScroll: true });
+  });
 })();
